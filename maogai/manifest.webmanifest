@@ -1,0 +1,32 @@
+{
+  "name": "毛概 · 六套模拟卷",
+  "short_name": "毛概六套卷",
+  "description": "每套 100 题 · 100 分 · 25 分钟 · 考试 / 练习 / 错题 / 章节随机",
+  "lang": "zh-CN",
+  "start_url": "./quiz.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#9a3b2e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

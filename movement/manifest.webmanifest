@@ -1,0 +1,32 @@
+{
+  "name": "运动系统 · 25分钟小测",
+  "short_name": "运动系统小测",
+  "description": "25 分钟 · 50 分 · 40 题 · 考试 / 练习 / 错题 / 随机组卷",
+  "lang": "zh-CN",
+  "start_url": "./quiz.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#257de0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
