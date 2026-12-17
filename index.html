@@ -9,37 +9,54 @@
   @media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--surface:#191919;--text:#efefef;--muted:#9c9c9c;--border:#303030}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;line-height:1.55}
-  .wrap{max-width:720px;margin:0 auto;padding:28px 16px 48px}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
   h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
-  p.sub{margin:0 0 22px;color:var(--muted);font-size:14px}
-  .card{display:flex;align-items:center;gap:14px;padding:16px;margin-top:12px;border:1px solid var(--border);border-radius:18px;background:var(--surface);text-decoration:none;color:var(--text);box-shadow:0 8px 24px rgba(17,24,39,.05)}
+  h2{font-size:17px;margin:26px 0 4px}
+  p.sub{margin:0 0 8px;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-decoration:none;color:var(--text);box-shadow:0 8px 24px rgba(17,24,39,.04)}
   .card:active{transform:scale(.99)}
-  .ch{flex:none;width:46px;height:46px;border-radius:13px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+  .ch{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
   .card div{flex:1;min-width:0}
-  .card b{display:block;font-size:17px}
-  .card small{color:var(--muted);font-size:13px}
-  .go{color:var(--c);font-weight:700;font-size:14px;white-space:nowrap}
+  .card b{display:block;font-size:15px}
+  .card small{color:var(--muted);font-size:12px}
+  .go{color:var(--c);font-weight:700;font-size:13px;white-space:nowrap}
   .note{margin-top:22px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.8}
   .note b{color:var(--text)}
 </style></head><body><div class="wrap">
   <h1>期末复习 · 小测入口</h1>
-  <p class="sub">三个答题系统都部署在同一个固定网址下，记录固定在浏览器中；添加到主屏幕后可离线答题。</p>
-  <a class="card" href="./digestive/index.html" style="--c:#257de0">
-          <span class="ch">消</span>
-          <div><b>基础医学 · 消化系统</b><small>40 题 / 50 分 / 25 分钟</small></div>
-          <span class="go">进入 →</span>
-        </a><a class="card" href="./movement/index.html" style="--c:#257de0">
-          <span class="ch">动</span>
-          <div><b>基础医学 · 概述与运动系统</b><small>40 题 / 50 分 / 25 分钟</small></div>
-          <span class="go">进入 →</span>
-        </a><a class="card" href="./maogai/index.html" style="--c:#9a3b2e">
-          <span class="ch">毛</span>
-          <div><b>毛概 · 六套模拟卷</b><small>6 套 × 100 题 / 100 分 / 25 分钟</small></div>
-          <span class="go">进入 →</span>
-        </a>
+  <p class="sub">所有答题系统都在同一个固定网址下，记录保存在浏览器中；添加到主屏幕后可离线答题。</p>
+
+  <h2>基础医学 · 按PPT分章小测</h2>
+  <div class="grid">
+    <a class="card" href="./jichu1/quiz.html" style="--c:#1f6f8b"><span class="ch">胞</span><div><b>概述 + 细胞的基本功能</b><small>40题 / 50分 / 25分钟 · 机能学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./jichu2/quiz.html" style="--c:#6b4f8a"><span class="ch">组</span><div><b>绪论 + 基本组织</b><small>40题 / 50分 / 25分钟 · 形态学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./jichu3/quiz.html" style="--c:#a63d40"><span class="ch">血</span><div><b>血液</b><small>40题 / 50分 / 25分钟 · 机能学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./jichu4/quiz.html" style="--c:#b0562a"><span class="ch">循</span><div><b>血液循环</b><small>40题 / 50分 / 25分钟 · 机能学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./jichu5/quiz.html" style="--c:#2f7d5b"><span class="ch">呼</span><div><b>呼吸（生理）</b><small>40题 / 50分 / 25分钟 · 机能学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./jichu6/quiz.html" style="--c:#2f6f4f"><span class="ch">肺</span><div><b>呼吸系统 + 泌尿系统</b><small>40题 / 50分 / 25分钟 · 形态学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./jichu7/quiz.html" style="--c:#9c3340"><span class="ch">心</span><div><b>心血管系统</b><small>40题 / 50分 / 25分钟 · 形态学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./jichu8/quiz.html" style="--c:#4a5a9c"><span class="ch">神</span><div><b>神经系统</b><small>40题 / 50分 / 25分钟 · 形态学</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./digestive/quiz.html" style="--c:#257de0"><span class="ch">消</span><div><b>消化系统（原有）</b><small>40题 / 50分 / 25分钟</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./movement/quiz.html" style="--c:#257de0"><span class="ch">动</span><div><b>概述 + 运动系统（原有）</b><small>40题 / 50分 / 25分钟</small></div><span class="go">进入 →</span></a>
+  </div>
+
+  <h2>毛概 · 分章小测</h2>
+  <div class="grid">
+    <a class="card" href="./maogai9/quiz.html" style="--c:#9c2f2e"><span class="ch">毛</span><div><b>毛概九章分章小测（新版）</b><small>9套 × 60题 / 100分 / 40分钟</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./maogai/quiz.html" style="--c:#9a3b2e"><span class="ch">旧</span><div><b>毛概六套模拟卷（原有）</b><small>6套 × 100题 / 100分 / 25分钟</small></div><span class="go">进入 →</span></a>
+  </div>
+
+  <h2>马原 · 药学</h2>
+  <div class="grid">
+    <a class="card" href="./mayuan/quiz.html" style="--c:#8c2f24"><span class="ch">马</span><div><b>马原八章分章小测</b><small>8套 × 61题 / 100分 / 40分钟</small></div><span class="go">进入 →</span></a>
+    <a class="card" href="./yaoxue/quiz.html" style="--c:#2e7d5b"><span class="ch">药</span><div><b>药学概论三章分章小测</b><small>3套 × 50题 / 88分 / 20分钟</small></div><span class="go">进入 →</span></a>
+  </div>
+
   <div class="note">
     <b>iPhone：</b>用 Safari 打开对应页面 → 点“分享” → “添加到主屏幕”，以后从主屏幕图标进入。<br>
     <b>Android：</b>Chrome 菜单 → “安装应用”或“添加到主屏幕”。<br>
-    <b>记录：</b>每个小测独立保存；换设备前在首页复制“完整记录码”或下载 JSON 备份。
+    <b>记录：</b>每个小测独立保存；换设备前在首页复制“完整记录码”或下载 JSON 备份。第一次在线打开后即可离线使用。
   </div>
 </div></body></html>
