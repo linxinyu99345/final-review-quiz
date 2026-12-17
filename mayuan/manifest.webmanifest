@@ -1,0 +1,32 @@
+{
+  "name": "马原 · 八章分章小测",
+  "short_name": "马原小测",
+  "description": "8 套分章卷 · 每套 101 题 · 满分 100 · 限时 40 分钟",
+  "lang": "zh-CN",
+  "start_url": "./quiz.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#8c2f24",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
