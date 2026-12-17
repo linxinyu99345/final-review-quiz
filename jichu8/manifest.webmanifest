@@ -1,0 +1,32 @@
+{
+  "name": "神经系统 · 基础医学小测",
+  "short_name": "神经系统小测",
+  "description": "1 套练习卷 · 共 40 题 · 满分 50 · 限时 25 分钟",
+  "lang": "zh-CN",
+  "start_url": "./quiz.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#4a5a9c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
