@@ -1,0 +1,32 @@
+{
+  "name": "药学概论 · 三章分章小测",
+  "short_name": "药",
+  "description": "每章 50 题 · 满分 88 分 · 限时 20 分钟 · 交卷即出分与逐题解析",
+  "lang": "zh-CN",
+  "start_url": "./quiz.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#2e7d5b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

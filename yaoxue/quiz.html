@@ -1,0 +1,2984 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e7d5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="药">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e7d5b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' fill='white' text-anchor='middle'%3E%E8%8D%AF%3C/text%3E%3C/svg%3E">
+<title>药学概论 · 三章分章小测</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f3f5f8;
+    --surface:#ffffff;
+    --surface-2:#f7f9fb;
+    --text:#191919;
+    --muted:#666666;
+    --border:#e4e7ec;
+    --accent:#2e7d5b;
+    --accent-strong:#1f5c41;
+    --accent-weak:#e6f4ec;
+    --good:#0aac23;
+    --good-weak:#e9f8ec;
+    --bad:#dc3c3d;
+    --bad-weak:#fdecec;
+    --warn:#b77900;
+    --warn-weak:#fff6e0;
+    --grid:#e7e7e7;
+    --axis:#c2c2c2;
+    --shadow:0 8px 24px rgba(17,24,39,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0b0b;
+      --surface:#191919;
+      --surface-2:#222222;
+      --text:#efefef;
+      --muted:#9c9c9c;
+      --border:#303030;
+      --accent:#6fc79f;
+      --accent-strong:#9ad9bd;
+      --accent-weak:#123024;
+      --good:#53c556;
+      --good-weak:#122b16;
+      --bad:#eb6263;
+      --bad-weak:#2e1414;
+      --warn:#e0a52a;
+      --warn-weak:#2d2210;
+      --grid:#303030;
+      --axis:#474747;
+      --shadow:0 8px 24px rgba(0,0,0,.28);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.55;font-size:16px;
+  }
+  button{font:inherit;color:inherit}
+  .app{max-width:900px;margin:0 auto;padding:18px 16px 48px}
+  .hidden{display:none !important}
+  .view{animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .muted{color:var(--muted)}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:18px;
+    padding:18px;margin-top:16px;box-shadow:var(--shadow);
+  }
+  .card h2{font-size:19px;margin:0 0 4px}
+  .card h3{font-size:16px;margin:0}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .card-head h2{margin:0}
+  .hero{
+    background:linear-gradient(140deg,var(--accent) 0%,var(--accent-strong) 100%);
+    color:#fff;border-radius:22px;padding:26px 22px 24px;box-shadow:var(--shadow);
+  }
+  .eyebrow{font-size:12px;letter-spacing:.08em;opacity:.86;font-weight:600}
+  .hero h1{font-size:30px;line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+  .hero-sub{margin:0;font-size:14px;opacity:.92}
+  .hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+  .hero-chips span{
+    font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--border);
+    background:var(--surface);cursor:pointer;font-weight:600;text-decoration:none;
+    transition:transform .08s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-strong)}
+  .btn.small{min-height:36px;padding:7px 12px;font-size:14px;border-radius:10px}
+  .btn.big{min-height:50px;padding:12px 20px;font-size:16px}
+  .btn.hero-btn{background:#fff;color:var(--accent-strong);border-color:#fff;width:100%;font-size:17px}
+  .btn.hero-btn:hover{background:#f2f7ff}
+  .qr-card{display:flex;gap:20px;align-items:center}
+  .qr-box{
+    width:180px;height:180px;flex:none;background:#fff;border:1px solid var(--border);
+    border-radius:16px;padding:8px;display:grid;place-items:center;overflow:hidden;
+  }
+  .qr-box svg{width:100%;height:100%;display:block}
+  .qr-warn{font-size:12px;color:#666;text-align:center;padding:10px;line-height:1.5}
+  .qr-info{min-width:0}
+  .qr-info h2{margin-bottom:4px}
+  .qr-info p{margin:0;font-size:14px;color:var(--muted)}
+  .url-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+  .url-row code{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:9px;
+    padding:7px 9px;font-size:12px;word-break:break-all;color:var(--text);max-width:100%;
+  }
+  .hint{font-size:12px !important;color:var(--muted);margin-top:8px !important}
+  .banner{
+    margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--accent);
+    background:var(--accent-weak);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .banner b{display:block;margin-bottom:2px}
+  .banner p{margin:0;font-size:13px;color:var(--muted)}
+  .banner-actions{display:flex;gap:8px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 18px}
+  .stat{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:12px 10px;text-align:center}
+  .stat b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted)}
+  .chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 4px}
+  .chart-head h3{font-size:15px}
+  .chart-wrap{position:relative;margin-top:4px}
+  .chart-wrap svg{width:100%;height:auto;display:block}
+  .chart-tip{
+    position:absolute;pointer-events:none;background:var(--text);color:var(--surface);
+    font-size:12px;line-height:1.4;padding:6px 8px;border-radius:8px;white-space:nowrap;
+    transform:translate(-50%,-115%);opacity:0;transition:opacity .12s ease;z-index:5;
+  }
+  .empty{
+    text-align:center;color:var(--muted);padding:30px 14px;border:1px dashed var(--border);
+    border-radius:13px;font-size:14px;
+  }
+  .table-view{margin-top:12px}
+  .table-view summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:600}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .tags span{
+    font-size:12px;padding:5px 9px;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--border);color:var(--muted);
+  }
+  .rules{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.85}
+  .rules b{color:var(--text)}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:1.7}
+
+  /* exam */
+  .exambar{
+    position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:9px 12px;margin:0 -4px;border:1px solid var(--border);border-radius:14px;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  @supports not (background:color-mix(in srgb,#fff,#000)){
+    .exambar{background:var(--surface)}
+  }
+  .timer{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;min-width:72px;letter-spacing:.02em}
+  .timer.warn{color:var(--warn)}
+  .timer.danger{color:var(--bad);animation:pulse 1s infinite}
+  .progress{flex:1;min-width:70px;height:7px;background:var(--border);border-radius:999px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .2s ease}
+  .progress-text{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+  .sec{margin-top:16px}
+  .sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .sec-head h2{font-size:19px;margin:0}
+  .sec-desc{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .sec-points{
+    font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-weak);
+    padding:5px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .q{padding:15px 0;border-top:1px solid var(--border)}
+  .q:first-of-type{border-top:none}
+  .q-title{display:flex;gap:9px;align-items:flex-start}
+  .q-no{
+    flex:none;width:25px;height:25px;border-radius:50%;background:var(--accent-weak);
+    color:var(--accent);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+  }
+  .q-text{flex:1;min-width:0;font-weight:600;font-size:15.5px;white-space:pre-wrap}
+  .q-points{flex:none;font-size:12px;color:var(--muted);margin-top:2px}
+  .opts{margin-top:10px;display:grid;gap:8px}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+    padding:11px 12px;border:1.5px solid var(--border);background:var(--surface);
+    border-radius:12px;cursor:pointer;transition:border-color .12s ease,background .12s ease;
+    min-height:46px;
+  }
+  .opt:hover{border-color:var(--accent)}
+  .opt.sel{border-color:var(--accent);background:var(--accent-weak)}
+  .opt-key{
+    flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);
+    display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted);margin-top:1px;
+  }
+  .opt.sel .opt-key{background:var(--accent);color:#fff}
+  .opt-text{flex:1;min-width:0;font-size:15px}
+  .shared-opts{
+    position:sticky;top:62px;z-index:12;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;
+    padding:11px 13px;margin:10px 0 2px;border:1px solid var(--border);border-radius:12px;
+    background:var(--surface-2);font-size:13.5px;
+  }
+  .shared-opts div{display:flex;gap:8px;align-items:baseline}
+  .shared-opts .shared-title{grid-column:1/-1;display:block;font-weight:700;color:var(--text);font-size:12.5px;margin-bottom:2px}
+  .shared-opts b{color:var(--accent);font-size:12px;flex:none}
+  .b1chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;max-width:340px}
+  .b1opt{
+    height:44px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);
+    font-weight:800;font-size:16px;cursor:pointer;transition:border-color .12s ease,background .12s ease;
+  }
+  .b1opt:hover{border-color:var(--accent)}
+  .b1opt.sel{border-color:var(--accent);background:var(--accent-weak);color:var(--accent)}
+  .judge-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;max-width:420px}
+  .judge{
+    min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);
+    font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:border-color .12s ease,background .12s ease;
+  }
+  .judge:hover{border-color:var(--accent)}
+  .judge.sel[data-val="true"]{border-color:var(--good);background:var(--good-weak);color:var(--good)}
+  .judge.sel[data-val="false"]{border-color:var(--bad);background:var(--bad-weak);color:var(--bad)}
+  .fill-line{line-height:2.5;margin-top:10px;font-size:15.5px}
+  .blank{
+    width:130px;border:none;border-bottom:2px solid var(--accent);background:transparent;
+    font:inherit;font-size:15px;color:var(--text);text-align:center;padding:2px 6px;outline:none;
+    border-radius:4px 4px 0 0;
+  }
+  .blank:focus{background:var(--accent-weak)}
+  .written{
+    width:100%;min-height:96px;margin-top:10px;border:1.5px solid var(--border);border-radius:12px;
+    padding:12px;font:inherit;font-size:15px;line-height:1.65;background:var(--surface);color:var(--text);
+    resize:vertical;
+  }
+  .written:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .write-hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .submit-wrap{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .submit-wrap .btn{flex:1;min-width:180px}
+
+  /* result */
+  .result-hero{
+    background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:24px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow);
+  }
+  .score-line{display:flex;align-items:baseline;gap:6px;margin:2px 0}
+  .score-num{font-size:58px;font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .score-den{font-size:18px;color:var(--muted)}
+  .score-sub{font-size:13px;color:var(--muted);margin-top:6px}
+  .result-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-content:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+    font-size:14px;font-weight:800;white-space:nowrap;
+  }
+  .pill.good{background:var(--good-weak);color:var(--good)}
+  .pill.accent{background:var(--accent-weak);color:var(--accent)}
+  .pill.warn{background:var(--warn-weak);color:var(--warn)}
+  .pill.bad{background:var(--bad-weak);color:var(--bad)}
+  .mini{font-size:12px;color:var(--muted)}
+  .bar-row{display:grid;grid-template-columns:78px 1fr 62px;gap:10px;align-items:center;margin:11px 0}
+  .bar-label{font-size:13px;color:var(--muted)}
+  .bar{height:10px;background:var(--border);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .bar-val{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .review-sec{margin-top:16px}
+  .review-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 2px}
+  .review-sec-head h3{font-size:15px}
+  .review-sec-head span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  details.review{border:1px solid var(--border);border-radius:13px;margin-top:9px;background:var(--surface);overflow:hidden}
+  details.review summary{
+    list-style:none;cursor:pointer;padding:12px 13px;display:flex;gap:9px;align-items:flex-start;
+  }
+  details.review summary::-webkit-details-marker{display:none}
+  .review-icon{flex:none;font-weight:900;width:20px;text-align:center;margin-top:1px}
+  .review-q{flex:1;min-width:0;font-size:14.5px;line-height:1.5}
+  .review-score{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:var(--good)}
+  .no{color:var(--bad)}
+  .review-body{padding:0 13px 13px;border-top:1px dashed var(--border)}
+  .ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ans-label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600}
+  .ans-val{font-size:14px;font-weight:600}
+  .fill-results{display:grid;gap:8px;margin-top:12px}
+  .fill-result{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+  .fill-result .muted{font-size:12px}
+  .user-ans{margin-top:12px}
+  .user-text{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+    padding:9px 11px;font-size:14px;white-space:pre-wrap;word-break:break-word;
+  }
+  .kw-row{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .kw{
+    font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface-2);color:var(--muted);
+  }
+  .kw.hit{background:var(--good-weak);border-color:transparent;color:var(--good);font-weight:600}
+  .model{margin-top:11px}
+  .model p{
+    margin:4px 0 0;background:var(--accent-weak);border-radius:10px;padding:9px 11px;
+    font-size:14px;line-height:1.65;white-space:pre-wrap;
+  }
+  .explain{
+    margin-top:12px;padding:10px 12px;background:var(--surface-2);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.65;color:var(--text);
+  }
+  .kp{font-size:12px;color:var(--muted);margin-top:7px}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;
+    background:var(--text);color:var(--surface);padding:9px 14px;border-radius:999px;
+    font-size:13px;opacity:0;pointer-events:none;transition:opacity .18s ease;
+  }
+  .toast.show{opacity:1}
+  .modal{
+    position:fixed;inset:0;z-index:90;background:rgba(11,11,11,.48);
+    display:grid;place-items:center;padding:20px;
+  }
+  .modal-card{
+    width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);
+    border-radius:18px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.28);
+  }
+  .modal-card h3{margin:0 0 6px;font-size:18px}
+  .modal-card p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+  .modal-actions .btn{min-width:104px}
+  .record-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .record-actions .btn{min-height:40px}
+  .code-area{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;word-break:break-all}
+  label.btn{cursor:pointer}
+  @media (max-width:640px){
+    .app{padding:12px 12px 40px}
+    .hero{padding:22px 18px;border-radius:18px}
+    .hero h1{font-size:26px}
+    .qr-card{flex-direction:column;align-items:flex-start}
+    .qr-box{width:164px;height:164px;align-self:center}
+    .qr-info{width:100%}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .shared-opts{grid-template-columns:1fr;top:58px;position:static}
+    .b1chips{max-width:none}
+    .ans-grid{grid-template-columns:1fr}
+    .result-side{align-items:flex-start}
+    .score-num{font-size:50px}
+    .bar-row{grid-template-columns:64px 1fr 56px}
+    .exambar{gap:8px;padding:8px 10px}
+    .timer{font-size:18px;min-width:62px}
+    .progress-text{min-width:38px}
+    .submit-wrap .btn{min-width:100%}
+  }
+/* 毛概六套卷附加样式 */
+.paper-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.paper-card{
+  border:1px solid var(--border);border-radius:15px;padding:14px;
+  background:var(--surface-2);display:flex;flex-direction:column;gap:2px;
+}
+.paper-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.paper-badge{
+  font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-weak);
+  border-radius:999px;padding:3px 9px;
+}
+.paper-card h3{font-size:18px;margin:7px 0 3px}
+.paper-card p{margin:0;font-size:13px;color:var(--muted)}
+.paper-meta{font-size:13px;color:var(--muted);margin:8px 0 12px;min-height:20px}
+.paper-meta b{color:var(--text);font-size:16px}
+.paper-card .btn{width:100%;margin-top:auto}
+.multi-note{
+  font-size:12px;font-weight:700;color:var(--warn);background:var(--warn-weak);
+  border-radius:8px;padding:5px 9px;margin-top:8px;display:inline-block;
+}
+.opt.multi .opt-key{border-radius:7px}
+.opt.multi.sel .opt-key{background:var(--accent);color:#fff}
+.multi-answer-list{
+  margin-top:10px;border:1px dashed var(--border);border-radius:10px;
+  padding:8px 10px;display:grid;gap:5px;font-size:13.5px;background:var(--surface-2);
+}
+.multi-answer-list div{display:flex;gap:8px;align-items:flex-start}
+.multi-answer-list b{color:var(--accent);flex:none}
+.q{scroll-margin-top:84px}
+.palette-card{max-width:560px;max-height:82vh;display:flex;flex-direction:column}
+.palette-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.palette-legend{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap}
+.dot{width:11px;height:11px;border-radius:3px;border:1px solid var(--border);display:inline-block}
+.dot.done{background:var(--accent);border-color:var(--accent)}
+#paletteBody{overflow:auto;padding-right:4px}
+.palette-sec{margin-bottom:14px}
+.palette-sec h4{font-size:13px;margin:0 0 7px;display:flex;justify-content:space-between;gap:8px}
+.palette-sec h4 span{font-size:11px;color:var(--muted);font-weight:400}
+.palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px}
+.palette-num{
+  height:34px;border:1px solid var(--border);background:var(--surface);border-radius:8px;
+  font-size:12px;font-weight:700;cursor:pointer;color:var(--muted);
+}
+.palette-num.done{background:var(--accent-weak);border-color:var(--accent);color:var(--accent)}
+.palette-num:active{transform:scale(.96)}
+@media (max-width:640px){
+  .paper-grid{grid-template-columns:1fr}
+  .palette-card{max-height:86vh}
+}
+@media (max-width:640px){
+  .exambar{gap:6px;padding:8px 9px}
+  .timer{font-size:17px;min-width:54px}
+  .progress{min-width:44px}
+  .progress-text{min-width:34px}
+  .exambar .btn.small{padding:6px 9px;font-size:13px;min-height:34px}
+}
+
+/* ===== 优化版：模式 / 错题本 / 章节筛选 / 成绩分析 / PWA ===== */
+.update-bar{
+  position:sticky;top:0;z-index:75;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:8px 12px;background:var(--accent-weak);color:var(--accent-strong);font-size:13px;font-weight:700;
+  border-bottom:1px solid var(--border);
+}
+.mode-badge{
+  font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap;
+  background:var(--accent-weak);color:var(--accent);
+}
+.mode-badge.practice{background:var(--good-weak);color:var(--good)}
+.mode-badge.wrong{background:var(--bad-weak);color:var(--bad)}
+.chapter-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.chapter-item{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);
+  border-radius:999px;background:var(--surface-2);font-size:13px;cursor:pointer;user-select:none;
+}
+.chapter-item input{accent-color:var(--accent);margin:0}
+.chapter-item span{color:var(--muted);font-size:11px}
+.random-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:4px}
+.random-row label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.select{
+  min-height:42px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);
+  padding:6px 10px;font:inherit;font-size:14px;
+}
+.random-row .btn{min-height:42px}
+.install-steps{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.8}
+.analysis-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.analysis-cols h3{font-size:14px;margin:0 0 4px}
+.weak-box{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.7}
+.weak-box b{color:var(--bad)}
+.practice-actions{margin-top:10px}
+.inline-feedback{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:11px 12px;background:var(--surface-2)}
+.inline-feedback.ok-box{border-color:var(--good);background:var(--good-weak)}
+.inline-feedback.no-box{border-color:var(--bad);background:var(--bad-weak)}
+.fb-head{font-weight:800;font-size:14px;margin-bottom:4px}
+.q.locked .opt,.q.locked .b1opt,.q.locked .judge{opacity:.82}
+.opt.correct,.b1opt.correct,.judge.correct{border-color:var(--good);background:var(--good-weak);color:var(--good)}
+.opt.wrong-opt,.b1opt.wrong-opt,.judge.wrong-opt{border-color:var(--bad);background:var(--bad-weak);color:var(--bad)}
+.blank.blank-ok{border-bottom-color:var(--good);color:var(--good)}
+.blank.blank-no{border-bottom-color:var(--bad);color:var(--bad)}
+.blank:disabled{opacity:.9;-webkit-text-fill-color:currentColor}
+.written:disabled{opacity:.85}
+.palette-legend .dot.ok{background:var(--good);border-color:var(--good)}
+.palette-legend .dot.no{background:var(--bad);border-color:var(--bad)}
+.palette-num.ok{background:var(--good-weak);border-color:var(--good);color:var(--good)}
+.palette-num.no{background:var(--bad-weak);border-color:var(--bad);color:var(--bad)}
+.wrong-modal-card{max-width:620px;max-height:86vh;display:flex;flex-direction:column}
+.wrong-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#wrongBody{overflow:auto;padding-right:4px}
+.wrong-item{border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin-top:9px;background:var(--surface-2)}
+.wrong-item summary{cursor:pointer;font-weight:600;font-size:14px;line-height:1.5}
+.wrong-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.wrong-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.wrong-item .explain{margin-top:10px}
+.paper-card .record-actions .btn{padding:6px 8px}
+@media (max-width:640px){
+  .analysis-cols{grid-template-columns:1fr}
+  .random-row{display:grid;grid-template-columns:1fr 1fr}
+  .random-row .btn{grid-column:1/-1}
+  .exambar{flex-wrap:wrap}
+  .mode-badge{order:-1}
+}
+
+@media (max-width:640px){
+  .exambar{flex-wrap:nowrap;gap:5px;padding:7px 8px}
+  .exambar .btn.small{padding:6px 7px;font-size:12px;min-height:32px;border-radius:9px}
+  .mode-badge{font-size:11px;padding:3px 6px}
+  .timer{font-size:15px;min-width:44px}
+  .progress{min-width:24px}
+  .progress-text{min-width:28px;font-size:11px}
+}
+@media (max-width:359px){
+  .exambar{flex-wrap:wrap}
+}
+
+</style>
+</head>
+<body>
+<div id="updateBar" class="update-bar hidden">发现新版本 <button id="updateReload" type="button" class="btn small primary">立即更新</button></div>
+<div class="app">
+
+  <section id="view-home" class="view">
+    <header class="hero">
+      <div class="eyebrow">药学概论 · 第1—3章 · 每章50题</div>
+      <h1>药学概论 分章小测</h1>
+      <p class="hero-sub">每章 50 题 · 满分 88 分 · 限时 20 分钟 · 交卷即出分与逐题解析</p>
+      <div class="hero-chips"><span>第一章 绪论</span><span>第二章 生药学</span><span>第三章 天然药物化学</span><span>一章一卷 · 可反复练习</span></div>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>选择试卷</h2>
+        <span class="muted">共 3 章 · 每章独立成卷</span>
+      </div>
+      <div id="paperCards" class="paper-grid"></div>
+      <p class="hint">每章 50 题：A1型题 21、B1型题 9、X型题 4、判断题 8、名词解释 4、简答题 3、综合分析题 1（按期末题型比例折算）；每题分值沿用期末标准（1/1/2/1/3/6/12），满分 88 分。</p>
+    </section>
+
+    <section class="card" id="wrongCard">
+      <div class="card-head">
+        <h2>错题本</h2>
+        <span class="muted" id="wrongCountLabel">暂无错题</span>
+      </div>
+      <p class="sec-desc">考试或练习中答错的题会自动收进错题本；在“只练错题”里答对会视为已掌握并自动移出，也可以手动移出。</p>
+      <div class="record-actions">
+        <button id="startWrongBtn" type="button" class="btn primary">只练错题</button>
+        <button id="openWrongBook" type="button" class="btn">查看错题与解析</button>
+      </div>
+    </section>
+
+    <section class="card" id="randomCard">
+      <div class="card-head">
+        <h2>章节筛选 · 随机组卷</h2>
+        <span class="muted" id="poolCountLabel"></span>
+      </div>
+      <p class="sec-desc">勾选章节后随机抽题；题库中重复出现于多套卷的题只算一次，不重复抽。</p>
+      <div id="chapterList" class="chapter-list"></div>
+      <div class="random-row">
+        <label>题量
+          <select id="randomCount" class="select"></select>
+        </label>
+        <label>方式
+          <select id="randomMode" class="select">
+            <option value="practice">练习 · 即时解析</option>
+            <option value="exam">考试 · 限时交卷</option>
+          </select>
+        </label>
+        <button id="startRandomBtn" type="button" class="btn primary">生成并开始</button>
+      </div>
+      <p id="randomHint" class="hint"></p>
+    </section>
+
+    <section class="card" id="installCard">
+      <div class="card-head">
+        <h2>安装到主屏幕 · 离线使用</h2>
+        <span class="muted" id="pwaState"></span>
+      </div>
+      <p class="sec-desc" id="installStatus"></p>
+      <ol class="install-steps" id="installSteps"></ol>
+      <div class="record-actions">
+        <button id="installBtn" type="button" class="btn primary hidden">安装到主屏幕</button>
+      </div>
+    </section>
+
+    <div id="resumeBanner" class="banner hidden">
+      <div>
+        <b id="resumeTitle">发现未完成的练习</b>
+        <p id="resumeDesc">剩余 <span id="resumeTime">--:--</span>，继续答题或放弃后重新开始。</p>
+      </div>
+      <div class="banner-actions">
+        <button id="resumeBtn" type="button" class="btn small primary">继续答题</button>
+        <button id="discardBtn" type="button" class="btn small">放弃</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>练习记录</h2>
+        <span class="muted" id="lastSaved">每次交卷自动保存</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b id="statLast">—</b><span>上次得分</span></div>
+        <div class="stat"><b id="statBest">—</b><span>最高分</span></div>
+        <div class="stat"><b id="statAvg">—</b><span>平均分</span></div>
+        <div class="stat"><b id="statCount">0</b><span>练习次数</span></div>
+      </div>
+      <div class="chart-head">
+        <h3>分数变化曲线</h3>
+        <span class="muted">满分 88 · 虚线为目标 80 分</span>
+      </div>
+      <div id="historyChart" class="chart-wrap"></div>
+      <div id="historyTable"></div>
+      <div class="record-actions">
+        <button id="viewLastBtn" type="button" class="btn small hidden">查看上次逐题解析</button>
+        <button id="homeCopyRecord" type="button" class="btn small">复制完整记录码</button>
+        <button id="homeDownloadRecord" type="button" class="btn small">下载 JSON 备份</button>
+      </div>
+      <p class="hint" id="storageStatus"></p>
+    </section>
+
+    <section class="card" id="analyticsCard">
+      <div class="card-head">
+        <h2>成绩分析</h2>
+        <span class="muted">章节 / 题型 / 每题用时</span>
+      </div>
+      <div id="analyticsSummary" class="stat-grid"></div>
+      <div id="analyticsWeak" class="weak-box"></div>
+      <div class="analysis-cols">
+        <div>
+          <h3>各章节得分率</h3>
+          <div id="analyticsChapters"></div>
+        </div>
+        <div>
+          <h3>各题型得分率</h3>
+          <div id="analyticsTypes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card qr-card">
+      <div class="qr-box" id="qrBox"></div>
+      <div class="qr-info">
+        <h2>手机扫码答题</h2>
+        <p>把本页部署到固定 HTTPS 网址后，手机扫码打开，再添加到主屏幕，以后离线也能答题。</p>
+        <div class="url-row">
+          <code id="quizUrl"></code>
+          <button id="copyUrl" type="button" class="btn small">复制链接</button>
+        </div>
+        <p class="hint" id="qrHint"></p>
+      </div>
+    </section>
+
+    <section class="card" id="importCard">
+      <div class="card-head">
+        <h2>导入 / 恢复记录</h2>
+        <span class="muted">换设备或清理数据后恢复</span>
+      </div>
+      <p class="sec-desc">粘贴记录码或选择 JSON 备份文件，可恢复历史分数曲线、上次错题、错题本和未交卷进度。旧版记录码同样可以导入。</p>
+      <textarea id="importCode" class="written code-area" rows="3" placeholder="粘贴 YX1: 开头的记录码"></textarea>
+      <div class="record-actions">
+        <button id="importCodeBtn" type="button" class="btn primary">导入记录码</button>
+        <label class="btn">选择 JSON 文件<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <p id="importMsg" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>覆盖内容</h2>
+      <div class="tags"><span>第一章：药学的概念与起源、中外药学史、药典与药品标准、现代药学四阶段、药学任务与学科地位</span><span>第二章：生药与生药学概念、道地药材、质量评价（真实性/有效性/安全性）、资源可持续利用、本草发展史、发展方向</span><span>第三章：天然药物化学性质与任务、有效成分与有效部位、六大应用、提取方法（浸渍/渗漉/煎煮/回流/水蒸气蒸馏/超临界/超声/微波）、分离纯化（溶剂/沉淀/色谱）、四大波谱</span></div>
+    </section>
+
+    <section class="card">
+      <h2>考试说明</h2>
+      <ul class="rules"><li>每章一套，限时 <b>20 分钟</b>，时间到自动交卷。</li><li>每章 <b>50 题，满分 88 分</b>：A1型题 21×1 分、B1型题 9×1 分、X型题 4×2 分、判断题 8×1 分、名词解释 4×3 分、简答题 3×6 分、综合分析题 1×12 分。</li><li>X型题必须<b>全部选对</b>才得 2 分，少选、错选、多选不得分。</li><li>名词解释、简答题、综合分析题为书写题，系统按<b>关键词要点</b>命中比例自动评分（供练习参考），交卷后可对照参考答案自查。</li><li>交卷后立即显示总分、分项得分和逐题解析；错题默认展开。</li></ul>
+    </section>
+
+    <footer class="foot">依据《药学概论》第1—3章课件与知识点习题整理组卷<br>仅用于期末复习</footer>
+  </section>
+
+  <section id="view-quiz" class="view hidden">
+    <div class="exambar">
+      <span id="modeBadge" class="mode-badge">考试模式</span>
+      <div class="timer" id="timer">20:00</div>
+      <div class="progress"><i id="progressBar"></i></div>
+      <div class="progress-text" id="progressText">0/50</div>
+      <button id="paletteBtn" type="button" class="btn small">答题卡</button>
+      <button id="saveProgress" type="button" class="btn small">存进度</button>
+      <button id="submitTop" type="button" class="btn small primary">交卷</button>
+    </div>
+    <div id="quizBody"></div>
+    <div class="submit-wrap">
+      <button id="submitBottom" type="button" class="btn primary big">交卷并查看解析</button>
+    </div>
+  </section>
+
+  <section id="view-result" class="view hidden">
+    <div id="resultBody"></div>
+  </section>
+
+</div>
+
+<div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-card">
+    <h3 id="confirmTitle">确认交卷</h3>
+    <p id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button id="confirmCancel" type="button" class="btn">继续答题</button>
+      <button id="confirmOk" type="button" class="btn primary">确定交卷</button>
+    </div>
+  </div>
+</div>
+
+<div id="saveModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+  <div class="modal-card">
+    <h3 id="saveTitle">保存答题进度</h3>
+    <p>复制下面的进度码。下次打开本页后，在首页“导入 / 恢复记录”里粘贴，即可继续答题；计时按真实截止时间计算。</p>
+    <textarea id="progressCode" class="written code-area" rows="4" readonly></textarea>
+    <div class="modal-actions">
+      <button id="closeSave" type="button" class="btn">关闭</button>
+      <button id="copyProgress" type="button" class="btn primary">复制进度码</button>
+    </div>
+  </div>
+</div>
+
+<div id="paletteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+  <div class="modal-card palette-card">
+    <div class="palette-head">
+      <h3 id="paletteTitle">答题卡</h3>
+      <button id="closePalette" type="button" class="btn small">关闭</button>
+    </div>
+    <p class="palette-legend"><span class="dot done"></span>已答 <span class="dot"></span>未答 <span class="dot ok"></span>正确 <span class="dot no"></span>错误</p>
+    <div id="paletteBody"></div>
+  </div>
+</div>
+
+<div id="wrongModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="wrongTitle">
+  <div class="modal-card wrong-modal-card">
+    <div class="wrong-head">
+      <h3 id="wrongTitle" style="margin:0">错题本</h3>
+      <button id="closeWrong" type="button" class="btn small">关闭</button>
+    </div>
+    <div id="wrongBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="qrcode.js"></script>
+
+<script>
+const PAPERS = [{"id":"P1","name":"第一章 绪论","shortName":[["常见的药学学科有哪些？",[["药物化学"],["药剂学"],["药理学"],["生药学"],["药物分析学"],["中药学","生物制药","药事管理","微生物与生化药学"]],"常见的药学学科有：药物化学、药剂学、药理学、生药学、药物分析学、中药学、生物制药、药事管理等；此外还有微生物与生化药学、药物分析、中药药理等相关学科。","药学分支学科围绕药物的发现、制备、质量控制、作用机制和使用管理展开：药物化学研究药物结构与合成，药剂学研究剂型，药理学研究作用机制，生药学研究天然药物，药物分析学研究质量分析，中药学、生物制药、药事管理各具侧重。"],["简述药学主攻的疾病方向（或药学的主要任务）。",[["研究新药","新药"],["阐明","作用机理","作用机制"],["制剂"],["质量","用药安全"],["医药市场","药品管理"]],"药学的主要任务包括：①研究新药，不断发现新药并应对新发现的疾病；②阐明药物的作用机理，为高效低毒药物研发提供依据；③研制新的制剂，解决用药是否方便、能否吸收、何时起效等问题；④控制药品质量，保证用药安全；⑤开拓医药市场，规范药品管理。","本题可结合药学五大任务作答：研究新药、阐明作用机理（如COX-1/COX-2选择性抑制剂的研发）、研制新制剂（肠溶片、控释片等）、控制药品质量、开拓医药市场并规范药品管理，五个方面缺一不可。"],["结合你的专业，谈谈今后如何在药学领域中开展工作。",[["化学","医学","基础"],["药物发现","新药","研发"],["质量","安全"],["临床","合理用药"],["跨学科","交叉","合作"],["学习","实践"]],"可从以下方面展开：①打牢化学、医学、生物学等基础，理解药学以化学为基础、以临床医学为指导；②关注新药研发，参与药物发现、药效与安全性评价；③重视药品质量控制与用药安全，遵守GLP、GMP、GCP等规范；④发挥本专业优势，开展跨学科交叉合作；⑤加强学习与实践，树立规范意识和伦理意识。","开放题按要点给分。核心在于结合本专业特点，从药学五大任务切入：研究新药、阐明作用机理、研制新制剂、控制药品质量、规范药品管理；同时体现化学基础、临床导向、质量安全意识与跨学科合作精神。"]],"durationMin":20,"totalPoints":88,"target":80,"sections":[{"id":"A","name":"一、A1型题","short":"A1型题","type":"single","points":1,"desc":"每题只有一个最佳答案，请选出最符合题意的一项（每题1分）。","questions":[{"no":1,"q":"药学是以现代化学、医学为主要理论指导，研究、开发、生产、销售、使用、管理用于治病、防病药物的一门科学。其主要的理论指导是（　）","options":["现代化学、物理学","现代化学、医学","传统中医学、本草学","生物学、工程学","药理学、药剂学"],"answer":1,"explain":"药学以现代化学、医学为主要理论指导：化学提供药物结构、性质与合成基础，医学提供疾病与临床需求导向。物理学、生物学等虽与药学交叉，但不是定义中并列的两大主要理论指导，故B正确。"},{"no":2,"q":"我国现存最早的药物学专著是（　）","options":["《本草经集注》","《新修本草》","《神农本草经》","《本草纲目》","《肘后备急方》"],"answer":2,"explain":"《神农本草经》简称《本经》，成书于东汉，是我国现存最早的药物学专著，载药365种。《新修本草》是唐代第一部国家药典，《本草经集注》为陶弘景所著，均晚于《神农本草经》，故C正确。"},{"no":3,"q":"世界上第一部医典是（　）","options":["《神农本草经》","《新修本草》","《艾伯斯纸抄本》","《医典》","《纽伦堡药典》"],"answer":2,"explain":"《艾伯斯纸抄本》（Papyrus Ebers）为古埃及公元前1500年的医书，收集约800个处方、700种药物，被称为世界上第一部医典。《新修本草》是最早的国家药典而非医典，故C正确。"},{"no":4,"q":"世界上最早的一部法定药典是（　）","options":["《神农本草经》","《新修本草》","《本草纲目》","《纽伦堡药典》","《新调剂大全》"],"answer":1,"explain":"唐代政府组织苏敬等编撰的《新修本草》（又称《唐本草》）是我国第一部国家药典，也是世界上最早的一部法定药典，收载中药852种，并开创图文对照先例。欧洲的《纽伦堡药典》晚于它，故B正确。"},{"no":5,"q":"《本草纲目》全书52卷，约190万字，共收载药物（　）","options":["365种","730种","852种","1892种","1746种"],"answer":3,"explain":"《本草纲目》为明代李时珍所著，全书52卷，约190万字，收载药物1892种，附方11000余首，插图1160幅，被译成多种文字，是举世闻名的药物学巨著。365种是《神农本草经》的载药数，故D正确。"},{"no":6,"q":"世界上第一家私人药店是（　）","options":["我国北宋的熟药所","古埃及的神庙药房","阿拉伯人于公元8世纪开设的药店","古希腊的盖伦药房","意大利佛罗伦萨的药房"],"answer":2,"explain":"公元8世纪阿拉伯人率先开设了世界上第一家私人药店，从此开创了医药的分家，医师与售药者逐渐分离。我国北宋1076年的熟药所是世界上第一个国家药店，不是私人药店，故C正确。"},{"no":7,"q":"世界上第一个国家药店是我国北宋时期政府开办的（　）","options":["惠民局","熟药所","同仁堂","济世堂","生药铺"],"answer":1,"explain":"北宋公元1076年设立的熟药所由政府开办，从药材收购、检验、管理到监督丸散膏丹的制作均有专人负责，并创制了苏合香丸、至宝丹、紫雪丹等中成药，是世界上第一个国家药店，故B正确。"},{"no":8,"q":"第一个被分离出来的天然药物单体成分是（　）","options":["奎宁","可待因","吗啡","阿托品","番木鳖碱"],"answer":2,"explain":"1805年德国药师塞脱纳从鸦片中分离出吗啡，这是第一个被分离的天然药物单体成分，此后经动物实验和自身服用试验了解其作用、最大剂量及体内代谢。奎宁、可待因、阿托品等均在吗啡之后才被分离，故C正确。"},{"no":9,"q":"第一个对任何全身细菌性感染真正有效的化学治疗剂是（　）","options":["青霉素","百浪多息","606（砷凡纳明）","异烟肼","链霉素"],"answer":1,"explain":"1932年德国人杜马克合成的磺胺染料百浪多息，经动物实验对链球菌和金黄色葡萄球菌感染有特效，是第一个对全身细菌性感染真正有效的化学治疗剂；1939年杜马克因此获诺贝尔奖。606主要治疗梅毒，故B正确。"},{"no":10,"q":"青霉素的发现者是（　）","options":["弗洛里","钱恩","杜马克","弗莱明","埃尔利希"],"answer":3,"explain":"英国微生物学家弗莱明1929年在《不列颠实验病理学杂志》发表论文，报道霉菌培养物的杀菌作用即青霉素，但当时未能提纯；后来弗洛里和钱恩重复其工作并提纯、用于临床，三人于1945年共获诺贝尔生理学或医学奖，故D正确。"},{"no":11,"q":"20世纪60年代导致“海豹样畸胎”事件、使药物不良反应受到高度重视的药物是（　）","options":["四环素","沙立度胺","百浪多息","青霉素","异烟肼"],"answer":1,"explain":"沙立度胺（反应停）20世纪50年代上市后在全球造成大量海豹样畸胎，是著名的药害事件，使人们深刻认识到药物安全性与特殊毒理研究的重要性。四环素主要与牙齿着色、骨发育有关，并非海豹样畸胎，故B正确。"},{"no":12,"q":"1908年提出化学治疗概念、1910年合成606（砷凡纳明）治疗梅毒，被誉为“化学疗法之父”的科学家是（　）","options":["巴斯德","弗莱明","埃尔利希","杜马克","巴拉塞尔苏斯"],"answer":2,"explain":"德国科学家埃尔利希提出化学治疗概念，合成606（砷凡纳明）治疗梅毒，并因免疫学贡献获1908年诺贝尔生理学或医学奖，被公认为化学疗法之父；他还提出侧链学说和“补体”一词，故C正确。"},{"no":13,"q":"至今许多简单的植物浸膏仍被称为“盖伦制剂”，其得名于（　）","options":["古希腊名医希波克拉底","古罗马医生和药物学家盖伦","阿拉伯医圣耶维森那","瑞士医生巴拉塞尔苏斯","德国药师塞脱纳"],"answer":1,"explain":"盖伦（Galen，公元129—199年）是古罗马最著名的医生和药物学家，著有《论治疗术》等，研究植物540种、动物180种、矿物100种，创造阿片等多种药物制剂，故简单植物浸膏称盖伦制剂的由来是他，选B。"},{"no":14,"q":"被后世称为“医学上的圣经”、收录800种药物的著作《医典》的作者是（　）","options":["希波克拉底","盖伦","耶维森那","李时珍","陶弘景"],"answer":2,"explain":"中东医圣耶维森那（Avicenna）所著《医典》（Canon）涵盖生理学、内科、外科、产科、精神病学、药理学等，收录800种药物，被称为医学上的圣经。他与希波克拉底、盖伦合称希腊—古罗马—阿拉伯古典医学体系，故C正确。"},{"no":15,"q":"古希腊名医希波克拉底认为，疾病产生的原因是（　）","options":["神灵的惩罚","四种体液失调","阴阳五行失衡","化学物质中毒","细菌感染"],"answer":1,"explain":"希波克拉底认为人体由黏液、血液、黑胆汁和黄胆汁四种体液组成，四者混合的比例与变化决定人的健康、疾病和性格，四种液体失调是疾病产生的原因。这体现了朴素的自然观，故B正确。"},{"no":16,"q":"现行版《中华人民共和国药典》的版本及正式实施时间是（　）","options":["2015年版，2015年12月1日","2020年版，2020年12月30日","2025年版，2025年10月1日","2025年版，2026年1月1日","2020年版，2021年1月1日"],"answer":2,"explain":"现行版《中国药典》为2025年版，于2025年10月1日正式实施。药典由国家药典委员会根据《药品管理法》组织编纂，由国家药品监督管理部门批准颁布实施，具有法定性，故C正确。"},{"no":17,"q":"关于药学的起源，下列说法正确的是（　）","options":["有文字记载以后才出现医疗活动","起源于原始人类活动经验的积累","起源于近代化学工业的发展","起源于宗教祭祀活动","起源于古希腊"],"answer":1,"explain":"著名生理学家巴甫洛夫指出“有了人类就有了医疗活动”，认为医学史从有文字记载才开始是错误的。早在公元前6世纪人们已通晓用酒曲治胃病，现代研究也发现黑猩猩有目的地应用植物治病，说明药学起源于原始人类活动经验的积累，故B正确。"},{"no":18,"q":"现代药学发展的第二阶段是指（　）","options":["古代至19世纪末利用天然药物的时期","19世纪末药物合成的兴起","20世纪40至60年代生物化学大发展时期","20世纪70年代以来的生物药学时期","21世纪以来的基因工程时期"],"answer":1,"explain":"现代药学发展分为四个阶段：第一阶段为古代至19世纪末利用天然药物时期；第二阶段为19世纪末药物合成的兴起，如1908年提出化学治疗概念、1910年合成606；第三阶段为20世纪40—60年代；第四阶段为70年代以来，故B正确。"},{"no":19,"q":"我国目前原料药生产总量仅次于美国，居世界（　）","options":["第一位","第二位","第三位","第四位","第五位"],"answer":1,"explain":"我国已拥有2000多家化学制药企业，能生产抗生素、激素、维生素、解热镇痛药等24大类1350多种原料药，总产量达30多万吨，仅次于美国，成为世界上原料药生产的第二大国，故B正确。"},{"no":20,"q":"GMP的中文含义是（　）","options":["药物非临床研究质量管理规范","药物临床试验质量管理规范","药品生产质量管理规范","药品经营质量管理规范","中药材生产质量管理规范"],"answer":2,"explain":"GMP即Good Manufacture Practice，药品生产质量管理规范，是药品生产过程中保证药品质量的管理规范。GAP为中药材生产质量管理规范，GLP为药物非临床研究质量管理规范，GCP为药物临床试验质量管理规范，GSP为药品经营质量管理规范，故C正确。"},{"no":21,"q":"下列学科中，不属于药学二级学科的是（　）","options":["药物化学","药剂学","生药学","药理学","中药学"],"answer":4,"explain":"药学一级学科下设有药物化学、药剂学、生药学、药物分析学、微生物与生化药学、药理学等二级学科；中药学是与药学并列的一级学科，不属于药学二级学科，故E正确。"}]},{"id":"B","name":"二、B1型题","short":"B1型题","type":"match","points":1,"desc":"每组题共用一组备选答案，每题只能选择其中一个最佳答案（每题1分）。","questions":[{"no":22,"group":"B1-1","q":"《本草经集注》的作者是（　）","options":["陶弘景","葛洪","孙思邈","唐慎微","李时珍"],"answer":0,"explain":"《本草经集注》为南朝齐、梁时期陶弘景所著，载药730种，首创药物自然属性分类方法，强调产地和采制方法与疗效的关系。葛洪著《肘后备急方》，孙思邈著《备急千金要方》，故本组选A。"},{"no":23,"group":"B1-1","q":"《肘后备急方》的作者是（　）","options":["陶弘景","葛洪","孙思邈","唐慎微","李时珍"],"answer":1,"explain":"《肘后备急方》为东晋葛洪所著，其中“青蒿一握，以水二升渍，绞取汁，尽服之”的记载后来启发了屠呦呦提取青蒿素。陶弘景著《本草经集注》，故本组选B。"},{"no":24,"group":"B1-1","q":"《经史证类备急本草》的作者是（　）","options":["陶弘景","葛洪","孙思邈","唐慎微","李时珍"],"answer":3,"explain":"《经史证类备急本草》为北宋唐慎微所著，载药1746种，每味药有附图，重视产地、强调道地，附方较多。李时珍著《本草纲目》，故本组选D。"},{"no":25,"group":"B1-2","q":"1805年从鸦片中分离出吗啡的德国药师是（　）","options":["塞脱纳","杜马克","弗莱明","埃尔利希","巴拉塞尔苏斯"],"answer":0,"explain":"1805年德国药师塞脱纳从鸦片中分离出吗啡，并通过动物实验和自身服用试验了解其作用、最大剂量、吸收与代谢，开启了从天然药物中分离有效单体的进程，故本组选A。"},{"no":26,"group":"B1-2","q":"发现磺胺药百浪多息抗菌作用、并于1939年获诺贝尔奖的是（　）","options":["塞脱纳","杜马克","弗莱明","埃尔利希","巴拉塞尔苏斯"],"answer":1,"explain":"德国人杜马克（Domagk）于1932年合成百浪多息并进行药理研究，发现其对链球菌和金黄色葡萄球菌感染有特效，1939年获诺贝尔奖；1952年他又发现抗结核药异烟肼，故本组选B。"},{"no":27,"group":"B1-2","q":"1929年发表论文报道青霉素杀菌作用的英国微生物学家是（　）","options":["塞脱纳","杜马克","弗莱明","埃尔利希","巴拉塞尔苏斯"],"answer":2,"explain":"弗莱明1922年发现溶菌酶，1929年发表《关于霉菌培养的杀菌作用》报道青霉素，但未能提纯；1945年他与弗洛里、钱恩共获诺贝尔生理学或医学奖，故本组选C。"},{"no":28,"group":"B1-3","q":"塞脱纳从鸦片中分离出吗啡的年份是（　）","options":["1805年","1908年","1910年","1945年","1956年"],"answer":0,"explain":"1805年德国药师塞脱纳从鸦片中分离出吗啡，标志着天然药物有效单体成分研究的开端。此后1832年可待因、1833年阿托品等相继被分离，故本组选A。"},{"no":29,"group":"B1-3","q":"埃尔利希合成606（砷凡纳明）用于治疗梅毒的年份是（　）","options":["1805年","1908年","1910年","1945年","1956年"],"answer":2,"explain":"1908年埃尔利希提出化学治疗概念，1910年合成606（砷凡纳明）治疗梅毒，成为现代化学合成的开端性成果之一。606后因被青霉素等取代而停用，故本组选C。"},{"no":30,"group":"B1-3","q":"弗莱明、弗洛里和钱恩共获诺贝尔生理学或医学奖的年份是（　）","options":["1805年","1908年","1910年","1945年","1956年"],"answer":3,"explain":"1945年，青霉素的发现者弗莱明与完成提纯并推动临床应用的弗洛里、钱恩共获诺贝尔生理学或医学奖；1944年英美公开在医疗中使用青霉素，1945年后遍及全世界，故本组选D。"}]},{"id":"X","name":"三、X型题","short":"X型题","type":"multi","points":2,"desc":"每题有2个或以上正确答案；全部选对得2分，少选、错选、多选不得分。","questions":[{"no":31,"q":"关于现代药学前沿中的仿生纳米药物与活细胞载药，下列说法正确的有（　）","options":["红细胞可改变药物的体内分布、延长药物循环时间","白细胞可从血管内迁移到血管外，也可从血管外迁移到血管内","干细胞具有高度自我复制、自我增殖和多向分化潜能，可迁移至肿瘤组织用于药物输送","细胞膜包衣纳米粒可保留细胞膜表面的特异性功能蛋白","纳米粒只能作为结构支撑，不能荷载药物"],"answers":[0,1,2,3],"explain":"仿生纳米药物利用红细胞、白细胞、干细胞及细胞膜实现药物递送：红细胞可改变药物分布、延长循环时间；白细胞有活跃移动能力，可跨血管迁移；干细胞具多向分化潜能并可向肿瘤组织迁移；细胞膜包衣纳米粒保留细胞膜结构与功能（尤其是特异性功能蛋白），而合成纳米粒核心可支撑结构、荷载药物或进行结构修饰，故A、B、C、D正确。"},{"no":32,"q":"下列属于药学分支学科的有（　）","options":["药物化学","药剂学","药理学","药物分析学","农业机械学"],"answers":[0,1,2,3],"explain":"药学的分支学科包括药物化学、药剂学、药理学、生药学、药物分析学、中药学、生物制药、药事管理等；农业机械学研究农业机械装备，与药学无直接关系，故A、B、C、D正确。"},{"no":33,"q":"关于药典，下列说法正确的有（　）","options":["是一个国家记载药品标准、规格的法典","一般由国家药品监督管理局主持编纂、颁布实施","具有法定性","体例规范化","可由个人随意编写和发布"],"answers":[0,1,2,3],"explain":"药典是一个国家记载药品标准、规格的法典，一般由国家药品监督管理部门主持编纂、颁布实施，具有法定性和体例规范化的特点；个人随意编写发布不具有法定效力，故A、B、C、D正确。"},{"no":34,"q":"药学的任务包括（　）","options":["研究新药","阐明药物的作用机理","研制新的制剂","控制药品质量，保证用药安全","开拓医药市场，规范药品管理"],"answers":[0,1,2,3,4],"explain":"药学有五大任务：研究新药（不断发现新药、应对新疾病）；阐明药物的作用机理；研制新的制剂；控制药品质量、保证用药安全；开拓医药市场、规范药品管理。五项均属于药学的任务，故全选。"}]},{"id":"J","name":"四、判断题","short":"判断题","type":"judge","points":1,"desc":"判断下列说法是否正确（每题1分）。","questions":[{"no":35,"q":"《神农本草经》共收载药物365种，其中植物药252种、动物药67种、矿物药46种。","answer":true,"explain":"《神农本草经》成书于东汉，载药365种，按植物药252种、动物药67种、矿物药46种统计，并记载了麻黄治喘、海藻治瘿、大黄导泻、常山截疟等疗效，故该说法正确。"},{"no":36,"q":"世界上最早的一部法定药典是公元1546年的《纽伦堡药典》。","answer":false,"explain":"世界上最早的一部法定药典是唐代政府编撰的《新修本草》（《唐本草》），收载中药852种；公元1546年的《纽伦堡药典》是医学史上著名的药典，但晚于《新修本草》，故该说法错误。"},{"no":37,"q":"世界上第一家私人药店是我国北宋时期政府开办的熟药所。","answer":false,"explain":"世界上第一家私人药店是公元8世纪阿拉伯人开设的；我国北宋1076年的熟药所是政府开办的售药机构，是世界上第一个国家药店，二者性质不同，故该说法错误。"},{"no":38,"q":"1805年德国药师塞脱纳从鸦片中分离出吗啡，这是第一个被分离的天然药物单体成分。","answer":true,"explain":"1805年塞脱纳从鸦片中分离出吗啡，是第一个被分离的天然药物单体成分，此后经动物实验、自身服用试验了解其作用、可使用的最大剂量及体内吸收与代谢，故该说法正确。"},{"no":39,"q":"弗莱明在1929年发表论文报道了青霉素，并独自完成了青霉素的提纯和临床使用。","answer":false,"explain":"弗莱明1929年发表论文报道青霉素的杀菌作用，但他本人无法发明提纯青霉素的技术，致使该药十几年未被使用；后来弗洛里和钱恩重复其工作并提纯，1941年给病人使用成功，故该说法错误。"},{"no":40,"q":"研究药学要以化学为基础，药物的发现一定是在疾病的发现之后，因此研究药物应以临床医学为指导。","answer":true,"explain":"化学是药学的重要基础，化学物质间的动态平衡与疾病（如煤气中毒、帕金森病）密切相关；同时疾病的发现先于药物的发现（如老年痴呆症、AIDS），研究药物应以临床医学为指导，故该说法正确。"},{"no":41,"q":"现行版《中华人民共和国药典》为2025年版，于2025年10月1日正式实施。","answer":true,"explain":"《中国药典》由国家药典委员会根据《药品管理法》组织编纂，由国家药品监督管理部门批准颁布实施；现行版为2025年版，于2025年10月1日正式实施，是法定的国家药品标准，故该说法正确。"},{"no":42,"q":"瑞士医生巴拉塞尔苏斯主张将金属化学药物用于治疗，反对使用草药，并敦促炼丹术士把技术和知识用于从矿物中提炼化学药品。","answer":true,"explain":"巴拉塞尔苏斯（Paracelsus，1493—1541）主张金属化学药物用于治疗，反对使用草药，敦促炼丹术士停止炼制毫无作用的长生不老药，而应把技术和知识应用到从矿物提炼化学药品，以满足病人的需要，故该说法正确。"}]},{"id":"T","name":"五、名词解释","short":"名词解释","type":"term","points":3,"desc":"写出概念的核心定义与要点（每题3分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":43,"q":"药学","keys":[["现代化学","化学"],["医学"],["理论指导"],["研究","开发","生产","销售","使用","管理"],["治病","防病","预防","诊断"],["科学"]],"model":"药学是以现代化学、医学为主要理论指导，研究、开发、生产、销售、使用、管理用于治病、防病药物的一门科学。","explain":"药学定义有四个核心要素：理论指导（现代化学、医学）、工作环节（研究、开发、生产、销售、使用、管理）、对象与目的（治病、防病的药物）、学科属性（一门科学）。答题时需写全主要理论指导与各环节。"},{"no":44,"q":"药典","keys":[["国家","一个国家"],["药品标准","药品规格","标准、规格"],["法典"],["编纂","颁布"],["法定"],["规范"]],"model":"药典是一个国家记载药品标准、规格的法典，一般由国家药品监督管理局主持编纂、颁布实施，国际性药典则由公认的国际组织或有关国家协商编订。其重要特点是法定性和体例的规范化，是药品生产、供应、使用和监督管理部门共同遵循的法定依据。","explain":"药典属于国家药品标准，须抓住“国家记载药品标准、规格的法典”“法定性”“体例规范化”三个要点，并说明由药品监督管理部门主持编纂、颁布实施，是药品生产、经营、使用和监督管理的法定依据。"},{"no":45,"q":"药品","keys":[["预防","治疗","诊断"],["调节","生理机能"],["适应证","功能主治"],["用法","用量"],["物质"]],"model":"药品是指用于预防、治疗、诊断人的疾病，有目的地调节人的生理机能并规定有适应证或者功能主治、用法和用量的物质。药品包括生药、人工合成药物（化学药）与生物制品三大类，既具有一般商品的可购买性，又具有治病救人、使用不当会造成严重后果的特殊性。","explain":"药品定义强调用途（预防、治疗、诊断人的疾病）、作用方式（有目的地调节生理机能）和规范性（规定适应证或功能主治、用法用量），本质是物质。答题还应指出其包括生药、化学药与生物制品三大类及药品的特殊性。"},{"no":46,"q":"GAP","keys":[["Good Agriculture Practice","中药材生产质量管理规范","中药材生产"],["中药材","药材"],["种植","栽培","养殖"],["质量"],["规范","管理"]],"model":"GAP即Good Agriculture Practice，中药材生产质量管理规范，是用于指导中药材规范化种植、养殖的生产质量管理规范，对产地环境、生产过程、采收加工、包装贮藏等环节进行规范管理，从源头上保证中药材质量稳定、可控。","explain":"GAP是中药材生产质量管理规范的英文缩写（Good Agriculture Practice），与GLP、GMP、GCP、GSP同属药品全链条质量管理规范体系，核心是从药材种植、养殖源头抓起，规范生产全过程以保证药材质量。"}]},{"id":"Q","name":"六、简答题","short":"简答题","type":"short","points":6,"desc":"分点作答，写出关键要点（每题6分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":47,"q":"常见的药学学科有哪些？","keys":[["药物化学"],["药剂学"],["药理学"],["生药学"],["药物分析学"],["中药学","生物制药","药事管理","微生物与生化药学"]],"model":"常见的药学学科有：药物化学、药剂学、药理学、生药学、药物分析学、中药学、生物制药、药事管理等；此外还有微生物与生化药学、药物分析、中药药理等相关学科。","explain":"药学分支学科围绕药物的发现、制备、质量控制、作用机制和使用管理展开：药物化学研究药物结构与合成，药剂学研究剂型，药理学研究作用机制，生药学研究天然药物，药物分析学研究质量分析，中药学、生物制药、药事管理各具侧重。"},{"no":48,"q":"简述药学主攻的疾病方向（或药学的主要任务）。","keys":[["研究新药","新药"],["阐明","作用机理","作用机制"],["制剂"],["质量","用药安全"],["医药市场","药品管理"]],"model":"药学的主要任务包括：①研究新药，不断发现新药并应对新发现的疾病；②阐明药物的作用机理，为高效低毒药物研发提供依据；③研制新的制剂，解决用药是否方便、能否吸收、何时起效等问题；④控制药品质量，保证用药安全；⑤开拓医药市场，规范药品管理。","explain":"本题可结合药学五大任务作答：研究新药、阐明作用机理（如COX-1/COX-2选择性抑制剂的研发）、研制新制剂（肠溶片、控释片等）、控制药品质量、开拓医药市场并规范药品管理，五个方面缺一不可。"},{"no":49,"q":"结合你的专业，谈谈今后如何在药学领域中开展工作。","keys":[["化学","医学","基础"],["药物发现","新药","研发"],["质量","安全"],["临床","合理用药"],["跨学科","交叉","合作"],["学习","实践"]],"model":"可从以下方面展开：①打牢化学、医学、生物学等基础，理解药学以化学为基础、以临床医学为指导；②关注新药研发，参与药物发现、药效与安全性评价；③重视药品质量控制与用药安全，遵守GLP、GMP、GCP等规范；④发挥本专业优势，开展跨学科交叉合作；⑤加强学习与实践，树立规范意识和伦理意识。","explain":"开放题按要点给分。核心在于结合本专业特点，从药学五大任务切入：研究新药、阐明作用机理、研制新制剂、控制药品质量、规范药品管理；同时体现化学基础、临床导向、质量安全意识与跨学科合作精神。"}]},{"id":"E","name":"七、综合分析题","short":"综合题","type":"essay","points":12,"desc":"结合材料与本章知识分点作答（12分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":50,"q":"综合分析题：\n材料：《本草纲目》是明代李时珍编撰的药物学巨著，全书共52卷，约190万字，收载药物1892种，附方11000余首，插图1160幅，被译成英、日、朝、德、法、俄和拉丁等七种文字，英国生物学家达尔文称其为“1596年的百科全书”。\n请结合本章内容回答：\n（1）简述药学的概念，并说明研究药学为什么既要以化学为基础，又要以临床医学为指导；\n（2）从药学的起源与发展角度，简述现代药学发展的四个阶段；\n（3）指出《本草纲目》的作者、成书年代及其在世界药学史上的地位；\n（4）列出药学的五项任务；\n（5）谈谈你对药学学科地位的理解。","keys":[["李时珍"],["明代","明朝","1578"],["1892"],["现代化学","化学"],["医学","临床"],["天然药物","天然"],["合成"],["生物化学","40"],["生物药学","70年代","分子水平"],["研究新药","阐明","制剂","药品质量","药品管理"],["应用科学","交叉","基础"]],"model":"（1）药学是以现代化学、医学为主要理论指导，研究、开发、生产、销售、使用、管理用于治病、防病药物的一门科学。化学研究物质组成、结构与变化规律，是认识药物、设计药物和保证质量的基础；疾病的发现先于药物的发现，药物的应用最终服务于临床，因此研究药物应以临床医学为指导。\n（2）第一阶段：古代至19世纪末利用天然药物的时期；第二阶段：19世纪末药物合成的兴起（1908年提出化学治疗概念、1910年合成606）；第三阶段：20世纪40—60年代，合成药物大量上市的同时生物化学取得巨大进展；第四阶段：20世纪70年代以来，医学、化学、生物学紧密结合，从整体直达分子水平，多学科渗透交叉，称为生物药学时期。\n（3）作者李时珍，明代（1578年前后）；全书52卷，载药1892种，附方11000余首，插图1160幅，被译成七种文字，是举世闻名的药物学巨著，达尔文称之为“1596年的百科全书”，2011年金陵版入选世界记忆名录。\n（4）①研究新药；②阐明药物的作用机理；③研制新的制剂；④控制药品质量，保证用药安全；⑤开拓医药市场，规范药品管理。\n（5）药学是一门应用科学，与医学、化学、生物学等学科交叉，主要应用现代化学、医学、生物学、物理学的理论与成果研究与开发新药，直接服务于社会；它与医学、农学、林学、数学、物理、化学等学科并列，在现代科学中占有重要地位。","explain":"本题综合考查药学概念、发展史、本草著作与药学任务。答题时应按小问分点，概念题要写出“现代化学、医学”“研究、开发、生产、销售、使用、管理”“治病、防病药物”等关键词；发展阶段按四个阶段依次作答；《本草纲目》要抓住李时珍、明代、1892种、世界性药物学文献；任务答全五项；地位突出应用科学与多学科交叉。"}]}]},{"id":"P2","name":"第二章 生药学","shortName":[["植物药按药用部位分类可以分成哪几类（写出6类）？",[["根","根茎"],["茎","木"],["皮"],["叶"],["花"],["果实","种子"],["全草"],["藻","菌","地衣"]],"植物药按药用部位可分为：①根及根茎类；②茎木类；③皮类；④叶类；⑤花类；⑥果实及种子类；⑦全草类；⑧藻菌地衣类等（此外还有树脂类、加工类等）。分类有助于认识药材的形态特征、组织构造及鉴别规律。","植物药按药用部位分类是生药分类的重要方法。常见类别有根及根茎类（如人参、黄连）、茎木类、皮类（如厚朴、黄柏）、叶类、花类、果实及种子类、全草类、藻菌地衣类等；答出6类即可，分类与药材的显微、性状鉴别密切相关。"],["生药的鉴定有哪三级标准？",[["中国药典","中华人民共和国药典"],["国家药品监督管理局","国家药品标准","部颁","局颁"],["地方","省","自治区","直辖市"]],"我国生药（中药材）鉴定实行三级标准：①国家标准——《中华人民共和国药典》；②国家药品监督管理局药品标准（部颁/局颁药品标准）；③地方药品标准，即省、自治区、直辖市中药材标准（地方药材标准）。地方标准收载国家标准未收载的地区性药材，是国家药品标准的补充。","药品标准分三级：国家药典是最权威的法定标准；国家药品监督管理局（部颁/局颁）药品标准收载药典未收载的品种；地方药品标准（省、自治区、直辖市中药材标准）收载地区性习用药材。下级标准不得与上级标准相抵触。"],["生药学的主要任务是什么？",[["质量"],["变化规律","动态监控"],["真实性","有效性","安全性"],["资源"],["可持续"],["濒危","保护"],["人工栽培","规范化","种养"],["科学应用","新药"]],"生药学的主要任务有两大方面：①研究生药质量及其变化规律——研究生药质量评价方法学（真实性、有效性、安全性，建方法、定标准、判质量）和生药质量变化规律（在栽培、采收、加工、炮制、流通等过程中找规律、动态监控、保质量）；②研究生药资源及其可持续利用——珍稀濒危野生资源保护与利用（有药材用）、规范化人工栽培/种养（有优质药材用）、资源的科学应用（创新用，如发现新药）。","生药学任务可概括为“质量”与“资源”两条主线：质量方面包括质量评价方法学（真实性、有效性、安全性）和质量变化规律（栽培、采收、加工、炮制、流通全过程动态监控）；资源方面包括濒危野生资源保护与人工替代品、规范化人工栽培与引种、资源科学应用发现新药（如青蒿素、紫杉醇）。"]],"durationMin":20,"totalPoints":88,"target":80,"sections":[{"id":"A","name":"一、A1型题","short":"A1型题","type":"single","points":1,"desc":"每题只有一个最佳答案，请选出最符合题意的一项（每题1分）。","questions":[{"no":1,"q":"“生药”一词最早出现于我国哪个时期（　）","options":["汉代","唐代","北宋","明代","清代"],"answer":2,"explain":"北宋时期已出现“生药”一词，《东京梦华录》载北宋汴梁有“宋家生药铺、张家熟药铺”；《窦娥冤》中也有“生药局”的记载，明代太医院设生药库，清代有生药交进的规定，故C正确。"},{"no":2,"q":"生药（crude drug）的国际通用名称是（　）","options":["中文名","拉丁名","英文名","日文名","商品名"],"answer":1,"explain":"生药名称包括中文名、拉丁名、英文名和日文名等，国际通用名称是拉丁名，拉丁学名也是药材品种鉴定和保证用药准确的重要依据，故B正确。"},{"no":3,"q":"下列不属于生药天然来源的是（　）","options":["植物","动物","矿物","海洋生物","人工合成的化学原料药"],"answer":4,"explain":"生药是未经加工或只经简单加工的、具有医疗或保健作用的植物、动物和矿物等天然来源的药物，来源包括植物、动物、矿物和海洋生物；人工合成的化学原料药属于化学药，不属于生药，故E正确。"},{"no":4,"q":"道地药材是指（　）","options":["全国各地均可大量生产的药材","源于特定产区、货真质优的生药，一般以产地命名","从国外进口的药材","经过炮制加工的中成药","价格最高的药材"],"answer":1,"explain":"道地药材是指源于特定产区、货真质优的生药（特定产区所产的优质药材），一般以产地命名，是在特定地理气候条件和长期生产实践中形成的，如“浙八味”“四大怀药”等，故B正确。"},{"no":5,"q":"下列药材中，不属于“浙八味”的是（　）","options":["杭白菊","温郁金","浙贝母","玄参","铁皮石斛"],"answer":4,"explain":"“浙八味”是白术、白芍、杭白菊、温郁金、浙贝母、玄参、麦冬、延胡索；铁皮石斛属于2018年浙江省确定的“新浙八味”，故E正确。"},{"no":6,"q":"下列不属于我国十大道地药材产区的是（　）","options":["怀药","浙药","川药","云贵药","蒙药"],"answer":4,"explain":"我国十大道地药材产区为：关药、北药、怀药、浙药、江南药、川药、云贵药、广药、西药、藏药。蒙药不在十大道地药材产区之列，故E正确。"},{"no":7,"q":"19世纪初叶正式使用Pharmakognosie（生药学）这一学科名称的德国学者是（　）","options":["T. W. Martius","Dioscorides","Galen","Paracelsus","Serturner"],"answer":0,"explain":"19世纪初叶德国学者T. W. Martius正式使用Pharmakognosie这一学科名称，其中Pharmakon意为药物，gnosis意为知识。1880年日本学者大井玄洞译著《生药学》，我国赵燏黄于1911年将“生药学”一词带回中国，故A正确。"},{"no":8,"q":"我国生药学的奠基人、被誉为本草学家的学者是（　）","options":["李时珍","赵燏黄","徐国钧","陈克恢","楼之岑"],"answer":1,"explain":"赵燏黄（1883—1960）1905年自费留学日本，1911年回国时带回“生药学”一词，是我国生药学的奠基人；他还用石灰法从麻黄中提取麻黄素，与徐伯鋆合著《现代本草生药学》，故B正确。"},{"no":9,"q":"1880年译著《生药学》、最早使用“生药学”日文名称的日本学者是（　）","options":["大井玄洞","柴田承二","木村正彦","宫本武藏","田中芳男"],"answer":0,"explain":"1880年日本学者大井玄洞译著《生药学》，使“生药学”成为学科名称。我国学者赵燏黄1905年留学日本，1911年回国时带回“生药学”一词，故A正确。"},{"no":10,"q":"《神农本草经》将365种药物分为上、中、下三品，其中上品、中品、下品的药物种数分别是（　）","options":["120、120、125","125、120、120","100、120、145","120、125、120","150、100、115"],"answer":0,"explain":"《神农本草经》载药365种，包括植物药252种、动物药67种、矿物药46种，采用上品120种、中品120种、下品125种的三品分类法，是我国已知最早的药物专著，故A正确。"},{"no":11,"q":"首创药物自然属性分类方法的本草著作是（　）","options":["《神农本草经》","《本草经集注》","《新修本草》","《本草纲目》","《经史证类备急本草》"],"answer":1,"explain":"《本草经集注》为南朝陶弘景所著，载药730种，首创药物自然属性分类方法，强调产地和采制方法与疗效的关系，并记载了火烧试验、对光照视等鉴别方法，故B正确。"},{"no":12,"q":"我国第一部国家药典，也是世界上最早的药典，并且开创本草著作图文对照先例的是（　）","options":["《神农本草经》","《本草经集注》","《新修本草》","《本草图经》","《本草纲目》"],"answer":2,"explain":"唐代苏敬等人编撰的《新修本草》是我国第一部国家药典，也是世界上最早的国家药典，开创了本草著作图文对照的先例，并收载安息香、龙脑、胡椒、诃子、郁金、茴香、阿魏、马钱子、没药等外来药物，故C正确。"},{"no":13,"q":"《本草纲目拾遗》的作者是（　）","options":["李时珍","赵学敏","吴其浚","唐慎微","苏颂"],"answer":1,"explain":"《本草纲目拾遗》为清代赵学敏所著，主要作用是增补品种、订正错误、辨析异同、纠正纰缪；《植物名实图考》为清代吴其浚所著，以绘图精细著称，故B正确。"},{"no":14,"q":"生药质量评价中，“有效性”评价的对象是（　）","options":["药用部位是否真实","药效成分","内源性和外源性有害物质","药材价格","药材包装"],"answer":1,"explain":"生药质量评价包括真实性（药用部位，采用性状、显微、理化、分子鉴别）、有效性（药效成分，采用HPLC、GC、TLC及效应评价等方法）、安全性（有害物质，包括内源性及外源性有害物质），故B正确。"},{"no":15,"q":"人参安全性评价中，农药残留（拟除虫菊酯类总量）的测定常采用（　）","options":["原子吸收分光光度法","GC-MS联用法","HPLC法","TLC法","酸碱滴定法"],"answer":1,"explain":"人参安全性评价中，重金属及有害元素用原子吸收分光光度仪测定，农药残留用GC-MS联用测定。USP规定人参总重金属含量不得超过20 μg/g，拟除虫菊酯类农药残留总量不得超过3.0 mg/kg，故B正确。"},{"no":16,"q":"因发现青蒿素而获得2015年诺贝尔生理学或医学奖的科学家是（　）","options":["屠呦呦","弗莱明","钱恩","弗洛里","埃尔利希"],"answer":0,"explain":"屠呦呦从东晋葛洪《肘后备急方》“青蒿一握，以水二升渍，绞取汁，尽服之”中获得启发，成功提取青蒿素，挽救了全球特别是发展中国家数百万人的生命，2011年获拉斯克奖，2015年获诺贝尔生理学或医学奖，故A正确。"},{"no":17,"q":"紫杉醇最早是从哪种植物中分离得到的（　）","options":["银杏","黄花蒿","短叶红豆杉","萝芙木","西洋参"],"answer":2,"explain":"紫杉醇（taxol）是从短叶红豆杉（Taxus brevifolia）中分离得到的抗肿瘤成分，其制剂最早由美国国立癌症研究所研制开发，1992年美国FDA批准上市用于治疗晚期卵巢癌，故C正确。"},{"no":18,"q":"银杏叶提取物EGb761（梯波宁）主要用于治疗（　）","options":["疟疾","晚期卵巢癌","心脑血管疾病","细菌性痢疾","糖尿病"],"answer":2,"explain":"银杏叶按一定工艺制备的提取物EGb761（梯波宁）用于心脑血管疾病，银杏叶制剂最早由德国联邦药品监督管理局批准上市，是全球植物药制剂的领军品种，故C正确。"},{"no":19,"q":"我国于1993年禁止出售、收购、运输、携带、邮寄的濒危动物药材是（　）","options":["牛黄","麝香","虎骨","鹿茸","蛇胆"],"answer":2,"explain":"我国已于1993年禁止出售、收购、运输、携带、邮寄虎骨，并以人工虎骨、人工麝香替代虎骨、麝香，以人工牛黄、人工体外培育牛黄替代天然牛黄，体现了珍稀濒危野生资源保护与人工替代品的研究思路，故C正确。"},{"no":20,"q":"2015年版《中国药典》规定，人参含人参皂苷Rg1和Re之和不得少于（　）","options":["0.1%","0.2%","0.3%","0.5%","1.0%"],"answer":2,"explain":"2015年版《中国药典》规定人参含Rg1和Re之和不得少于0.3%，Rb1不得少于0.2%；USP规定Rg1不得少于0.2%、Rb1不得少于0.1%。这些限量指标构成了人参有效性的质量标准，故C正确。"},{"no":21,"q":"我国生药学发展的起步阶段是（　）","options":["20世纪20—40年代","20世纪50—70年代","20世纪80年代至今","19世纪末至20世纪初","21世纪初"],"answer":0,"explain":"我国生药学发展分为三个阶段：20世纪20—40年代为起步阶段（较少涉及国内生药）；50—70年代为发展阶段（以国内生药形态和组织描述为主）；80年代至今为现代生药学阶段，故A正确。"}]},{"id":"B","name":"二、B1型题","short":"B1型题","type":"match","points":1,"desc":"每组题共用一组备选答案，每题只能选择其中一个最佳答案（每题1分）。","questions":[{"no":22,"group":"B1-1","q":"陶弘景所著、载药730种、首创药物自然属性分类方法的著作是（　）","options":["《神农本草经》","《本草经集注》","《新修本草》","《经史证类备急本草》","《本草纲目》"],"answer":1,"explain":"《本草经集注》为南朝陶弘景所著，载药730种，首创药物自然属性分类方法，并强调产地和采制方法与疗效的关系。它晚于《神农本草经》，早于《新修本草》，故本组选B。"},{"no":23,"group":"B1-1","q":"唐代苏敬等编撰、我国第一部国家药典、开创图文对照先例的著作是（　）","options":["《神农本草经》","《本草经集注》","《新修本草》","《经史证类备急本草》","《本草纲目》"],"answer":2,"explain":"《新修本草》由唐代苏敬等人编撰，是我国第一部国家药典，也是世界上最早的国家药典，开创本草著作图文对照的先例，并收载多种外来药物，故本组选C。"},{"no":24,"group":"B1-1","q":"北宋唐慎微编撰、载药1746种、每味药有附图的著作是（　）","options":["《神农本草经》","《本草经集注》","《新修本草》","《经史证类备急本草》","《本草纲目》"],"answer":3,"explain":"《经史证类备急本草》（证类本草）为北宋唐慎微所著，载药1746种，每味药有附图，描述细致、重视产地、强调道地、附方较多，故本组选D。"},{"no":25,"group":"B1-2","q":"发现麻黄中麻黄碱药理作用的学者是（　）","options":["赵燏黄","徐国钧","陈克恢","屠呦呦","吴其浚"],"answer":2,"explain":"陈克恢发现麻黄中麻黄碱的药理作用，推动了麻黄碱的临床应用；此前麻黄虽为我国出口大宗药材，麻黄素却依赖进口，赵燏黄后来用石灰法提取麻黄素改变了这一局面，故本组选C。"},{"no":26,"group":"B1-2","q":"主编《药材学》和《生药学》第一版的学者是（　）","options":["赵燏黄","徐国钧","陈克恢","屠呦呦","吴其浚"],"answer":1,"explain":"徐国钧主编《药材学》（我国生药学发展中的第一部大型参考书），并主编《生药学》第一版（1987年）、第二版（1995年），对我国生药学教材建设贡献突出，故本组选B。"},{"no":27,"group":"B1-2","q":"从《肘后备急方》获得启发、成功提取青蒿素并获诺贝尔奖的科学家是（　）","options":["赵燏黄","徐国钧","陈克恢","屠呦呦","吴其浚"],"answer":3,"explain":"屠呦呦从东晋葛洪《肘后备急方》记载中获得启发，改进提取方法获得青蒿素，2011年获拉斯克奖、2015年获诺贝尔生理学或医学奖，被誉为“拯救2亿人口”的发现，故本组选D。"},{"no":28,"group":"B1-3","q":"用于替代天然牛黄的珍稀濒危资源人工替代品是（　）","options":["人工牛黄","人工麝香","管花肉苁蓉","短叶红豆杉","银杏"],"answer":0,"explain":"天然牛黄量少价高，人工牛黄价廉易得，人工体外培育牛黄可规模化生产，二者可作为天然牛黄的替代品，属于珍稀濒危野生资源保护中的人工替代品范畴，故本组选A。"},{"no":29,"group":"B1-3","q":"用于替代麝香的珍稀濒危资源人工替代品是（　）","options":["人工牛黄","人工麝香","管花肉苁蓉","短叶红豆杉","银杏"],"answer":1,"explain":"人工麝香、人工虎骨分别用于替代麝香、虎骨；我国已于1993年禁止出售、收购、运输、携带、邮寄虎骨，以保护濒危野生资源，故本组选B。"},{"no":30,"group":"B1-3","q":"紫杉醇的植物来源是（　）","options":["人工牛黄","人工麝香","管花肉苁蓉","短叶红豆杉","银杏"],"answer":3,"explain":"紫杉醇（taxol）从短叶红豆杉（Taxus brevifolia）中分离得到，1992年被美国FDA批准上市用于治疗晚期卵巢癌，是生药资源科学应用、发现新药的典型例子，故本组选D。"}]},{"id":"X","name":"三、X型题","short":"X型题","type":"multi","points":2,"desc":"每题有2个或以上正确答案；全部选对得2分，少选、错选、多选不得分。","questions":[{"no":31,"q":"生药质量评价主要包括下列哪些方面（　）","options":["真实性（药用部位）","有效性（药效成分）","安全性（有害物质）","价格高低","包装美观"],"answers":[0,1,2],"explain":"生药质量评价方法学包括真实性（药用部位）、有效性（药效成分）、安全性（有害物质，包括内源性及外源性有害物质）三方面，强调“建方法、定标准、判质量”；价格和包装不属于质量评价的核心维度，故A、B、C正确。"},{"no":32,"q":"生药常用的鉴别方法包括（　）","options":["性状鉴别","显微鉴别","理化鉴别","分子鉴别","主观臆测"],"answers":[0,1,2,3],"explain":"生药真实性鉴别包括药用部位形态学的性状鉴别、显微鉴别，基于化学成分的理化鉴别（HPLC、GC、TLC等）和基于遗传物质DNA分子标记的分子鉴别。主观臆测不是科学鉴别方法，故A、B、C、D正确。"},{"no":33,"q":"下列属于生药学相关概念的有（　）","options":["中药材","饮片","中成药","道地药材","人工合成的化学原料药"],"answers":[0,1,2,3],"explain":"中药包括中药材、饮片和中成药；道地药材是源于特定产区、货真质优的生药。生药与中药材、饮片、中成药、草药、天然药物等概念密切相关；人工合成的化学原料药属于化学药，不是生药学相关概念，故A、B、C、D正确。"},{"no":34,"q":"生药学的发展方向与趋势包括（　）","options":["研究对象更加丰富多样，如极端环境生物、微生物、海洋生物","研究手段日益先进，如数码显微成像技术","建立引领世界的中药标准","基于等效/主效成分群建立多指标成分含量和指纹图谱整体控制的质量标准","只依赖传统形态描述，排斥现代分析技术"],"answers":[0,1,2,3],"explain":"生药学的发展方向包括研究对象更加丰富多样（极端环境生物、微生物、海洋生物）、研究领域拓展与深入、研究手段日益先进（数码显微成像等）；发展趋势是更加注重创新研究方法，基于等效/主效成分群建立多指标成分含量和指纹图谱整体控制的质量标准，并建立引领世界的中药标准，故A、B、C、D正确。"}]},{"id":"J","name":"四、判断题","short":"判断题","type":"judge","points":1,"desc":"判断下列说法是否正确（每题1分）。","questions":[{"no":35,"q":"生药是指取自植物、动物、矿物的整体或某一部分，未经加工或只经简单加工而成的药物。","answer":true,"explain":"生药（crude drug）是未经加工或只经简单加工的、具有医疗或保健作用的植物、动物和矿物等天然来源的药物，即“生货原药”，如信石、西洋参、草果、金钱白花蛇等，故该说法正确。"},{"no":36,"q":"中药包括中药材、饮片和中成药。","answer":true,"explain":"中药是指依据中医学理论和临床经验应用于医疗保健的生药，包括中药材、饮片和中成药三大类；中草药则是中药和草药的统称，故该说法正确。"},{"no":37,"q":"《新修本草》是我国第一部国家药典，也是世界上最早的药典，并开创了本草著作图文对照的先例。","answer":true,"explain":"唐代苏敬等人编撰的《新修本草》是我国第一部国家药典，也是世界上最早的国家药典，开创了图文对照的先例，收载中药852种并记载了多种外来药物，故该说法正确。"},{"no":38,"q":"生药学（Pharmacognosy）这一学科名称最早由日本学者大井玄洞正式使用。","answer":false,"explain":"19世纪初叶德国学者T. W. Martius正式使用Pharmakognosie这一学科名称；1880年日本学者大井玄洞译著《生药学》；我国赵燏黄1911年带回“生药学”一词。故该说法错误。"},{"no":39,"q":"珍稀濒危野生资源保护可以通过研究人工替代品来实现，如人工牛黄、人工麝香。","answer":true,"explain":"应对珍稀濒危野生资源短缺，可研究人工替代品：人工牛黄、人工体外培育牛黄替代天然牛黄，人工虎骨、人工麝香替代虎骨、麝香。这体现了生药资源可持续利用中“有药材用”的思路，故该说法正确。"},{"no":40,"q":"赵燏黄被誉为我国生药学的奠基人，他曾用石灰法提取麻黄素。","answer":true,"explain":"赵燏黄（1883—1960）1905年留学日本，1911年带回“生药学”一词，是我国生药学奠基人；他用简单设备创造石灰法提取麻黄素工艺，1940—1945年提取300多公斤麻黄素，改变了麻黄素依赖进口的历史，故该说法正确。"},{"no":41,"q":"生药学研究对象正从陆地走向海洋，从常见生物扩展到极端环境生物和微生物。","answer":true,"explain":"生药学的发展方向之一是研究对象更加丰富多样，包括极端环境生物、微生物、海洋生物等，同时研究领域不断拓展、研究手段日益先进，故该说法正确。"},{"no":42,"q":"中成药与中药饮片是同一概念，二者没有区别。","answer":false,"explain":"中药包括中药材、饮片和中成药：中药材是未经加工或只经简单加工的药材；饮片是中药材经净制、切制、炮炙等加工后可直接用于调配或制剂的产品；中成药是以中药材或饮片为原料，按处方和工艺制成的一定剂型的中药制品。三者概念不同，故该说法错误。"}]},{"id":"T","name":"五、名词解释","short":"名词解释","type":"term","points":3,"desc":"写出概念的核心定义与要点（每题3分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":43,"q":"生药","keys":[["未经加工","简单加工"],["植物","动物","矿物"],["天然来源","天然"],["医疗","保健"],["药物"]],"model":"生药（crude drug）是指未经加工或只经简单加工的、具有医疗或保健作用的植物、动物和矿物等天然来源的药物，即“生货原药”，如西洋参、草果、信石、金钱白花蛇等。","explain":"生药的定义要抓住来源（植物、动物、矿物等天然来源）、加工程度（未经加工或只经简单加工）、用途（医疗或保健）三个要素，并理解“生货原药”的含义；注意生药与中药、天然药物、药品等概念的联系与区别。"},{"no":44,"q":"生药学","keys":[["本草学","植物学","动物学","矿物学","化学","药理学","中医学"],["生药"],["名称","来源","生产","采制","鉴定","化学成分","医疗用途","品质评价","开发利用"],["药学","基础课程","科学"]],"model":"生药学（Pharmacognosy）是应用本草学、植物学、动物学、矿物学、化学、药理学和中医学等学科知识，来研究生药（药材）的名称、来源、生产、采制、鉴定、化学成分、医疗用途、品质评价及开发利用的一门药学专业基础课程。它是一门研究生药质量的科学，属于应用性基础学科。","explain":"生药学定义需答出多学科知识基础（本草学、植物学、动物学、矿物学、化学、药理学、中医学等）和研究内容（名称、来源、生产、采制、鉴定、化学成分、医疗用途、品质评价、开发利用），并指出它是药学专业基础课程、研究生药质量的科学。"},{"no":45,"q":"道地药材","keys":[["特定产区"],["货真质优","优质"],["生药","药材"],["产地命名","产地"],["疗效","稳定"]],"model":"道地药材是指源于特定产区、货真质优的生药（特定产区所产的优质药材），一般以产地命名，是在特定地理气候条件和长期生产实践中形成的产地适宜、品种优良、产量高、炮制考究、疗效突出且带有地域性特点的药材，如“浙八味”。","explain":"道地药材抓住“特定产区”“货真质优”“以产地命名”三个核心，并可补充其形成与特定地理位置、气候等自然条件及历史演变有关，具有最佳和稳定的药效，如浙八味、四大怀药等。"},{"no":46,"q":"GAP","keys":[["Good Agriculture Practice","中药材生产质量管理规范"],["中药材"],["种植","栽培","养殖"],["质量"],["规范","管理"]],"model":"GAP即Good Agriculture Practice，中药材生产质量管理规范，是中药材种植、养殖全过程的质量管理规范，通过对产地环境、种子种苗、生产过程、采收加工、包装贮运等环节的规范管理，保证中药材质量稳定、可控，是生药资源可持续利用和规范化人工栽培的重要保障。","explain":"GAP即Good Agriculture Practice（中药材生产质量管理规范），属药品全链条质量管理规范之一（与GLP、GMP、GCP、GSP并列）；核心是从药材生产的源头和全过程进行规范管理，保证中药材质量稳定可控，支撑生药的规范化人工栽培与种养。"}]},{"id":"Q","name":"六、简答题","short":"简答题","type":"short","points":6,"desc":"分点作答，写出关键要点（每题6分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":47,"q":"植物药按药用部位分类可以分成哪几类（写出6类）？","keys":[["根","根茎"],["茎","木"],["皮"],["叶"],["花"],["果实","种子"],["全草"],["藻","菌","地衣"]],"model":"植物药按药用部位可分为：①根及根茎类；②茎木类；③皮类；④叶类；⑤花类；⑥果实及种子类；⑦全草类；⑧藻菌地衣类等（此外还有树脂类、加工类等）。分类有助于认识药材的形态特征、组织构造及鉴别规律。","explain":"植物药按药用部位分类是生药分类的重要方法。常见类别有根及根茎类（如人参、黄连）、茎木类、皮类（如厚朴、黄柏）、叶类、花类、果实及种子类、全草类、藻菌地衣类等；答出6类即可，分类与药材的显微、性状鉴别密切相关。"},{"no":48,"q":"生药的鉴定有哪三级标准？","keys":[["中国药典","中华人民共和国药典"],["国家药品监督管理局","国家药品标准","部颁","局颁"],["地方","省","自治区","直辖市"]],"model":"我国生药（中药材）鉴定实行三级标准：①国家标准——《中华人民共和国药典》；②国家药品监督管理局药品标准（部颁/局颁药品标准）；③地方药品标准，即省、自治区、直辖市中药材标准（地方药材标准）。地方标准收载国家标准未收载的地区性药材，是国家药品标准的补充。","explain":"药品标准分三级：国家药典是最权威的法定标准；国家药品监督管理局（部颁/局颁）药品标准收载药典未收载的品种；地方药品标准（省、自治区、直辖市中药材标准）收载地区性习用药材。下级标准不得与上级标准相抵触。"},{"no":49,"q":"生药学的主要任务是什么？","keys":[["质量"],["变化规律","动态监控"],["真实性","有效性","安全性"],["资源"],["可持续"],["濒危","保护"],["人工栽培","规范化","种养"],["科学应用","新药"]],"model":"生药学的主要任务有两大方面：①研究生药质量及其变化规律——研究生药质量评价方法学（真实性、有效性、安全性，建方法、定标准、判质量）和生药质量变化规律（在栽培、采收、加工、炮制、流通等过程中找规律、动态监控、保质量）；②研究生药资源及其可持续利用——珍稀濒危野生资源保护与利用（有药材用）、规范化人工栽培/种养（有优质药材用）、资源的科学应用（创新用，如发现新药）。","explain":"生药学任务可概括为“质量”与“资源”两条主线：质量方面包括质量评价方法学（真实性、有效性、安全性）和质量变化规律（栽培、采收、加工、炮制、流通全过程动态监控）；资源方面包括濒危野生资源保护与人工替代品、规范化人工栽培与引种、资源科学应用发现新药（如青蒿素、紫杉醇）。"}]},{"id":"E","name":"七、综合分析题","short":"综合题","type":"essay","points":12,"desc":"结合材料与本章知识分点作答（12分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":50,"q":"综合分析题：\n材料：青蒿素是治疗疟疾的特效药。20世纪60年代，疟原虫对奎宁类药物已产生抗药性，屠呦呦和研究团队从东晋葛洪《肘后备急方》“青蒿一握，以水二升渍，绞取汁，尽服之”的记载中获得启发，成功提取出青蒿素，被誉为“拯救2亿人口”的发现。2011年屠呦呦获拉斯克临床医学奖，2015年获诺贝尔生理学或医学奖。\n请结合本章内容回答：\n（1）简述生药与生药学的概念；\n（2）从生药资源及其可持续利用的角度，说明青蒿素的发现体现了哪一方面的内容，并列举其他两种资源科学应用发现新药的例子；\n（3）生药学的主要任务有哪些？\n（4）生药质量评价包括哪些方面？常用哪些鉴别方法？\n（5）简述生药学的发展趋势。","keys":[["生药","crude drug"],["未经加工","简单加工"],["植物","动物","矿物"],["生药学","Pharmacognosy"],["质量"],["资源","可持续"],["青蒿素","科学应用","新药"],["紫杉醇","银杏"],["真实性","有效性","安全性"],["性状","显微","理化","分子"],["等效","主效成分群","指纹图谱","标准"]],"model":"（1）生药是指未经加工或只经简单加工的、具有医疗或保健作用的植物、动物和矿物等天然来源的药物（生货原药）。生药学是应用本草学、植物学、动物学、矿物学、化学、药理学和中医学等学科知识，研究生药的名称、来源、生产、采制、鉴定、化学成分、医疗用途、品质评价及开发利用的一门药学专业基础课程，是一门研究生药质量的科学。\n（2）青蒿素从黄花蒿中发现并开发为新药，体现了生药资源可持续利用中“资源的科学应用——发现新药（创新用）”这一方面。其他例子：从短叶红豆杉发现紫杉醇（1992年FDA批准用于晚期卵巢癌）；银杏叶提取物EGb761（梯波宁）用于心脑血管疾病。\n（3）①研究生药质量及其变化规律：包括质量评价方法学（真实性、有效性、安全性）和质量变化规律（找规律、动态监控、保质量）；②研究生药资源及其可持续利用：珍稀濒危野生资源保护与利用（有药材用）、规范化人工栽培/种养（有优质药材用）、资源科学应用（创新用）。\n（4）质量评价包括真实性（药用部位）、有效性（药效成分）、安全性（有害物质）三方面。常用鉴别方法有：性状鉴别、显微鉴别、理化鉴别（HPLC、GC、TLC等）和分子鉴别（DNA分子标记）；安全性评价可用原子吸收分光光度法测重金属、GC-MS测农药残留等。\n（5）生药学发展趋势：更加注重创新研究方法，质量控制从指标成分向等效/主效成分群发展；基于等效/主效成分群建立多指标成分含量和指纹图谱整体控制的质量标准，建立引领世界的中药标准（我国正承担USP-HMC、欧洲药典等百余项中药材标准起草）；研究对象更加丰富多样（极端环境生物、微生物、海洋生物），研究手段日益先进（数码显微成像等）。","explain":"本题以青蒿素为案例综合考查生药学概论。答题时第（1）问要写出生药和生药学的定义要点；第（2）问要准确定位为资源科学应用中发现新药，并列举紫杉醇、银杏叶制剂；第（3）问围绕质量与资源两大任务展开；第（4）问按真实性、有效性、安全性及性状、显微、理化、分子鉴别组织；第（5）问突出等效/主效成分群、指纹图谱、中药标准及研究对象和手段的拓展。"}]}]},{"id":"P3","name":"第三章 天然药物化学","shortName":[["常见的天然药物化学成分提取方法有哪些（写出6种）？",[["浸渍法"],["渗漉法"],["煎煮法"],["回流法","连续回流法"],["水蒸气蒸馏法"],["超临界流体萃取法"],["超声波提取法"],["微波提取法"],["酶提取法","半仿生提取法","超高压提取法"]],"常见提取方法有：①浸渍法；②渗漉法；③煎煮法；④回流法和连续回流法；⑤水蒸气蒸馏法；⑥超临界流体萃取法；⑦超声波提取法；⑧微波提取法；⑨酶提取法、半仿生提取法、超高压提取法等。其中溶剂提取法遵循“相似相溶”规律。","天然药物化学成分提取方法可分为经典溶剂提取法（浸渍法、渗漉法、煎煮法、回流法、连续回流法）、水蒸气蒸馏法、超临界流体萃取法以及现代辅助提取法（超声波、微波、酶、半仿生、超高压等）。答出6种并简要说明适用特点即可。"],["常见天然药物化学成分分离纯化方法有哪些（写出6种）？",[["酸碱溶剂法"],["溶剂分配法","萃取"],["沉淀法","试剂沉淀","水-醇","铅盐沉淀"],["柱色谱法","硅胶","氧化铝"],["聚酰胺色谱"],["离子交换色谱"],["凝胶过滤色谱","分子筛"]],"常见分离纯化方法有：①溶剂法：酸碱溶剂法、溶剂分配法（萃取和连续萃取法）；②沉淀法：试剂沉淀法（如水—醇法沉淀多糖）、铅盐沉淀法（沉淀羧基、酚羟基类成分）；③色谱分离法：柱色谱法（常用硅胶或氧化铝）、聚酰胺色谱（氢键缔合）、离子交换色谱、凝胶过滤色谱（分子筛）等。","分离纯化方法分三类记忆：溶剂法（酸碱溶剂法利用酸碱性、溶剂分配法即萃取/连续萃取）、沉淀法（试剂沉淀法如水-醇法沉淀多糖、铅盐沉淀法沉淀羧基和酚羟基类成分）、色谱法（柱色谱、聚酰胺色谱、离子交换色谱、凝胶过滤色谱）。答出6种即可。"],["天然药物化学在发扬祖国医药学中的作用有哪些？",[["药效物质基础"],["剂型"],["质量"],["炮制"],["新资源","资源"],["新药"]],"天然药物化学在发扬祖国医药学中的作用有：①探讨中药防病治病的药效物质基础（单味中药及复方中药）；②改进传统药物剂型，提高临床疗效（如实现“三效”“三小”“五便”）；③控制中药材及其制剂的质量；④为中药炮制提供科学依据（增效减毒，如大黄、黄芩的炮制研究）；⑤扩大药物新资源（如从三颗针提取小檗碱）；⑥新药创制（以天然成分作为先导化合物进行结构改造）。","本题对应本章“天然药物化学在发扬祖国医药学中的应用”一节，共六个方面：药效物质基础、改进剂型、质量控制、炮制科学依据、扩大新资源、新药创制。每点可举一例：复方研究、免煎中药、麻黄碱含量变化、大黄/黄芩炮制、三颗针提取小檗碱、古柯碱改造为普鲁卡因。"]],"durationMin":20,"totalPoints":88,"target":80,"sections":[{"id":"A","name":"一、A1型题","short":"A1型题","type":"single","points":1,"desc":"每题只有一个最佳答案，请选出最符合题意的一项（每题1分）。","questions":[{"no":1,"q":"天然药物化学是应用现代科学理论与方法，研究天然药物中化学成分的学科。它在什么水平上研究天然药物的药效物质基础及其防治疾病规律（　）","options":["整体水平","器官水平","细胞水平","分子水平","生态水平"],"answer":3,"explain":"天然药物化学是在分子水平上研究天然药物的药效物质基础及其防治疾病规律的一门综合性学科，属于药学与中药学之间的桥梁学科，故D正确。"},{"no":2,"q":"天然药物化学在学科体系中处于什么地位（　）","options":["医学与药学的桥梁学科","中药学与药学之间的桥梁学科","化学与物理学的桥梁学科","基础医学与临床医学的桥梁学科","生物学与工程学的桥梁学科"],"answer":1,"explain":"天然药物化学以提取分离为手段，把中药学（中药药理、炮制、鉴定、栽培）与药学（药理学、合成、制剂、分析）联系起来，是中药学与药学之间的桥梁学科，故B正确。"},{"no":3,"q":"第一个被分离出来的天然药物单体化合物是（　）","options":["青蒿素","利血平","吗啡","阿托品","小檗碱"],"answer":2,"explain":"吗啡（morphine）是第一个被分离的天然药物单体化合物，1806年泽尔蒂纳成功分离出吗啡晶体，1926年推测其结构式，1952年完成全流程合成并证实分子式和结构式，故C正确。"},{"no":4,"q":"降压药利血平（reserpine）最早是从哪种植物中提取分离得到的（　）","options":["萝芙木","金鸡纳树","黄连","颠茄","银杏"],"answer":0,"explain":"利血平于1952年从萝芙木中提取分离得到，是降血压药；1956年完成了萝芙木的全流程合成，证实了其分子式和结构式。金鸡纳树皮含奎宁，颠茄含阿托品，故A正确。"},{"no":5,"q":"青蒿素属于哪一类天然药物化学成分（　）","options":["生物碱类","黄酮类","倍半萜类","蒽醌类","强心苷类"],"answer":2,"explain":"青蒿素属于倍半萜类成分，其特征结构为过氧键（抗疟活性基团，加热易破坏）和δ-内酯环（易水解）；青蒿素不溶于水，制剂时有困难，故C正确。"},{"no":6,"q":"下列提取方法中，只能用水作为溶剂的是（　）","options":["浸渍法","渗漉法","煎煮法","回流法","水蒸气蒸馏法"],"answer":2,"explain":"煎煮法的溶剂只能是水，适用于遇热稳定成分，禁用范围包括热敏性成分、含糖丰富的成分和含挥发油成分；浸渍法、渗漉法、回流法可用不同溶剂，故C正确。"},{"no":7,"q":"适用于提取遇热不稳定成分的提取方法是（　）","options":["煎煮法","回流法","浸渍法","连续回流法","水蒸气蒸馏法"],"answer":2,"explain":"浸渍法和渗漉法适用于遇热不稳定成分以及含多量淀粉、树脂、果胶、粘液质的天然药物；煎煮法、回流法、连续回流法均需加热，适用于遇热稳定成分，故C正确。"},{"no":8,"q":"提取挥发油的首选方法是（　）","options":["浸渍法","煎煮法","回流法","水蒸气蒸馏法","超临界流体萃取法"],"answer":3,"explain":"水蒸气蒸馏法适用于具有挥发性、能随水蒸气蒸馏而不被破坏的成分，如挥发油、小分子生物碱（烟碱、槟榔碱）、小分子香豆素、苯醌、萘醌等，是挥发油提取的首选方法，故D正确。"},{"no":9,"q":"超临界流体萃取法中最常用的超临界流体是（　）","options":["水","乙醇","二氧化碳","氮气","氧气"],"answer":2,"explain":"超临界流体萃取常用二氧化碳、氧化亚氮、乙烷等，其中CO2最常用；CO2极性非常小，特别适用于非极性或极性较小物质的提取，故C正确。"},{"no":10,"q":"用超临界CO2萃取极性较大物质时，通常需要加入（　）","options":["抗氧化剂","夹带剂","催化剂","絮凝剂","乳化剂"],"answer":1,"explain":"超临界CO2极性非常小，提取极性较大物质时需要加入合适的夹带剂（如甲醇、乙醇和水等）以增大溶剂的溶解性；这是超临界CO2萃取的特点之一，故B正确。"},{"no":11,"q":"超声波提取法的主要原理是（　）","options":["氢键缔合","空化作用","相似相溶","分子筛作用","酸碱中和"],"answer":1,"explain":"超声波提取法利用超声波空化作用破坏细胞，使溶剂易于渗透，同时超声波能传递巨大能量使药材和溶剂作高速运动；空化作用指液体中微小气泡核在超声波作用下膨胀、突然闭合产生冲击波的动力学过程，故B正确。"},{"no":12,"q":"微波提取法仅适用于下列哪类成分（　）","options":["对热不稳定的成分","对热稳定的成分","含挥发油成分","水溶性生物碱","蛋白质类成分"],"answer":1,"explain":"微波提取法利用高频电磁波穿透萃取媒质，使植物细胞内温度突然升高导致细胞破碎，提取时间短、效率高、符合环保要求，但仅适用于对热稳定的成分，故B正确。"},{"no":13,"q":"浸渍法的主要缺点是（　）","options":["只能用水作溶剂","溶剂用量大、提取效率低，水溶液易发霉","需要高温加热","不能提取对热不稳定成分","设备造价高"],"answer":1,"explain":"浸渍法适用范围广，但缺点为溶剂用量大、提取效率低，水溶液易发霉；由于效率低下、后处理不方便，企业基本不采用，日常生活中多用于果酒等，故B正确。"},{"no":14,"q":"渗漉法是浸渍法的改进，其主要优点是（　）","options":["溶剂用量最少","可以始终保持浓度差","可以加热回流","只能提取挥发油","不需要溶剂"],"answer":1,"explain":"渗漉法以浸渍法为基础，使溶剂缓慢通过药材层，能够始终保持药材与溶剂之间的浓度差，从而提高提取效率；缺点是溶剂用量大、提取效率不高，故B正确。"},{"no":15,"q":"柱色谱法分离天然药物化学成分时，常用的吸附剂是（　）","options":["硅胶或氧化铝","聚酰胺","离子交换树脂","葡聚糖凝胶","活性炭"],"answer":0,"explain":"色谱分离法中的柱色谱法常用硅胶或氧化铝作吸附剂；聚酰胺色谱基于氢键缔合，离子交换色谱用阳离子和阴离子交换树脂，凝胶过滤色谱基于分子筛作用，故A正确。"},{"no":16,"q":"聚酰胺色谱分离天然药物化学成分的原理是（　）","options":["分子筛作用","氢键缔合","离子交换","酸碱中和","相似相溶"],"answer":1,"explain":"聚酰胺色谱的分离原理是氢键缔合，适合分离酚类、黄酮、蒽醌等能与聚酰胺形成氢键的成分；凝胶过滤色谱是分子筛作用，离子交换色谱基于电荷差异，故B正确。"},{"no":17,"q":"有效成分是指（　）","options":["药材中含量最高的成分","具有生物活性的混合成分","经药理和临床筛选具有生物活性的单体化合物，能用结构式表示并具有一定物理常数","水溶性最好的成分","药材中挥发性成分"],"answer":2,"explain":"有效成分是经药理和临床筛选具有生物活性的单体化合物，能用结构式表示，并具有一定的物理常数；具有生物活性的混合成分称为有效部位（有效成分占50%以上），含量最高不等于有效，故C正确。"},{"no":18,"q":"有效部位是指（　）","options":["单一化合物","具有生物活性的混合成分，有效成分占50%以上","任何混合提取物","药材的粉末","挥发油"],"answer":1,"explain":"有效部位是指具有生物活性的混合成分，其中有效成分占50%以上，如银杏叶提取物、地奥心血康（8种甾体皂苷）等；有效成分则是单体化合物，故B正确。"},{"no":19,"q":"黄芩用冷水浸泡后切制片呈绿色，其原因是（　）","options":["黄芩苷被氧化成绿色","黄芩苷被药材中的酶水解成黄芩素，后者不稳定易氧化成醌类化合物而显绿色","黄芩中的叶绿素溶出","黄芩与水中金属离子生成绿色络合物","黄芩中的生物碱显绿色"],"answer":1,"explain":"黄芩在冷水浸泡过程中，有效成分黄芩苷可被药材中的酶水解成黄芩素，黄芩素不稳定易氧化成醌类化合物而显绿色，导致有效成分损失、抑菌活性降低；用烫、煮、蒸等方法可破坏酶活性，故B正确。"},{"no":20,"q":"古柯叶中的古柯碱（可卡因）成瘾性大，经结构改造后得到保留局麻作用而不存在成瘾性的药物是（　）","options":["普鲁卡因","阿托品","吗啡","阿司匹林","小檗碱"],"answer":0,"explain":"古柯碱是第一个提取的局麻药，但成瘾性大不能用于临床，经结构改造得到普鲁卡因，保留了局麻作用而不存在成瘾性，体现了天然成分作为先导化合物进行结构改造的价值，故A正确。"},{"no":21,"q":"大黄经过不同方法炮制后作用不同，下列对应正确的是（　）","options":["生大黄主要为泻下作用","炒大黄主要为行气活血作用","酒制大黄主要为止血作用","大黄炭主要为抗菌作用","生大黄主要为止血作用"],"answer":0,"explain":"大黄经炮制可达到不同目的：生大黄主要为泻下作用；炒大黄抗菌作用较强；酒制大黄能够行气活血；大黄炭用于止血。故A正确，B、C、D、E的对应关系均错误。"}]},{"id":"B","name":"二、B1型题","short":"B1型题","type":"match","points":1,"desc":"每组题共用一组备选答案，每题只能选择其中一个最佳答案（每题1分）。","questions":[{"no":22,"group":"B1-1","q":"只能用水作溶剂、适用于遇热稳定成分的提取方法是（　）","options":["渗漉法","煎煮法","回流法","水蒸气蒸馏法","超临界流体萃取法"],"answer":1,"explain":"煎煮法只能用水作溶剂，适用于遇热稳定成分，禁用范围包括热敏性成分、含糖丰富的成分和含挥发油成分；其提取液可直接服用，至今仍是重要的提取手段，故本组选B。"},{"no":23,"group":"B1-1","q":"是浸渍法的改进、可始终保持浓度差的提取方法是（　）","options":["渗漉法","煎煮法","回流法","水蒸气蒸馏法","超临界流体萃取法"],"answer":0,"explain":"渗漉法实为浸渍法的改进，溶剂缓慢通过药材层，可以始终保持浓度差；其缺点是溶剂用量大、提取效率不高，但工业生产上也有一定应用，故本组选A。"},{"no":24,"group":"B1-1","q":"提取挥发油的首选方法是（　）","options":["渗漉法","煎煮法","回流法","水蒸气蒸馏法","超临界流体萃取法"],"answer":3,"explain":"水蒸气蒸馏法适用于挥发性、能随水蒸气蒸馏而不被破坏的成分，是挥发油的首选提取方法；提取成分还包括小分子生物碱（烟碱、槟榔碱）、小分子香豆素、苯醌、萘醌等，故本组选D。"},{"no":25,"group":"B1-2","q":"盐酸小檗碱片的小檗碱主要来源于（　）","options":["黄连","颠茄","穿心莲","银杏叶","地奥心血康"],"answer":0,"explain":"盐酸小檗碱（黄连素）最早从毛茛科植物黄连中分离得到，黄连中小檗碱含量约4%～10%；后来在三颗针、功劳木、黄柏等药材中也陆续得到，故本组选A。"},{"no":26,"group":"B1-2","q":"硫酸阿托品的来源植物是（　）","options":["黄连","颠茄","穿心莲","银杏叶","地奥心血康"],"answer":1,"explain":"颠茄、曼陀罗中可分离得到莨菪碱（阿托品），是天然药物中分离有效成分的典型例子；穿心莲含穿心莲内酯，故本组选B。"},{"no":27,"group":"B1-2","q":"穿心莲内酯来源于（　）","options":["黄连","颠茄","穿心莲","银杏叶","地奥心血康"],"answer":2,"explain":"穿心莲中分离出的有效成分为穿心莲内酯，具有清热解毒等作用；银杏叶提取物含银杏黄酮，地奥心血康含8种甾体皂苷，故本组选C。"},{"no":28,"group":"B1-3","q":"常用硅胶或氧化铝作吸附剂的分离方法是（　）","options":["柱色谱法","聚酰胺色谱","离子交换色谱","凝胶过滤色谱","铅盐沉淀法"],"answer":0,"explain":"柱色谱法常用硅胶或氧化铝作吸附剂，是天然药物化学成分分离中最常用的色谱方法之一；聚酰胺色谱基于氢键缔合，凝胶过滤色谱基于分子筛，故本组选A。"},{"no":29,"group":"B1-3","q":"基于氢键缔合作用进行分离的方法是（　）","options":["柱色谱法","聚酰胺色谱","离子交换色谱","凝胶过滤色谱","铅盐沉淀法"],"answer":1,"explain":"聚酰胺色谱的分离原理是氢键缔合，适合分离能与聚酰胺形成氢键的酚类、黄酮、蒽醌等成分；离子交换色谱基于电荷差异，故本组选B。"},{"no":30,"group":"B1-3","q":"基于分子筛作用进行分离的方法是（　）","options":["柱色谱法","聚酰胺色谱","离子交换色谱","凝胶过滤色谱","铅盐沉淀法"],"answer":3,"explain":"凝胶过滤色谱（凝胶色谱）利用分子筛作用，按分子大小进行分离；离子交换色谱用阳离子和阴离子交换树脂按电荷差异分离，故本组选D。"}]},{"id":"X","name":"三、X型题","short":"X型题","type":"multi","points":2,"desc":"每题有2个或以上正确答案；全部选对得2分，少选、错选、多选不得分。","questions":[{"no":31,"q":"天然药物化学的任务包括（　）","options":["探明天然药物中作为药效物质基础的化学成分","研究天然药物化学成分的类型、理化性质","研究天然药物中主要类型化学成分的结构鉴定","新药的创制","探讨天然药物中药效物质的生源途径"],"answers":[0,1,2,3,4],"explain":"天然药物化学的任务包括：①探明天然药物中作为药效物质基础的化学成分；②研究化学成分的类型、理化性质；③研究主要类型化学成分的结构鉴定；④新药的创制（近年重要任务）；⑤探讨药效物质的生源途径。故全选。"},{"no":32,"q":"下列属于天然药物中常见有效成分（次生代谢产物）的有（　）","options":["生物碱","蒽醌","黄酮","皂苷","淀粉"],"answers":[0,1,2,3],"explain":"常见有效成分有生物碱、蒽醌、黄酮、香豆素、皂苷和强心苷等，多为次生代谢产物；淀粉属于初生代谢产物，通常被视为无效成分（有效成分与无效成分的划分是相对的），故A、B、C、D正确。"},{"no":33,"q":"超临界CO2萃取法的优点包括（　）","options":["不残留有机溶剂、速度快、收率高","无易燃易爆的危险、无公害","萃取温度低，适用于对热不稳定成分","可加入夹带剂改变介质极性","设备造价低，清洗容易"],"answers":[0,1,2,3],"explain":"超临界CO2萃取优点有：不残留有机溶剂、速度快、收率高；无易燃易爆危险、无公害；萃取温度低，适用于热不稳定成分；介质溶解特性可通过改变压力改变；可加夹带剂改变极性；可循环利用、成本低；可与其他色谱技术联用等。其缺点是设备造价高、更换产品时清洗困难，故A、B、C、D正确。"},{"no":34,"q":"天然药物化学在发扬祖国医药学中的应用包括（　）","options":["探讨中药防病治病的药效物质基础","改进传统药物剂型，提高临床疗效","控制中药材及其制剂的质量","为中药的炮制提供科学依据","扩大药物新资源、创制新药"],"answers":[0,1,2,3,4],"explain":"天然药物化学的应用包括：探讨中药防病治病的药效物质基础（单味中药、复方中药）；改进传统剂型；控制中药材及其制剂的质量；为中药炮制提供科学依据（增效减毒）；扩大药物新资源；新药创制。故全选。"}]},{"id":"J","name":"四、判断题","short":"判断题","type":"judge","points":1,"desc":"判断下列说法是否正确（每题1分）。","questions":[{"no":35,"q":"青蒿素的抗疟活性基团是过氧键，加热易被破坏；其δ-内酯环易水解。","answer":true,"explain":"青蒿素属于倍半萜类，特征结构为过氧键（抗疟活性基团、加热易破坏）和δ-内酯环（易水解）；青蒿素不溶于水，制剂有困难，可作为先导化合物改造为蒿甲醚、青蒿素琥珀酸单酯等，故该说法正确。"},{"no":36,"q":"煎煮法适用于热敏性成分、含挥发油成分的提取。","answer":false,"explain":"煎煮法适用于遇热稳定成分，禁用范围包括热敏性成分、含糖丰富的成分和含挥发油成分；煎煮法只能用水作溶剂，提取液可直接服用，故该说法错误。"},{"no":37,"q":"浸渍法适用于遇热不稳定成分以及含多量淀粉、树脂、果胶、粘液质的天然药物。","answer":true,"explain":"浸渍法在常温下进行，适用于遇热不稳定成分及含多量淀粉、树脂、果胶、粘液质的天然药物；其缺点是溶剂用量大、提取效率低、水溶液易发霉，故该说法正确。"},{"no":38,"q":"回流法和连续回流法一般使用有机溶剂，适用于遇热稳定成分，是当今应用最多的一种提取方法。","answer":true,"explain":"回流法和连续回流法适用于遇热稳定成分，溶剂一般为有机溶剂，缺点是溶剂用量大、不适用热敏性成分；它是当今应用最多的提取方法，各大生产企业均有应用，故该说法正确。"},{"no":39,"q":"聚酰胺色谱的分离原理是分子筛作用。","answer":false,"explain":"聚酰胺色谱的分离原理是氢键缔合；凝胶过滤色谱的原理才是分子筛作用。柱色谱常用硅胶或氧化铝作吸附剂，离子交换色谱基于阳离子和阴离子交换树脂的电荷差异，故该说法错误。"},{"no":40,"q":"有效成分与无效成分的划分是相对的，例如真菌中的多糖往往具有抗肿瘤作用。","answer":true,"explain":"划分有效成分与无效成分是相对的：多糖一般被认为是无效成分（初生代谢产物），但真菌中的多糖往往具有抗肿瘤作用；因此不能绝对化看待有效与无效成分，故该说法正确。"},{"no":41,"q":"水蒸气蒸馏法适用于相对分子量小、与水不相溶、在约100℃时有一定蒸气压的挥发性成分。","answer":true,"explain":"水蒸气蒸馏法适用于具有挥发性、能随水蒸气蒸馏而不被破坏的成分，其特点是相对分子量小、与水不相溶、约100℃时有一定蒸气压，如挥发油、小分子生物碱（烟碱、槟榔碱）、小分子香豆素等，故该说法正确。"},{"no":42,"q":"黄芩用冷水浸泡炮制有利于保留黄芩苷，所得饮片抑菌活性更强。","answer":false,"explain":"黄芩在冷水浸泡过程中，黄芩苷可被药材中的酶水解成黄芩素，后者不稳定易氧化成醌类化合物而显绿色，使有效成分损失、抑菌活性降低；用烫、煮、蒸等方法可破坏酶活性，保留黄芩苷，故该说法错误。"}]},{"id":"T","name":"五、名词解释","short":"名词解释","type":"term","points":3,"desc":"写出概念的核心定义与要点（每题3分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":43,"q":"天然药物化学","keys":[["现代科学","现代科学理论","现代科学理论与方法"],["天然药物"],["化学成分"],["分子水平"],["药效物质基础"],["防治疾病","综合性学科"]],"model":"天然药物化学（medicinal chemistry of natural products）是应用现代科学理论与方法研究天然药物中化学成分的学科，是在分子水平上研究天然药物的药效物质基础及其防治疾病规律的一门综合性学科，是中药学与药学之间的桥梁学科。","explain":"天然药物化学的定义要抓住：方法（现代科学理论与方法）、对象（天然药物中的化学成分）、研究层次（分子水平）、内容（药效物质基础及防治疾病规律）、学科性质（综合性学科、中药学与药学的桥梁学科）。"},{"no":44,"q":"有效成分","keys":[["药理","临床"],["筛选"],["生物活性"],["单体化合物"],["结构式"],["物理常数"]],"model":"有效成分是指经药理和临床筛选具有生物活性的单体化合物，能用结构式表示，并具有一定的物理常数，如黄连中的小檗碱、颠茄中的莨菪碱（阿托品）、穿心莲中的穿心莲内酯等。有效成分决定药材的优劣。","explain":"有效成分的三个关键词是“经药理和临床筛选具有生物活性”“单体化合物”“能用结构式表示并具有一定物理常数”。注意与有效部位相区别：有效部位是具有生物活性的混合成分（有效成分占50%以上）。"},{"no":45,"q":"有效部位","keys":[["生物活性","活性"],["混合成分","混合物"],["有效成分"],["50%"]],"model":"有效部位是指具有生物活性的混合成分，其中有效成分占50%以上，如银杏叶的提取物（银杏黄酮）、地奥心血康（8种甾体皂苷）等。有效部位与有效成分（单体化合物）不同，是天然药物药效物质基础的重要形式。","explain":"有效部位强调两点：具有生物活性的混合成分、有效成分占50%以上。举例可用银杏叶提取物、地奥心血康（8种甾体皂苷）；注意与“有效成分（单体化合物）”区分，答出定义和例子即可。"},{"no":46,"q":"超临界流体萃取法","keys":[["临界温度","Tc"],["临界压力","Pc"],["超临界流体"],["液体","密度"],["气体","黏度"],["溶解"],["二氧化碳","CO2"]],"model":"超临界流体萃取法是指某些物质处于临界温度（Tc）和临界压力（Pc）以上时，形成一种既非液体又非气体的特殊相态——超临界流体，它具有液体的密度和气体的黏度，具有较强的溶解能力，常用CO2作萃取剂。超临界CO2极性小，适于非极性或极性较小物质的提取，加入夹带剂（甲醇、乙醇、水等）可提取极性较大物质。","explain":"答出超临界流体的形成条件（临界温度和临界压力以上）、相态特点（液体密度、气体黏度、强溶解能力）、常用物质（二氧化碳）及夹带剂作用即可；并可补充其优缺点（不残留有机溶剂、温度低适用于热不稳定成分，但设备造价高、对水溶性成分溶解能力弱）。"}]},{"id":"Q","name":"六、简答题","short":"简答题","type":"short","points":6,"desc":"分点作答，写出关键要点（每题6分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":47,"q":"常见的天然药物化学成分提取方法有哪些（写出6种）？","keys":[["浸渍法"],["渗漉法"],["煎煮法"],["回流法","连续回流法"],["水蒸气蒸馏法"],["超临界流体萃取法"],["超声波提取法"],["微波提取法"],["酶提取法","半仿生提取法","超高压提取法"]],"model":"常见提取方法有：①浸渍法；②渗漉法；③煎煮法；④回流法和连续回流法；⑤水蒸气蒸馏法；⑥超临界流体萃取法；⑦超声波提取法；⑧微波提取法；⑨酶提取法、半仿生提取法、超高压提取法等。其中溶剂提取法遵循“相似相溶”规律。","explain":"天然药物化学成分提取方法可分为经典溶剂提取法（浸渍法、渗漉法、煎煮法、回流法、连续回流法）、水蒸气蒸馏法、超临界流体萃取法以及现代辅助提取法（超声波、微波、酶、半仿生、超高压等）。答出6种并简要说明适用特点即可。"},{"no":48,"q":"常见天然药物化学成分分离纯化方法有哪些（写出6种）？","keys":[["酸碱溶剂法"],["溶剂分配法","萃取"],["沉淀法","试剂沉淀","水-醇","铅盐沉淀"],["柱色谱法","硅胶","氧化铝"],["聚酰胺色谱"],["离子交换色谱"],["凝胶过滤色谱","分子筛"]],"model":"常见分离纯化方法有：①溶剂法：酸碱溶剂法、溶剂分配法（萃取和连续萃取法）；②沉淀法：试剂沉淀法（如水—醇法沉淀多糖）、铅盐沉淀法（沉淀羧基、酚羟基类成分）；③色谱分离法：柱色谱法（常用硅胶或氧化铝）、聚酰胺色谱（氢键缔合）、离子交换色谱、凝胶过滤色谱（分子筛）等。","explain":"分离纯化方法分三类记忆：溶剂法（酸碱溶剂法利用酸碱性、溶剂分配法即萃取/连续萃取）、沉淀法（试剂沉淀法如水-醇法沉淀多糖、铅盐沉淀法沉淀羧基和酚羟基类成分）、色谱法（柱色谱、聚酰胺色谱、离子交换色谱、凝胶过滤色谱）。答出6种即可。"},{"no":49,"q":"天然药物化学在发扬祖国医药学中的作用有哪些？","keys":[["药效物质基础"],["剂型"],["质量"],["炮制"],["新资源","资源"],["新药"]],"model":"天然药物化学在发扬祖国医药学中的作用有：①探讨中药防病治病的药效物质基础（单味中药及复方中药）；②改进传统药物剂型，提高临床疗效（如实现“三效”“三小”“五便”）；③控制中药材及其制剂的质量；④为中药炮制提供科学依据（增效减毒，如大黄、黄芩的炮制研究）；⑤扩大药物新资源（如从三颗针提取小檗碱）；⑥新药创制（以天然成分作为先导化合物进行结构改造）。","explain":"本题对应本章“天然药物化学在发扬祖国医药学中的应用”一节，共六个方面：药效物质基础、改进剂型、质量控制、炮制科学依据、扩大新资源、新药创制。每点可举一例：复方研究、免煎中药、麻黄碱含量变化、大黄/黄芩炮制、三颗针提取小檗碱、古柯碱改造为普鲁卡因。"}]},{"id":"E","name":"七、综合分析题","short":"综合题","type":"essay","points":12,"desc":"结合材料与本章知识分点作答（12分，按关键词要点自动评分，可对照参考答案自查）。","questions":[{"no":50,"q":"综合分析题：\n材料：黄连是常用中药，其抗菌有效成分小檗碱（黄连素）最早从毛茛科植物黄连中分离得到，黄连中小檗碱含量在4%～10%之间；后来在三颗针、功劳木、黄柏等药材中也陆续得到。市场上盐酸小檗碱片规格为0.1 g×100片，价格约15元/瓶；黄连批发价约200元/kg，而三颗针价格约20元/kg。\n请结合本章内容回答：\n（1）简述天然药物化学的性质与主要任务；\n（2）说明有效成分与有效部位的区别，并各举一例；\n（3）从小檗碱的发现与生产，说明天然药物化学在发扬祖国医药学中的应用；\n（4）若从三颗针中提取分离小檗碱，可选用哪些提取方法和分离纯化方法？各举2～3例并说明理由；\n（5）天然药物化学成分结构鉴定常用的“四大波谱”是什么？","keys":[["天然药物化学"],["现代科学","化学成分"],["分子水平","药效物质基础"],["探明","药效物质基础","类型","理化性质","结构鉴定","新药","生源"],["有效成分","单体化合物"],["有效部位","混合成分","50%"],["黄连","小檗碱"],["银杏","地奥心血康","穿心莲","颠茄"],["新资源","三颗针"],["炮制","质量","剂型"],["浸渍","渗漉","回流","煎煮","水蒸气蒸馏","超临界","超声","微波"],["色谱","柱色谱","聚酰胺","离子交换","凝胶","沉淀","萃取"],["紫外","红外","核磁","质谱"]],"model":"（1）性质：天然药物化学是应用现代科学理论与方法研究天然药物中化学成分的学科，是在分子水平上研究天然药物的药效物质基础及其防治疾病规律的一门综合性学科，是中药学与药学之间的桥梁学科。主要任务：①探明天然药物中作为药效物质基础的化学成分；②研究天然药物化学成分的类型、理化性质；③研究主要类型化学成分的结构鉴定；④新药的创制；⑤探讨天然药物中药效物质的生源途径。\n（2）有效成分是经药理和临床筛选具有生物活性的单体化合物，能用结构式表示并具有一定物理常数，如黄连中的小檗碱（或穿心莲内酯、莨菪碱/阿托品）；有效部位是具有生物活性的混合成分，有效成分占50%以上，如银杏叶提取物（银杏黄酮）、地奥心血康（8种甾体皂苷）。\n（3）①探讨中药防病治病的药效物质基础：明确黄连抗菌的有效成分是小檗碱；②扩大药物新资源：小檗碱除来自黄连外，还可从三颗针、功劳木、黄柏等获得，三颗针价格远低于黄连，可大大降低成本、节约资源；③控制中药材及其制剂的质量；④为炮制提供科学依据；⑤改进剂型；⑥新药创制。\n（4）提取方法可选用：浸渍法、渗漉法（适用于遇热不稳定成分及含多量淀粉、树脂、果胶、粘液质的药材）；回流法或连续回流法（适用于遇热稳定成分，用有机溶剂提取）；超声波提取法（利用空化作用破坏细胞，提取时间短、效率高，无需高温）；也可用煎煮法（若成分遇热稳定，只能用水）、水蒸气蒸馏法（若成分具挥发性）等。分离纯化可选用：柱色谱法（硅胶或氧化铝为吸附剂）、聚酰胺色谱（氢键缔合）、离子交换色谱（小檗碱为季铵型生物碱，可用阳离子交换树脂）、凝胶过滤色谱（分子筛）、酸碱溶剂法（利用小檗碱的酸碱性）、溶剂分配法（萃取）等。\n（5）四大波谱：紫外—可见吸收光谱、红外光谱、核磁共振谱、质谱。","explain":"本题以小檗碱为案例，综合考查天然药物化学的性质任务、有效成分与有效部位、应用、提取分离及结构鉴定。答题时第（1）问要写全五项任务；第（2）问突出“单体化合物”与“有效成分占50%以上的混合成分”；第（3）问结合小檗碱从黄连到三颗针的原料扩展，说明扩大药物新资源等应用；第（4）问注意提取方法与分离方法分开作答，并说明选用的理由（如热稳定性、极性、酸碱性、分子大小）；第（5）问准确写出紫外、红外、核磁共振、质谱。"}]}]}];
+
+/* ============================================================
+   通用答题引擎 v2
+   - 多题型：single / b1 / match / multi / judge / fill / term / short / essay / answer
+   - 多试卷；考试 / 练习（即时解析）/ 只练错题 三种模式
+   - 错题本、章节筛选与随机组卷、成绩分析
+   - 双存储（localStorage + IndexedDB）、自动备份、记录码 v4
+   - PWA：Service Worker 离线缓存、安装到主屏幕
+   ============================================================ */
+const KEY_PREFIX = 'yaoxue3';
+const APP_ID = 'yaoxue-3chapters';
+const BACKUP_PREFIX = 'YX1:';
+const DRAFT_KEY = KEY_PREFIX + '_draft_v1';
+const HIST_KEY = KEY_PREFIX + '_history_v1';
+const LAST_KEY = KEY_PREFIX + '_last_v1';
+const LEGACY_LAST_KEY = KEY_PREFIX + '_last_result_v1';
+const WRONG_KEY = KEY_PREFIX + '_wrong_v1';
+const META_KEY = KEY_PREFIX + '_meta_v1';
+const AUTO_BACKUP_KEY = KEY_PREFIX + '_auto_backup_v1';
+
+const PRIMARY_PAPER = PAPERS[0];
+const PRIMARY_TOTAL = PRIMARY_PAPER.totalPoints || PRIMARY_PAPER.sections.reduce((n,s)=>n + s.points * s.questions.length, 0);
+const PRIMARY_COUNT = PRIMARY_PAPER.sections.reduce((n,s)=>n + s.questions.length, 0);
+const TOTAL = PRIMARY_TOTAL;
+const DURATION = (PRIMARY_PAPER.durationMin || 25) * 60;
+const TARGET = PRIMARY_PAPER.target || Math.round(PRIMARY_TOTAL * 0.9);
+
+let uniqueQuestions = [];
+let qMap = new Map();
+let chapterOrder = [];
+
+/* ---------- 基础工具 ---------- */
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function normText(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\s　，,。.；;：:、！!？?“”‘’"'（）()\[\]【】《》<>·\-—_\/\\|]/g, '');
+}
+function fmt(n){
+  const x = Math.round(Number(n) * 10) / 10;
+  return Number.isInteger(x) ? String(x) : x.toFixed(1);
+}
+function fmtClock(ms){
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
+}
+function fmtDuration(sec){
+  if(sec == null || isNaN(sec)) return '--:--';
+  return fmtClock(sec * 1000);
+}
+function dateStr(ts){
+  try{ return new Date(ts).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return ''; }
+}
+function letterOf(i){ return String.fromCharCode(65 + Number(i)); }
+function letterList(arr){ return (arr || []).map(i=>letterOf(i)).join('、'); }
+function arraysEqual(a,b){ return a.length === b.length && a.every((v,i)=>v === b[i]); }
+function isWritten(sec){ return ['term','short','essay','answer'].includes(sec && sec.type); }
+function stemOf(sec, q){
+  if(sec && sec.type === 'term' && q.term) return '名词解释：' + q.term;
+  return q.q || q.stem || '';
+}
+function keysOf(q){
+  if(Array.isArray(q.keys) && q.keys.length){
+    return q.keys.map(k=>{
+      if(Array.isArray(k)) return {label:k[0] || '', any:k.slice()};
+      return {label:String(k), any:[String(k)]};
+    });
+  }
+  if(Array.isArray(q.keywords) && q.keywords.length){
+    return q.keywords.map(k=>{
+      if(Array.isArray(k)) return {label:k[0] || '', any:k.slice()};
+      if(k && typeof k === 'object') return {label:k.label || (k.any && k.any[0]) || '', any:(k.any || [k.label]).filter(Boolean)};
+      return {label:String(k), any:[String(k)]};
+    });
+  }
+  return [];
+}
+function chapterOf(q){ return q.chapter || q.kp || '未分类'; }
+
+/* ---------- 数据初始化 ---------- */
+function qidOf(q, paper, sec, idx){
+  if(q.qid) return q.qid;
+  if(q.no != null) return 'n' + q.no;
+  return paper.id + '-' + sec.id + '-' + idx;
+}
+function initData(){
+  PAPERS.forEach(p=>{
+    p.sections.forEach(sec=>{
+      sec.questions.forEach((q, idx)=>{
+        if(!q.qid) q.qid = qidOf(q, p, sec, idx);
+        if(!q.chapter) q.chapter = q.kp || '未分类';
+      });
+    });
+  });
+  const seen = new Set();
+  uniqueQuestions = [];
+  qMap = new Map();
+  chapterOrder = [];
+  const chapterSeen = new Set();
+  PAPERS.forEach(p=>{
+    p.sections.forEach(sec=>{
+      sec.questions.forEach(q=>{
+        if(!seen.has(q.qid)){
+          seen.add(q.qid);
+          const ref = {q, sec};
+          uniqueQuestions.push(ref);
+          qMap.set(q.qid, ref);
+        }
+        const ch = chapterOf(q);
+        if(!chapterSeen.has(ch)){ chapterSeen.add(ch); chapterOrder.push(ch); }
+      });
+    });
+  });
+}
+function paperById(id){ return PAPERS.find(p=>p.id === id) || PAPERS[0]; }
+function paperSize(paper){ return paper.sections.reduce((n,s)=>n + s.questions.length, 0); }
+function paperTotal(paper){ return paper.totalPoints || paper.sections.reduce((n,s)=>n + s.points * s.questions.length, 0); }
+
+function specOfPaper(paper){
+  if(paper && paper._spec) return paper._spec;
+  return {kind:'paper', paperId:paper.id};
+}
+function paperFromSpec(spec){
+  if(!spec) return PAPERS[0];
+  if(spec.kind === 'paper') return paperById(spec.paperId);
+  const ids = Array.isArray(spec.ids) ? spec.ids : [];
+  const groups = new Map();
+  ids.forEach(id=>{
+    const ref = qMap.get(id);
+    if(!ref) return;
+    const {q, sec} = ref;
+    const key = sec.id + '|' + sec.type;
+    if(!groups.has(key)){
+      groups.set(key, {
+        id: sec.id, name: sec.name, short: sec.short, type: sec.type,
+        points: sec.points, desc: sec.desc,
+        options: sec.options ? sec.options.slice() : undefined,
+        questions: []
+      });
+    }
+    groups.get(key).questions.push(q);
+  });
+  const order = {};
+  (PAPERS[0].sections || []).forEach((s,i)=>{ order[s.id] = i; });
+  const sections = Array.from(groups.values()).sort((a,b)=>(order[a.id] ?? 99) - (order[b.id] ?? 99));
+  let total = 0;
+  sections.forEach(s=>{ total += s.points * s.questions.length; });
+  const baseDur = PRIMARY_PAPER.durationMin || 25;
+  let durationMin = 0;
+  if(spec.kind !== 'wrong'){
+    durationMin = spec.durationMin || Math.max(5, Math.round(baseDur * ids.length / Math.max(1, PRIMARY_COUNT)));
+  }
+  return {
+    id: spec.kind === 'wrong' ? 'W' : 'R',
+    name: spec.name || (spec.kind === 'wrong' ? '错题重练' : '随机组卷'),
+    durationMin,
+    totalPoints: total,
+    target: Math.round(total * 0.9),
+    _spec: spec,
+    sections
+  };
+}
+
+/* ---------- 存储：localStorage + IndexedDB 双写 ---------- */
+let _dbPromise = null;
+let idbReady = false;
+const storageInfo = {ls:true, idb:false};
+function idbOpen(){
+  if(_dbPromise) return _dbPromise;
+  _dbPromise = new Promise((resolve, reject)=>{
+    try{
+      if(!('indexedDB' in window)) throw new Error('no indexedDB');
+      const req = indexedDB.open(APP_ID + '-db', 1);
+      req.onupgradeneeded = ()=>{ if(!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+      req.onsuccess = ()=>{ idbReady = true; storageInfo.idb = true; resolve(req.result); };
+      req.onerror = ()=>reject(req.error || new Error('idb error'));
+      req.onblocked = ()=>reject(new Error('idb blocked'));
+    }catch(e){ reject(e); }
+  }).catch(e=>{ idbReady = false; storageInfo.idb = false; throw e; });
+  return _dbPromise;
+}
+function idbSet(key, val){
+  idbOpen().then(db=>{
+    try{
+      const tx = db.transaction('kv','readwrite');
+      tx.objectStore('kv').put(val, key);
+    }catch(e){}
+  }).catch(()=>{});
+}
+function idbGet(key){
+  return idbOpen().then(db=>new Promise(resolve=>{
+    try{
+      const req = db.transaction('kv','readonly').objectStore('kv').get(key);
+      req.onsuccess = ()=>resolve(req.result);
+      req.onerror = ()=>resolve(undefined);
+    }catch(e){ resolve(undefined); }
+  })).catch(()=>undefined);
+}
+function idbDel(key){
+  idbOpen().then(db=>{
+    try{ db.transaction('kv','readwrite').objectStore('kv').delete(key); }catch(e){}
+  }).catch(()=>{});
+}
+function loadJSON(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return fallback;
+    const v = JSON.parse(raw);
+    return v == null ? fallback : v;
+  }catch(e){ return fallback; }
+}
+function markSaved(){
+  try{ localStorage.setItem(META_KEY, JSON.stringify({lastSavedAt: Date.now()})); }catch(e){}
+}
+function saveJSON(key, value){
+  let s;
+  try{ s = JSON.stringify(value); }catch(e){ return; }
+  try{ localStorage.setItem(key, s); }catch(e){ storageInfo.ls = false; }
+  idbSet(key, s);
+  if(key === HIST_KEY || key === LAST_KEY || key === WRONG_KEY || key === DRAFT_KEY) markSaved();
+}
+function removeKey(key){
+  try{ localStorage.removeItem(key); }catch(e){}
+  idbDel(key);
+}
+function testLocalStorage(){
+  try{ localStorage.setItem('__quiz_t','1'); localStorage.removeItem('__quiz_t'); storageInfo.ls = true; }
+  catch(e){ storageInfo.ls = false; }
+}
+async function hydrateFromIDB(){
+  try{
+    await idbOpen();
+  }catch(e){
+    storageInfo.idb = false;
+    return;
+  }
+  const keys = [DRAFT_KEY, HIST_KEY, LAST_KEY, LEGACY_LAST_KEY, WRONG_KEY, META_KEY, AUTO_BACKUP_KEY];
+  for(const k of keys){
+    let local = null;
+    try{ local = localStorage.getItem(k); }catch(e){}
+    if(local == null){
+      const v = await idbGet(k);
+      if(typeof v === 'string'){
+        try{ localStorage.setItem(k, v); }catch(e){}
+      }
+    }
+  }
+}
+
+/* ---------- 运行时状态 ---------- */
+let history = [];
+let lastMeta = null;
+let wrongBook = {};
+let state = {
+  paper: PRIMARY_PAPER, spec: {kind:'paper', paperId: PRIMARY_PAPER.id}, mode:'exam',
+  started:false, submitted:false, startTs:0, deadline:0, answers:{}, checked:{},
+  timerId:null, autoSubmitted:false, confirming:false, qGno:{}
+};
+let pendingDraft = null;
+let deferredInstallPrompt = null;
+
+function convertLegacyAnswers(answers, paper){
+  const out = {};
+  Object.keys(answers || {}).forEach(k=>{
+    const cut = k.lastIndexOf('-');
+    if(cut <= 0) return;
+    const secId = k.slice(0, cut);
+    const qi = Number(k.slice(cut + 1));
+    const sec = paper.sections.find(s=>s.id === secId);
+    if(!sec) return;
+    const q = sec.questions[qi];
+    if(!q) return;
+    out[q.qid] = answers[k];
+  });
+  return out;
+}
+function answersLookLegacy(answers, paper){
+  const ids = new Set();
+  paper.sections.forEach(sec=>sec.questions.forEach(q=>ids.add(q.qid)));
+  return Object.keys(answers || {}).some(k=>!ids.has(k) && /-\d+$/.test(k));
+}
+function normalizeHistoryEntry(a, defaultPaperId){
+  const pid = a.paper || a.paperId || defaultPaperId || PRIMARY_PAPER.id;
+  const p = paperById(pid);
+  return {
+    ts: Number(a.ts) || Date.now(),
+    score: Number(a.score) || 0,
+    durationSec: Number(a.durationSec) || 0,
+    auto: !!a.auto,
+    paper: pid,
+    paperName: a.paperName || (p ? p.name : ''),
+    mode: a.mode || 'exam',
+    total: a.total || (p ? paperTotal(p) : PRIMARY_TOTAL),
+    stats: a.stats || null,
+    sections: a.sections || null
+  };
+}
+function loadAllState(){
+  history = loadJSON(HIST_KEY, []);
+  if(!Array.isArray(history)) history = [];
+  history = history.filter(a=>a && typeof a.ts === 'number').map(a=>normalizeHistoryEntry(a));
+
+  lastMeta = null;
+  let storedLast = loadJSON(LAST_KEY, null);
+  if(!storedLast || !storedLast.answers) storedLast = loadJSON(LEGACY_LAST_KEY, null);
+  if(storedLast && storedLast.answers){
+    let spec = storedLast.paperSpec || null;
+    let pid = storedLast.paperId || PRIMARY_PAPER.id;
+    if(!spec){
+      const p = paperById(pid);
+      spec = {kind:'paper', paperId:p.id};
+      pid = p.id;
+    }
+    const paper = paperFromSpec(spec);
+    let answers = storedLast.answers || {};
+    if(answersLookLegacy(answers, paper)) answers = convertLegacyAnswers(answers, paper);
+    lastMeta = {
+      paperId: pid,
+      paperName: storedLast.paperName || paper.name,
+      ts: storedLast.ts || Date.now(),
+      durationSec: storedLast.durationSec != null ? storedLast.durationSec : 0,
+      auto: !!storedLast.auto,
+      mode: storedLast.mode || 'exam',
+      paperSpec: spec,
+      answers
+    };
+  }
+
+  wrongBook = loadJSON(WRONG_KEY, {});
+  if(!wrongBook || typeof wrongBook !== 'object' || Array.isArray(wrongBook)) wrongBook = {};
+  Object.keys(wrongBook).forEach(id=>{
+    const e = wrongBook[id];
+    if(!e || typeof e !== 'object'){ delete wrongBook[id]; return; }
+    if(!e.qid) e.qid = id;
+    e.wrongCount = Number(e.wrongCount) || 1;
+    e.lastWrongTs = Number(e.lastWrongTs) || Date.now();
+  });
+}
+function checkAutoBackupRecovery(){
+  const hasData = history.length || lastMeta || Object.keys(wrongBook).length || loadJSON(DRAFT_KEY, null);
+  if(hasData) return;
+  const raw = loadJSON(AUTO_BACKUP_KEY, null);
+  if(!raw) return;
+  try{
+    applyBackup(raw, {silent:true});
+    toast('已从自动备份恢复上次记录');
+  }catch(e){}
+}
+
+/* ---------- 错题本 ---------- */
+function activeWrongIds(){
+  return Object.keys(wrongBook).filter(id=>qMap.has(id));
+}
+function addWrong(qid){
+  if(!qMap.has(qid)) return;
+  const e = wrongBook[qid] || {qid, wrongCount:0};
+  e.qid = qid;
+  e.wrongCount = (Number(e.wrongCount) || 0) + 1;
+  e.lastWrongTs = Date.now();
+  wrongBook[qid] = e;
+  saveJSON(WRONG_KEY, wrongBook);
+}
+function masterWrong(qid){
+  if(wrongBook[qid]){
+    delete wrongBook[qid];
+    saveJSON(WRONG_KEY, wrongBook);
+  }
+}
+
+/* ---------- 视图 ---------- */
+function scrollTopInstant(){ window.scrollTo(0,0); }
+function settleTop(){
+  scrollTopInstant();
+  requestAnimationFrame(()=>{
+    scrollTopInstant();
+    requestAnimationFrame(scrollTopInstant);
+  });
+  setTimeout(scrollTopInstant, 80);
+}
+function showView(id){
+  ['home','quiz','result'].forEach(v=>{
+    const el = document.getElementById('view-' + v);
+    if(el) el.classList.toggle('hidden', v !== id);
+  });
+  settleTop();
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove('show'), 1600);
+}
+
+/* ---------- 首页：试卷、错题、章节、统计、分析、存储、PWA ---------- */
+function renderPaperCards(){
+  const box = document.getElementById('paperCards');
+  if(!box) return;
+  box.innerHTML = PAPERS.map((p, i)=>{
+    const n = paperSize(p);
+    const total = paperTotal(p);
+    const dur = p.durationMin || PRIMARY_PAPER.durationMin || 25;
+    const badge = PAPERS.length > 1 ? ('卷' + (i + 1)) : '限时';
+    return `<div class="paper-card">
+      <div class="paper-top">
+        <span class="paper-badge">${esc(badge)}</span>
+        <span class="muted" style="font-size:12px">${dur} 分钟</span>
+      </div>
+      <h3>${esc(p.name)}</h3>
+      <p>${n} 题 · 每题 1 分 · 满分 ${total}</p>
+      <div class="paper-meta"><b>${dur}:00</b> 限时 · 交卷后逐题解析</div>
+      <div class="record-actions" style="margin-top:0">
+        <button type="button" class="btn small primary" data-paper="${esc(p.id)}" style="flex:1">考试模式</button>
+        <button type="button" class="btn small" data-practice="${esc(p.id)}" style="flex:1">练习模式</button>
+      </div>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('[data-paper]').forEach(btn=>{
+    btn.onclick = ()=>startSession({kind:'paper', paperId:btn.dataset.paper}, 'exam');
+  });
+  box.querySelectorAll('[data-practice]').forEach(btn=>{
+    btn.onclick = ()=>startSession({kind:'paper', paperId:btn.dataset.practice}, 'practice');
+  });
+}
+function renderWrongCard(){
+  const n = activeWrongIds().length;
+  const label = document.getElementById('wrongCountLabel');
+  if(label) label.textContent = n ? `${n} 题待掌握` : '暂无错题';
+  const startBtn = document.getElementById('startWrongBtn');
+  if(startBtn){
+    startBtn.disabled = !n;
+    startBtn.textContent = n ? `只练错题（${n} 题）` : '只练错题';
+  }
+}
+function renderChapterFilter(){
+  const list = document.getElementById('chapterList');
+  if(!list) return;
+  const counts = new Map();
+  uniqueQuestions.forEach(({q})=>{
+    const ch = chapterOf(q);
+    counts.set(ch, (counts.get(ch) || 0) + 1);
+  });
+  list.innerHTML = chapterOrder.map(ch=>`<label class="chapter-item">
+    <input type="checkbox" class="chapter-cb" value="${esc(ch)}" checked>
+    ${esc(ch)} <span>${counts.get(ch) || 0}</span>
+  </label>`).join('');
+  const maxPool = uniqueQuestions.length;
+  const countSel = document.getElementById('randomCount');
+  if(countSel){
+    const opts = ['all', 10, 20, 30, 50, 100].filter(v=>v === 'all' || Number(v) < maxPool);
+    countSel.innerHTML = opts.map(v=>`<option value="${v}">${v === 'all' ? `全部（最多 ${maxPool} 题）` : v + ' 题'}</option>`).join('');
+  }
+  const updateHint = ()=>{
+    const chapters = [...document.querySelectorAll('.chapter-cb:checked')].map(c=>c.value);
+    const pool = uniqueQuestions.filter(({q})=>chapters.includes(chapterOf(q))).length;
+    const hint = document.getElementById('randomHint');
+    if(hint){
+      if(!chapters.length){ hint.textContent = '请至少勾选一个章节。'; }
+      else{
+        const selEl = document.getElementById('randomCount');
+        const want = selEl && selEl.value !== 'all' ? Number(selEl.value) : pool;
+        const take = Math.min(want, pool);
+        hint.textContent = `已选 ${chapters.length} 章，共 ${pool} 题可选，本次将抽取 ${take} 题。随机抽题不重复；重复出现于多套卷的题只算一次。`;
+      }
+    }
+    const poolLabel = document.getElementById('poolCountLabel');
+    if(poolLabel) poolLabel.textContent = `题库 ${uniqueQuestions.length} 题`;
+  };
+  list.querySelectorAll('.chapter-cb').forEach(cb=>cb.addEventListener('change', updateHint));
+  if(countSel) countSel.onchange = updateHint;
+  updateHint();
+}
+function renderHomeStats(){
+  const last = history[history.length - 1];
+  const setText = (id, v)=>{ const el = document.getElementById(id); if(el) el.textContent = v; };
+  setText('statLast', last ? fmt(last.score) : '—');
+  setText('statBest', history.length ? fmt(Math.max(...history.map(a=>a.score))) : '—');
+  setText('statAvg', history.length ? fmt(history.reduce((a,b)=>a + b.score, 0) / history.length) : '—');
+  setText('statCount', String(history.length));
+
+  const btn = document.getElementById('viewLastBtn');
+  if(btn){
+    if(lastMeta){
+      btn.classList.remove('hidden');
+      btn.onclick = ()=>{
+        const res = resultFromLastMeta();
+        if(!res) return;
+        renderResult(res);
+        showView('result');
+      };
+    }else{
+      btn.classList.add('hidden');
+      btn.onclick = null;
+    }
+  }
+  const savedEl = document.getElementById('lastSaved');
+  if(savedEl){
+    const meta = loadJSON(META_KEY, null);
+    savedEl.textContent = meta && meta.lastSavedAt ? ('本机已保存 ' + dateStr(meta.lastSavedAt)) : '每次交卷自动保存';
+  }
+}
+function resultFromLastMeta(){
+  if(!lastMeta) return null;
+  const paper = paperFromSpec(lastMeta.paperSpec);
+  const res = scorePaper(paper, lastMeta.answers, {
+    mode: lastMeta.mode || 'exam',
+    ts: lastMeta.ts,
+    durationSec: lastMeta.durationSec,
+    auto: lastMeta.auto,
+    startTs: (lastMeta.ts || Date.now()) - (lastMeta.durationSec || 0) * 1000
+  });
+  res.paperSpec = lastMeta.paperSpec;
+  res.paperName = lastMeta.paperName || paper.name;
+  return res;
+}
+function renderAnalytics(){
+  const summary = document.getElementById('analyticsSummary');
+  const weakBox = document.getElementById('analyticsWeak');
+  const chaptersEl = document.getElementById('analyticsChapters');
+  const typesEl = document.getElementById('analyticsTypes');
+  if(!summary || !chaptersEl || !typesEl) return;
+
+  const withStats = history.filter(a=>a.stats && a.stats.chapters);
+  const totalAttempts = history.length;
+  if(!totalAttempts){
+    summary.innerHTML = '';
+    weakBox.innerHTML = '<span class="muted">完成第一次练习后，这里会显示章节、题型和用时分析。</span>';
+    chaptersEl.innerHTML = '<div class="empty">暂无数据</div>';
+    typesEl.innerHTML = '<div class="empty">暂无数据</div>';
+    return;
+  }
+  const avgPct = history.reduce((n,a)=>{
+    const t = a.total || paperTotal(paperById(a.paper)) || PRIMARY_TOTAL;
+    return n + (t ? a.score / t * 100 : 0);
+  }, 0) / history.length;
+  const bestPct = Math.max(...history.map(a=>{
+    const t = a.total || paperTotal(paperById(a.paper)) || PRIMARY_TOTAL;
+    return t ? a.score / t * 100 : 0;
+  }));
+  const totalQ = withStats.reduce((n,a)=>n + (a.stats.totalQ || 0), 0);
+  const totalSec = withStats.reduce((n,a)=>n + (a.durationSec || 0), 0);
+  const avgSec = totalQ ? Math.round(totalSec / totalQ) : null;
+
+  summary.innerHTML = `
+    <div class="stat"><b>${Math.round(avgPct)}%</b><span>平均得分率</span></div>
+    <div class="stat"><b>${Math.round(bestPct)}%</b><span>最高得分率</span></div>
+    <div class="stat"><b>${totalAttempts}</b><span>练习次数</span></div>
+    <div class="stat"><b>${avgSec == null ? '—' : avgSec + 's'}</b><span>平均每题用时</span></div>`;
+
+  if(!withStats.length){
+    weakBox.innerHTML = '<span class="muted">旧记录只含总分曲线；完成一次新的练习后即可生成章节与题型分析。</span>';
+    chaptersEl.innerHTML = '<div class="empty">暂无章节明细</div>';
+    typesEl.innerHTML = '<div class="empty">暂无题型明细</div>';
+    return;
+  }
+
+  const agg = (field)=>{
+    const map = new Map();
+    withStats.forEach(a=>{
+      const src = a.stats[field] || {};
+      Object.keys(src).forEach(k=>{
+        const v = src[k] || [0,0,0];
+        const cur = map.get(k) || [0,0,0];
+        cur[0] += Number(v[0]) || 0;
+        cur[1] += Number(v[1]) || 0;
+        cur[2] += Number(v[2]) || 0;
+        map.set(k, cur);
+      });
+    });
+    return Array.from(map.entries()).map(([name, v])=>({
+      name, got: v[0], max: v[1], n: v[2],
+      pct: v[1] ? v[0] / v[1] * 100 : 0
+    })).sort((a,b)=>a.pct - b.pct);
+  };
+  const chapters = agg('chapters');
+  const types = agg('types');
+  const barHtml = (rows)=> rows.map(r=>`<div class="bar-row">
+    <span class="bar-label" title="${esc(r.name)}">${esc(r.name.length > 7 ? r.name.slice(0,7) + '…' : r.name)}</span>
+    <div class="bar"><i style="width:${Math.max(0, Math.min(100, r.pct))}%"></i></div>
+    <span class="bar-val">${Math.round(r.pct)}% · ${r.n}题</span>
+  </div>`).join('');
+  chaptersEl.innerHTML = chapters.length ? barHtml(chapters) : '<div class="empty">暂无章节明细</div>';
+  typesEl.innerHTML = types.length ? barHtml(types) : '<div class="empty">暂无题型明细</div>';
+
+  const weak = chapters.filter(c=>c.pct < 75).slice(0, 3);
+  if(weak.length){
+    weakBox.innerHTML = '薄弱章节：' + weak.map(c=>`<b>${esc(c.name)}</b>（${Math.round(c.pct)}%）`).join('、') +
+      ' · 建议用上方“章节筛选”只抽这些章节练习。';
+  }else{
+    weakBox.innerHTML = '<span class="ok">各章节得分率均在 75% 以上，继续保持。</span>';
+  }
+}
+function storageStatusText(){
+  if(storageInfo.ls && storageInfo.idb) return '本机双存储正常：localStorage + IndexedDB（即使清理浏览器缓存前的数据也能从 IndexedDB 恢复）。';
+  if(storageInfo.idb) return 'localStorage 当前不可用，已切换为 IndexedDB 存储。';
+  if(storageInfo.ls) return 'localStorage 正常；IndexedDB 未启用（可能是隐私模式），仍可用记录码备份恢复。';
+  return '本机存储不可用（可能是无痕模式）。请用“复制记录码/下载备份”保存进度。';
+}
+function renderStorageCard(){
+  const el = document.getElementById('storageStatus');
+  if(el) el.textContent = storageStatusText();
+  const savedEl = document.getElementById('lastSaved');
+  if(savedEl){
+    const meta = loadJSON(META_KEY, null);
+    savedEl.textContent = meta && meta.lastSavedAt ? ('本机已保存 ' + dateStr(meta.lastSavedAt)) : '每次交卷自动保存';
+  }
+}
+function renderInstallCard(){
+  const status = document.getElementById('installStatus');
+  const steps = document.getElementById('installSteps');
+  const stateEl = document.getElementById('pwaState');
+  const btn = document.getElementById('installBtn');
+  if(!status) return;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if(standalone){
+    status.textContent = '已从主屏幕启动，可离线答题；打开过一次后即使断网也能使用。';
+    if(stateEl) stateEl.textContent = '已安装';
+    if(steps) steps.innerHTML = '';
+    if(btn) btn.classList.add('hidden');
+    return;
+  }
+  if(location.protocol === 'file:'){
+    status.textContent = '当前是本地文件（file://），iPhone 文件 App 和浏览器不会执行安装/离线缓存。请把部署包发布到 HTTPS 网址，再添加到主屏幕。';
+    if(stateEl) stateEl.textContent = '本地文件';
+    if(steps) steps.innerHTML = '';
+    if(btn) btn.classList.add('hidden');
+    return;
+  }
+  const secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if(!secure){
+    status.textContent = '当前网址不是 HTTPS，浏览器不允许安装到主屏幕和离线缓存。请使用 HTTPS 部署地址（如 Cloudflare Pages / GitHub Pages）。';
+    if(stateEl) stateEl.textContent = '需要 HTTPS';
+    if(steps) steps.innerHTML = '';
+    if(btn) btn.classList.add('hidden');
+    return;
+  }
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isAndroid = /android/i.test(navigator.userAgent);
+  if(stateEl) stateEl.textContent = '支持离线';
+  status.textContent = isIOS
+    ? '用 Safari 打开本页，点底部“分享”按钮，选择“添加到主屏幕”。以后从主屏幕图标进入即可，首次打开后断网也能答题。'
+    : isAndroid
+      ? '在 Chrome 菜单（⋮）选择“安装应用”或“添加到主屏幕”；安装后可离线答题。'
+      : '在 Chrome / Edge 地址栏右侧点击安装图标，或菜单中“安装应用 / 添加到主屏幕”。';
+  if(steps){
+    steps.innerHTML = isIOS
+      ? '<li>保持本页在 Safari 中打开（不要在微信/文件 App 内打开）</li><li>点底部“分享”按钮（方框向上箭头）</li><li>向下找到“添加到主屏幕”，点“添加”</li><li>以后直接点主屏幕图标进入，记录固定在同一个网址下</li>'
+      : isAndroid
+        ? '<li>用 Chrome 打开本页</li><li>点右上角“⋮”菜单</li><li>选择“安装应用”或“添加到主屏幕”</li><li>以后直接点主屏幕图标进入，首次打开后可离线使用</li>'
+        : '<li>用 Chrome 或 Edge 打开本页</li><li>点地址栏右侧安装图标</li><li>确认安装，以后从桌面/启动台打开</li>';
+  }
+  if(btn){
+    if(deferredInstallPrompt){ btn.classList.remove('hidden'); btn.onclick = async ()=>{ try{ deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; }catch(e){} deferredInstallPrompt = null; btn.classList.add('hidden'); }; }
+    else btn.classList.add('hidden');
+  }
+}
+function initQR(){
+  const box = document.getElementById('qrBox');
+  if(!box) return;
+  const url = location.href.split('#')[0];
+  const urlEl = document.getElementById('quizUrl');
+  if(urlEl) urlEl.textContent = url;
+  const hint = document.getElementById('qrHint');
+  const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if(isLocal){
+    box.innerHTML = '<div class="qr-warn">当前是本地地址，手机无法访问。<br>请使用部署后的 HTTPS 网址，手机扫码或添加到主屏幕。</div>';
+    if(hint) hint.textContent = '部署到 HTTPS 后，这里的二维码可直接用手机扫码打开。';
+    return;
+  }
+  if(typeof qrcode === 'undefined'){
+    box.innerHTML = '';
+    if(hint) hint.textContent = '二维码库加载失败，请直接访问上面的网址。';
+    return;
+  }
+  try{
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    box.innerHTML = qr.createSvgTag(5, 4);
+    if(hint) hint.textContent = '手机扫码打开后，可添加到主屏幕，之后离线也能答题。';
+  }catch(e){
+    box.innerHTML = '';
+    if(hint) hint.textContent = '二维码生成失败，请直接访问上面的网址。';
+  }
+}
+function copyQuizUrl(){
+  const url = location.href.split('#')[0];
+  copyText(url, ()=>toast('链接已复制'));
+}
+function showHome(){
+  showView('home');
+  renderPaperCards();
+  renderWrongCard();
+  renderChapterFilter();
+  renderHomeStats();
+  renderAnalytics();
+  renderStorageCard();
+  renderInstallCard();
+  renderChart(document.getElementById('historyChart'), history);
+  renderHistoryTable(document.getElementById('historyTable'), history);
+  initQR();
+}
+
+/* ---------- 题目渲染 ---------- */
+function secPoints(sec){ return sec.points * sec.questions.length; }
+function secHead(sec){
+  return `<div class="sec-head">
+    <div><h2>${esc(sec.name)}</h2><p class="sec-desc">${esc(sec.desc || '')}</p></div>
+    <span class="sec-points">${sec.questions.length}题 · ${secPoints(sec)}分</span>
+  </div>`;
+}
+function sharedBankHtml(options, title, count){
+  return `<div class="shared-opts">
+    <div class="shared-title">${esc(title || '')}${count ? `（共 ${count} 题共用）` : ''}</div>
+    ${options.map((o,oi)=>`<div><b>${letterOf(oi)}</b><span>${esc(o)}</span></div>`).join('')}
+  </div>`;
+}
+function matchBankHtml(sec, q, gno){
+  let a = 0, b = 0;
+  const idx = sec.questions.indexOf(q);
+  a = idx; b = idx;
+  while(a > 0 && sec.questions[a-1].group === q.group && q.group != null) a--;
+  while(b < sec.questions.length - 1 && sec.questions[b+1].group === q.group && q.group != null) b++;
+  return `<div class="shared-opts" data-group="${esc(q.group || '')}">
+    <div class="shared-title">第 ${gno}—${gno + (b - idx)} 题共用备选答案</div>
+    ${q.options.map((o,i)=>`<div><b>${letterOf(i)}</b><span>${esc(o)}</span></div>`).join('')}
+  </div>`;
+}
+function fillHtml(q, sec, qi, qid){
+  const parts = String(q.q || '').split('____');
+  let html = '';
+  parts.forEach((p, i)=>{
+    html += esc(p);
+    if(i < q.blanks.length){
+      const b = q.blanks[i];
+      const w = Math.min(240, Math.max(110, String((b.accept && b.accept[0]) || '').length * 18 + 24));
+      html += `<input class="blank" type="text" data-sec="${esc(sec.id)}" data-qi="${qi}" data-bi="${i}" data-qid="${esc(qid)}" style="width:${w}px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(b.label || ('第' + (i+1) + '空'))}">`;
+    }
+  });
+  return html;
+}
+function renderQuestion(sec, q, qi, gno, practice){
+  const qid = q.qid;
+  const opts = sec.type === 'b1' ? (sec.options || []) : (q.options || []);
+  const locked = practice && state.checked && state.checked[qid];
+  const common = `<div class="q${locked ? ' locked' : ''}" id="q-${gno}" data-sec="${esc(sec.id)}" data-qi="${qi}" data-qid="${esc(qid)}">
+    <div class="q-title">
+      <span class="q-no">${gno}</span>
+      <span class="q-text">${esc(stemOf(sec, q))}</span>
+      <span class="q-points">${sec.points}分</span>
+    </div>`;
+  let body = '';
+  if(sec.type === 'single' || sec.type === 'multi'){
+    const multi = sec.type === 'multi';
+    body = `
+      ${multi ? `<div class="multi-note">多选 · 全部选对得 ${sec.points} 分，少选、错选不得分</div>` : ''}
+      <div class="opts">
+        ${opts.map((o,oi)=>`
+          <button type="button" class="opt${multi ? ' multi' : ''}" data-sec="${esc(sec.id)}" data-qi="${qi}" data-oi="${oi}" data-qid="${esc(qid)}" aria-pressed="false"${locked ? ' disabled' : ''}>
+            <span class="opt-key">${letterOf(oi)}</span>
+            <span class="opt-text">${esc(o)}</span>
+          </button>`).join('')}
+      </div>`;
+  }else if(sec.type === 'b1' || sec.type === 'match'){
+    body = `
+      <div class="b1chips">
+        ${opts.map((o,oi)=>`<button type="button" class="b1opt" data-sec="${esc(sec.id)}" data-qi="${qi}" data-oi="${oi}" data-qid="${esc(qid)}" aria-pressed="false" title="${esc(o)}" aria-label="${letterOf(oi)}. ${esc(o)}"${locked ? ' disabled' : ''}>${letterOf(oi)}</button>`).join('')}
+      </div>`;
+  }else if(sec.type === 'judge'){
+    body = `
+      <div class="judge-row">
+        <button type="button" class="judge" data-sec="${esc(sec.id)}" data-qi="${qi}" data-val="true" data-qid="${esc(qid)}"${locked ? ' disabled' : ''}><span>✓</span> 正确</button>
+        <button type="button" class="judge" data-sec="${esc(sec.id)}" data-qi="${qi}" data-val="false" data-qid="${esc(qid)}"${locked ? ' disabled' : ''}><span>✗</span> 错误</button>
+      </div>`;
+  }else if(sec.type === 'fill'){
+    body = `<div class="fill-line">${fillHtml(q, sec, qi, qid)}</div>`;
+  }else{
+    const rows = sec.type === 'essay' ? 10 : sec.type === 'short' ? 5 : sec.type === 'term' ? 3 : 5;
+    const ph = sec.type === 'term' ? '写出该名词的核心定义与要点……' : '按关键词给分：写出课件中的规范术语，分点作答更清晰……';
+    body = `<textarea class="written" data-sec="${esc(sec.id)}" data-qi="${qi}" data-qid="${esc(qid)}" rows="${rows}" placeholder="${ph}"${locked ? ' disabled' : ''}></textarea>
+      <div class="write-hint">本题 ${sec.points} 分 · 按关键词要点自动评分（供练习参考），交卷后可对照参考答案</div>`;
+  }
+  let practiceUi = '';
+  if(practice){
+    const needsBtn = sec.type === 'multi' || sec.type === 'fill' || isWritten(sec);
+    practiceUi = `${needsBtn ? `<div class="practice-actions"><button type="button" class="btn small primary check-btn" data-qid="${esc(qid)}"${locked ? ' disabled' : ''}>提交本题</button></div>` : ''}
+      <div class="inline-feedback hidden" data-fb="${esc(qid)}"></div>`;
+  }else{
+    practiceUi = `<div class="inline-feedback hidden" data-fb="${esc(qid)}"></div>`;
+  }
+  return `${common}${body}${practiceUi}</div>`;
+}
+function renderQuiz(){
+  const p = state.paper;
+  const practice = state.mode !== 'exam';
+  let gno = 0;
+  state.qGno = {};
+  const html = p.sections.map(sec=>{
+    let bank = '';
+    if(sec.type === 'b1' && sec.options) bank = sharedBankHtml(sec.options, sec.name, sec.questions.length);
+    const qs = sec.questions.map((q, qi)=>{
+      gno++;
+      state.qGno[q.qid] = gno;
+      const prev = qi ? sec.questions[qi-1] : null;
+      const newGroup = sec.type === 'match' && (!prev || prev.group !== q.group);
+      const matchBank = newGroup ? matchBankHtml(sec, q, gno) : '';
+      return matchBank + renderQuestion(sec, q, qi, gno, practice);
+    }).join('');
+    return `<section class="card sec" id="sec-${esc(sec.id)}">${secHead(sec)}${bank}${qs}</section>`;
+  }).join('');
+  document.getElementById('quizBody').innerHTML = html;
+  restoreAnswers();
+  if(practice) restoreChecked();
+  updateProgress();
+}
+function qElByQid(qid){
+  return document.querySelector('.q[data-qid="' + String(qid).replace(/"/g,'\\"') + '"]');
+}
+function findInPaper(paper, qid){
+  for(const sec of paper.sections){
+    for(let qi=0; qi<sec.questions.length; qi++){
+      if(sec.questions[qi].qid === qid) return {sec, q:sec.questions[qi], qi};
+    }
+  }
+  return null;
+}
+function restoreAnswers(){
+  const p = state.paper;
+  Object.keys(state.answers).forEach(qid=>{
+    const found = findInPaper(p, qid);
+    if(!found) return;
+    const {sec, q, qi} = found;
+    const val = state.answers[qid];
+    const qEl = qElByQid(qid);
+    if(!qEl) return;
+    if(sec.type === 'single' || sec.type === 'multi' || sec.type === 'match' || sec.type === 'b1'){
+      if(sec.type === 'multi'){
+        (Array.isArray(val) ? val : []).forEach(oi=>{
+          const el = qEl.querySelector(`.opt[data-oi="${oi}"]`);
+          if(el){ el.classList.add('sel'); el.setAttribute('aria-pressed','true'); }
+        });
+      }else{
+        const sel = sec.type === 'single' ? '.opt' : '.b1opt';
+        const el = qEl.querySelector(`${sel}[data-oi="${val}"]`);
+        if(el){ el.classList.add('sel'); el.setAttribute('aria-pressed','true'); }
+      }
+    }else if(sec.type === 'judge'){
+      const el = qEl.querySelector(`.judge[data-val="${!!val}"]`);
+      if(el) el.classList.add('sel');
+    }else if(sec.type === 'fill'){
+      (Array.isArray(val) ? val : []).forEach((v, bi)=>{
+        const el = qEl.querySelector(`.blank[data-bi="${bi}"]`);
+        if(el) el.value = v == null ? '' : v;
+      });
+    }else{
+      const el = qEl.querySelector('textarea.written');
+      if(el && typeof val === 'string') el.value = val;
+    }
+  });
+}
+function restoreChecked(){
+  Object.keys(state.checked || {}).forEach(qid=>{
+    const item = state.checked[qid];
+    const found = findInPaper(state.paper, qid);
+    if(!found) return;
+    applyCheckedUI(found.sec, found.q, item, true);
+  });
+}
+function hasAnswer(sec, q, ans){
+  if(sec.type === 'multi') return Array.isArray(ans) && ans.length > 0;
+  if(sec.type === 'fill') return Array.isArray(ans) && ans.some(x=>String(x == null ? '' : x).trim());
+  if(isWritten(sec)) return typeof ans === 'string' && ans.trim().length > 0;
+  return ans !== undefined && ans !== null && ans !== '';
+}
+function updateProgress(){
+  const p = state.paper;
+  if(!p) return;
+  let answered = 0, total = 0;
+  p.sections.forEach(sec=>{
+    sec.questions.forEach(q=>{
+      total++;
+      if(hasAnswer(sec, q, state.answers[q.qid])) answered++;
+    });
+  });
+  const bar = document.getElementById('progressBar');
+  if(bar) bar.style.width = (total ? answered / total * 100 : 0) + '%';
+  const txt = document.getElementById('progressText');
+  if(txt) txt.textContent = `${answered}/${total}`;
+}
+function countUnanswered(){
+  let n = 0;
+  state.paper.sections.forEach(sec=>sec.questions.forEach(q=>{
+    if(!hasAnswer(sec, q, state.answers[q.qid])) n++;
+  }));
+  return n;
+}
+
+/* ---------- 评分 ---------- */
+function scoreQuestion(sec, q, ans, qi){
+  const pts = Number(sec.points) || 1;
+  const item = {qi: qi == null ? 0 : qi, qid: q.qid, max: pts, score: 0, isCorrect: false};
+  if(sec.type === 'single' || sec.type === 'b1' || sec.type === 'match'){
+    item.user = (ans === undefined || ans === null || ans === '') ? null : Number(ans);
+    item.correct = Number(q.answer);
+    item.isCorrect = item.user === item.correct;
+    item.score = item.isCorrect ? pts : 0;
+  }else if(sec.type === 'multi'){
+    const arr = Array.isArray(ans) ? ans.map(Number).sort((a,b)=>a-b) : [];
+    const correct = (Array.isArray(q.answers) ? q.answers : (Array.isArray(q.answer) ? q.answer : [])).map(Number).sort((a,b)=>a-b);
+    item.user = arr;
+    item.correct = correct;
+    item.isCorrect = arr.length > 0 && arraysEqual(arr, correct);
+    item.score = item.isCorrect ? pts : 0;
+  }else if(sec.type === 'judge'){
+    item.user = (ans === undefined || ans === null) ? null : !!ans;
+    item.correct = !!q.answer;
+    item.isCorrect = item.user === item.correct;
+    item.score = item.isCorrect ? pts : 0;
+  }else if(sec.type === 'fill'){
+    const arr = Array.isArray(ans) ? ans : [];
+    const blanks = q.blanks || [];
+    item.blanks = blanks.map((b,bi)=>{
+      const val = String(arr[bi] == null ? '' : arr[bi]).trim();
+      const accepts = Array.isArray(b.accept) ? b.accept : [b.accept];
+      const ok = val.length > 0 && accepts.some(a=>normText(val).includes(normText(a)));
+      return {val, ok, accept: accepts};
+    });
+    const hit = item.blanks.filter(b=>b.ok).length;
+    item.score = blanks.length ? Math.round((pts * hit / blanks.length) * 4) / 4 : 0;
+    item.isCorrect = blanks.length > 0 && hit === blanks.length;
+    item.user = arr;
+  }else{
+    const text = typeof ans === 'string' ? ans : (ans == null ? '' : String(ans));
+    const keys = keysOf(q);
+    item.hits = keys.map(k=>({label: k.label, hit: k.any.some(a=>normText(text).includes(normText(a)) && normText(a) !== '')}));
+    const hit = item.hits.filter(h=>h.hit).length;
+    const ratio = keys.length ? hit / keys.length : 0;
+    item.score = Math.round(pts * ratio * 4) / 4;
+    item.isCorrect = keys.length ? hit === keys.length : text.trim().length > 0;
+    item.user = text;
+    item.model = q.model || '';
+  }
+  return item;
+}
+function addStat(map, key, item){
+  const cur = map[key] || [0, 0, 0];
+  cur[0] += item.score;
+  cur[1] += item.max;
+  cur[2] += 1;
+  map[key] = cur;
+}
+function scorePaper(paper, answers, meta){
+  const m = meta || {};
+  const durationSec = m.durationSec != null
+    ? m.durationSec
+    : Math.min(DURATION, Math.max(0, Math.round((Date.now() - (m.startTs || Date.now())) / 1000)));
+  const res = {
+    paperId: paper.id,
+    paperName: paper.name,
+    mode: m.mode || 'exam',
+    ts: m.ts || Date.now(),
+    durationSec,
+    auto: !!m.auto,
+    sections: [],
+    score: 0,
+    total: 0,
+    answers: JSON.parse(JSON.stringify(answers || {})),
+    chapterStats: {},
+    typeStats: {},
+    wrongQids: []
+  };
+  paper.sections.forEach(sec=>{
+    const sres = {
+      id: sec.id, name: sec.name, short: sec.short, type: sec.type,
+      max: 0, score: 0, items: []
+    };
+    sec.questions.forEach((q, qi)=>{
+      const item = scoreQuestion(sec, q, answers ? answers[q.qid] : undefined, qi);
+      sres.max += item.max;
+      sres.score += item.score;
+      sres.items.push(item);
+      res.total += item.max;
+      if(!item.isCorrect) res.wrongQids.push(q.qid);
+      addStat(res.chapterStats, chapterOf(q), item);
+      addStat(res.typeStats, sec.short || sec.name || sec.type, item);
+    });
+    sres.score = Math.round(sres.score * 100) / 100;
+    res.sections.push(sres);
+    res.score += sres.score;
+  });
+  res.score = Math.round(res.score * 10) / 10;
+  return res;
+}
+function scorePaperNow(auto){
+  return scorePaper(state.paper, state.answers, {
+    auto: !!auto, startTs: state.startTs, mode: state.mode
+  });
+}
+
+/* ---------- 答题交互 ---------- */
+function bindQuizEvents(){
+  const body = document.getElementById('quizBody');
+  if(!body) return;
+  body.addEventListener('click', e=>{
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    if(btn.classList.contains('check-btn')){
+      if(btn.disabled) return;
+      checkPractice(btn.dataset.qid);
+      return;
+    }
+    if(!btn.dataset.qid) return;
+    const qid = btn.dataset.qid;
+    const found = findInPaper(state.paper, qid);
+    if(!found) return;
+    const {sec} = found;
+    const qEl = qElByQid(qid);
+    if(!qEl || qEl.classList.contains('locked')) return;
+    const practice = state.mode !== 'exam';
+
+    if(btn.classList.contains('judge')){
+      state.answers[qid] = btn.dataset.val === 'true';
+      qEl.querySelectorAll('.judge').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+      if(practice){ updateProgress(); saveDraft(); checkPractice(qid); return; }
+    }else if(btn.classList.contains('b1opt')){
+      state.answers[qid] = Number(btn.dataset.oi);
+      qEl.querySelectorAll('.b1opt').forEach(b=>{ b.classList.remove('sel'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('sel');
+      btn.setAttribute('aria-pressed','true');
+      if(practice){ updateProgress(); saveDraft(); checkPractice(qid); return; }
+    }else if(btn.classList.contains('opt')){
+      if(sec.type === 'multi'){
+        const oi = Number(btn.dataset.oi);
+        let arr = Array.isArray(state.answers[qid]) ? state.answers[qid].slice() : [];
+        if(arr.includes(oi)) arr = arr.filter(x=>x !== oi);
+        else arr.push(oi);
+        arr.sort((a,b)=>a-b);
+        if(arr.length) state.answers[qid] = arr;
+        else delete state.answers[qid];
+        btn.classList.toggle('sel');
+        btn.setAttribute('aria-pressed', btn.classList.contains('sel') ? 'true' : 'false');
+        updateProgress();
+        saveDraft();
+        return;
+      }else{
+        state.answers[qid] = Number(btn.dataset.oi);
+        qEl.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+        btn.classList.add('sel');
+        if(practice){ updateProgress(); saveDraft(); checkPractice(qid); return; }
+      }
+    }else{
+      return;
+    }
+    updateProgress();
+    saveDraft();
+  });
+
+  body.addEventListener('input', e=>{
+    const el = e.target;
+    const qid = el.dataset.qid;
+    if(!qid) return;
+    const qEl = qElByQid(qid);
+    if(qEl && qEl.classList.contains('locked')) return;
+    if(el.classList.contains('blank')){
+      const bi = Number(el.dataset.bi);
+      const arr = Array.isArray(state.answers[qid]) ? state.answers[qid].slice() : [];
+      arr[bi] = el.value;
+      state.answers[qid] = arr;
+    }else if(el.classList.contains('written')){
+      const found = findInPaper(state.paper, qid);
+      if(!found) return;
+      if(el.value.trim()) state.answers[qid] = el.value;
+      else delete state.answers[qid];
+    }else{
+      return;
+    }
+    updateProgress();
+    saveDraft();
+  });
+}
+function answerBodyHtml(sec, q, item){
+  const opts = sec.type === 'b1' ? (sec.options || []) : (q.options || []);
+  if(sec.type === 'single' || sec.type === 'b1' || sec.type === 'match'){
+    const u = item.user == null ? '未作答' : `${letterOf(item.user)}. ${opts[item.user]}`;
+    const c = `${letterOf(item.correct)}. ${opts[item.correct]}`;
+    return `<div class="ans-grid">
+      <div><span class="ans-label">你的答案</span><span class="ans-val ${item.isCorrect ? 'ok' : 'no'}">${esc(u)}</span></div>
+      <div><span class="ans-label">正确答案</span><span class="ans-val ok">${esc(c)}</span></div>
+    </div>`;
+  }
+  if(sec.type === 'multi'){
+    const u = item.user && item.user.length ? letterList(item.user) : '未作答';
+    const c = letterList(item.correct);
+    return `<div class="ans-grid">
+      <div><span class="ans-label">你的答案</span><span class="ans-val ${item.isCorrect ? 'ok' : 'no'}">${esc(u)}</span></div>
+      <div><span class="ans-label">正确答案</span><span class="ans-val ok">${esc(c)}</span></div>
+    </div>
+    <div class="multi-answer-list">
+      ${(item.correct || []).map(i=>`<div><b>${letterOf(i)}</b> ${esc(opts[i] == null ? '' : opts[i])}</div>`).join('')}
+    </div>`;
+  }
+  if(sec.type === 'judge'){
+    const u = item.user == null ? '未作答' : (item.user ? '正确' : '错误');
+    const c = item.correct ? '正确' : '错误';
+    return `<div class="ans-grid">
+      <div><span class="ans-label">你的答案</span><span class="ans-val ${item.isCorrect ? 'ok' : 'no'}">${u}</span></div>
+      <div><span class="ans-label">正确答案</span><span class="ans-val ok">${c}</span></div>
+    </div>`;
+  }
+  if(sec.type === 'fill'){
+    return `<div class="fill-results">
+      ${(item.blanks || []).map((b,bi)=>`
+        <div class="fill-result">
+          <span class="ans-label">第${bi+1}空</span>
+          <span class="ans-val ${b.ok ? 'ok' : 'no'}">${b.ok ? '✓' : '✗'} ${b.val ? esc(b.val) : '未作答'}</span>
+          <span class="muted">参考答案：${esc((b.accept || []).join(' / '))}</span>
+        </div>`).join('')}
+    </div>`;
+  }
+  const userText = typeof item.user === 'string' ? item.user : '';
+  const hits = item.hits || [];
+  return `<div class="user-ans">
+      <span class="ans-label">你的答案</span>
+      <div class="user-text">${userText.trim() ? esc(userText) : '<span class="muted">未作答</span>'}</div>
+    </div>
+    <div class="kw-row">
+      ${hits.map(h=>`<span class="kw${h.hit ? ' hit' : ''}">${h.hit ? '✓' : '·'} ${esc(h.label)}</span>`).join('')}
+    </div>
+    <div class="model">
+      <span class="ans-label">参考答案</span>
+      <p>${esc(q.model || '')}</p>
+    </div>`;
+}
+function markOptionClasses(sec, q, item, qEl){
+  const opts = sec.type === 'b1' ? (sec.options || []) : (q.options || []);
+  if(sec.type === 'single' || sec.type === 'b1' || sec.type === 'match'){
+    const sel = sec.type === 'single' ? '.opt' : '.b1opt';
+    const cEl = qEl.querySelector(`${sel}[data-oi="${item.correct}"]`);
+    if(cEl) cEl.classList.add(item.correct === item.user ? 'correct' : 'correct');
+    if(item.user != null && item.user !== item.correct){
+      const uEl = qEl.querySelector(`${sel}[data-oi="${item.user}"]`);
+      if(uEl) uEl.classList.add('wrong-opt');
+    }
+  }else if(sec.type === 'multi'){
+    const correct = item.correct || [];
+    const user = item.user || [];
+    qEl.querySelectorAll('.opt').forEach(b=>{
+      const oi = Number(b.dataset.oi);
+      if(correct.includes(oi)) b.classList.add('correct');
+      else if(user.includes(oi)) b.classList.add('wrong-opt');
+    });
+  }else if(sec.type === 'judge'){
+    const cEl = qEl.querySelector(`.judge[data-val="${!!item.correct}"]`);
+    if(cEl) cEl.classList.add('correct');
+    if(item.user != null && item.user !== item.correct){
+      const uEl = qEl.querySelector(`.judge[data-val="${!!item.user}"]`);
+      if(uEl) uEl.classList.add('wrong-opt');
+    }
+  }else if(sec.type === 'fill'){
+    (item.blanks || []).forEach((b,bi)=>{
+      const el = qEl.querySelector(`.blank[data-bi="${bi}"]`);
+      if(el) el.classList.add(b.ok ? 'blank-ok' : 'blank-no');
+    });
+  }
+}
+function applyCheckedUI(sec, q, item, silent){
+  const qid = q.qid;
+  const qEl = qElByQid(qid);
+  if(!qEl) return;
+  qEl.classList.add('locked');
+  qEl.querySelectorAll('button, input, textarea').forEach(el=>{ el.disabled = true; });
+  markOptionClasses(sec, q, item, qEl);
+  const fb = qEl.querySelector(`[data-fb="${qid.replace(/"/g,'\\"')}"]`);
+  if(fb){
+    fb.className = 'inline-feedback ' + (item.isCorrect ? 'ok-box' : 'no-box');
+    fb.innerHTML = `<div class="fb-head ${item.isCorrect ? 'ok' : 'no'}">${item.isCorrect ? '✓ 回答正确' : '✗ 回答错误'} · ${fmt(item.score)}/${item.max}</div>
+      ${answerBodyHtml(sec, q, item)}
+      <div class="explain"><b>解析：</b>${esc(q.explain || '')}</div>
+      ${q.kp ? `<div class="kp">知识点：${esc(q.kp)}</div>` : ''}`;
+    fb.classList.remove('hidden');
+  }
+}
+function checkPractice(qid, silent){
+  if(state.mode === 'exam') return;
+  if(state.checked[qid]) return;
+  const found = findInPaper(state.paper, qid);
+  if(!found) return;
+  const {sec, q, qi} = found;
+  const ans = state.answers[qid];
+  if(!hasAnswer(sec, q, ans)){
+    if(!silent) toast('请先作答');
+    return;
+  }
+  const item = scoreQuestion(sec, q, ans, qi);
+  state.checked[qid] = item;
+  applyCheckedUI(sec, q, item);
+  if(!item.isCorrect){
+    addWrong(qid);
+  }else if(state.mode === 'wrong'){
+    masterWrong(qid);
+  }
+  saveDraft();
+  if(!silent) toast(item.isCorrect ? (state.mode === 'wrong' ? '回答正确，已从错题本移出' : '回答正确') : '回答错误，已加入错题本');
+  if(!document.getElementById('paletteModal').classList.contains('hidden')) renderPalette();
+}
+
+/* ---------- 计时与交卷 ---------- */
+function startTimer(){
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tick, 250);
+  tick();
+}
+function tick(){
+  if(!state.started || state.submitted) return;
+  const timer = document.getElementById('timer');
+  if(!timer) return;
+  if(state.mode === 'exam'){
+    const rem = Math.max(0, state.deadline - Date.now());
+    timer.textContent = fmtClock(rem);
+    timer.className = 'timer' + (rem <= 60000 ? ' danger' : rem <= 300000 ? ' warn' : '');
+    if(rem <= 0){
+      state.autoSubmitted = true;
+      submitExam(true);
+    }
+  }else{
+    const sec = Math.max(0, Math.floor((Date.now() - state.startTs) / 1000));
+    timer.textContent = fmtClock(sec * 1000);
+    timer.className = 'timer';
+  }
+}
+function configureSessionUI(){
+  const badge = document.getElementById('modeBadge');
+  if(badge){
+    const label = state.mode === 'exam' ? '考试模式' : state.mode === 'wrong' ? '只练错题' : '练习模式';
+    badge.textContent = label;
+    badge.className = 'mode-badge ' + state.mode;
+  }
+  const top = document.getElementById('submitTop');
+  if(top) top.textContent = state.mode === 'exam' ? '交卷' : '完成';
+  const bottom = document.getElementById('submitBottom');
+  if(bottom) bottom.textContent = state.mode === 'exam' ? '交卷并查看解析' : '完成练习并查看总结';
+}
+function startSession(spec, mode){
+  const paper = paperFromSpec(spec);
+  clearInterval(state.timerId);
+  const startTs = Date.now();
+  const durMin = paper.durationMin || PRIMARY_PAPER.durationMin || 25;
+  state = {
+    paper, spec,
+    mode: mode || 'exam',
+    started: true, submitted: false,
+    startTs,
+    deadline: mode === 'exam' ? startTs + durMin * 60000 : 0,
+    answers: {}, checked: {},
+    timerId: null, autoSubmitted: false, confirming: false,
+    qGno: {}
+  };
+  removeKey(DRAFT_KEY);
+  const banner = document.getElementById('resumeBanner');
+  if(banner) banner.classList.add('hidden');
+  configureSessionUI();
+  renderQuiz();
+  showView('quiz');
+  startTimer();
+  saveDraft();
+}
+function resumeSession(draft){
+  const paper = paperFromSpec(draft.paperSpec);
+  clearInterval(state.timerId);
+  state = {
+    paper, spec: draft.paperSpec,
+    mode: draft.mode || 'exam',
+    started: true, submitted: false,
+    startTs: draft.startTs,
+    deadline: draft.deadline || 0,
+    answers: draft.answers || {},
+    checked: draft.checked || {},
+    timerId: null, autoSubmitted: false, confirming: false,
+    qGno: {}
+  };
+  configureSessionUI();
+  renderQuiz();
+  showView('quiz');
+  startTimer();
+}
+function saveDraft(){
+  if(!state.started || state.submitted) return;
+  saveJSON(DRAFT_KEY, {
+    v: 3,
+    paperSpec: state.spec,
+    mode: state.mode,
+    startTs: state.startTs,
+    deadline: state.deadline || 0,
+    answers: state.answers,
+    checked: state.checked
+  });
+}
+function askConfirm(message){
+  return new Promise(resolve=>{
+    const modal = document.getElementById('confirmModal');
+    const ok = document.getElementById('confirmOk');
+    const cancel = document.getElementById('confirmCancel');
+    document.getElementById('confirmMsg').textContent = message;
+    modal.classList.remove('hidden');
+    const finish = (val)=>{
+      if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      modal.classList.add('hidden');
+      ok.onclick = null;
+      cancel.onclick = null;
+      document.removeEventListener('keydown', onKey);
+      resolve(val);
+    };
+    const onKey = (e)=>{ if(e.key === 'Escape') finish(false); };
+    ok.onclick = ()=>finish(true);
+    cancel.onclick = ()=>finish(false);
+    document.addEventListener('keydown', onKey);
+    setTimeout(()=>ok.focus(), 0);
+  });
+}
+async function submitExam(auto){
+  if(state.submitted || !state.started) return;
+  if(!auto){
+    if(state.confirming) return;
+    const un = countUnanswered();
+    let msg;
+    if(state.mode === 'exam'){
+      msg = un > 0 ? `还有 ${un} 题未作答，确定交卷吗？交卷后不能修改答案。` : '确定交卷吗？交卷后不能修改答案。';
+    }else{
+      const unchecked = state.paper.sections.reduce((n,s)=>n + s.questions.filter(q=>!state.checked[q.qid]).length, 0);
+      msg = unchecked > 0 ? `还有 ${unchecked} 题未提交，未提交的题按未作答计分。确定完成练习吗？` : '确定完成练习吗？';
+    }
+    state.confirming = true;
+    const ok = await askConfirm(msg);
+    state.confirming = false;
+    if(!ok) return;
+  }
+  const modal = document.getElementById('confirmModal');
+  if(modal) modal.classList.add('hidden');
+  state.submitted = true;
+  clearInterval(state.timerId);
+  const res = scorePaper(state.paper, state.answers, {
+    auto: !!auto, startTs: state.startTs, mode: state.mode
+  });
+  res.paperSpec = state.spec;
+  finalizeResult(res);
+}
+function finalizeResult(res){
+  const paper = paperFromSpec(res.paperSpec) || paperById(res.paperId) || PAPERS[0];
+  res.paperName = res.paperName || paper.name;
+  res.ts = res.ts || Date.now();
+  const checked = state.checked || {};
+
+  // 错题本：考试在交卷时统一记录；练习/错题模式在逐题提交时已记录
+  if(res.mode === 'exam'){
+    res.sections.forEach(s=>s.items.forEach(item=>{
+      if(!item.isCorrect) addWrong(item.qid);
+    }));
+  }else{
+    res.sections.forEach(s=>s.items.forEach(item=>{
+      if(!checked[item.qid] && !item.isCorrect) addWrong(item.qid);
+    }));
+  }
+
+  lastMeta = {
+    paperId: res.paperId,
+    paperName: res.paperName,
+    ts: res.ts,
+    durationSec: res.durationSec,
+    auto: res.auto,
+    mode: res.mode,
+    paperSpec: res.paperSpec,
+    answers: res.answers
+  };
+  const totalQ = res.sections.reduce((n,s)=>n + s.items.length, 0);
+  history.push({
+    ts: res.ts,
+    score: res.score,
+    durationSec: res.durationSec,
+    auto: !!res.auto,
+    paper: res.paperId,
+    paperName: res.paperName,
+    mode: res.mode,
+    total: res.total,
+    stats: {
+      chapters: res.chapterStats,
+      types: res.typeStats,
+      totalQ,
+      wrongCount: res.wrongQids.length
+    },
+    sections: res.sections.map(s=>({id:s.id, score:s.score, max:s.max}))
+  });
+  history = history.slice(-200);
+  saveJSON(HIST_KEY, history);
+  saveJSON(LAST_KEY, res);
+  removeKey(DRAFT_KEY);
+  const banner = document.getElementById('resumeBanner');
+  if(banner) banner.classList.add('hidden');
+  const timer = document.getElementById('timer');
+  if(timer) timer.textContent = '00:00';
+
+  // 自动备份快照（异常丢失本机数据时可恢复）
+  const backup = buildBackup();
+  idbSet(AUTO_BACKUP_KEY, JSON.stringify(backup));
+  markSaved();
+
+  renderResult(res);
+  showView('result');
+  setTimeout(scrollTopInstant, 250);
+}
+
+/* ---------- 记录码 / 导入导出 ---------- */
+function b64encode(str){
+  try{
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for(let i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }catch(e){
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+}
+function b64decode(b64){
+  const bin = atob(b64);
+  try{
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }catch(e){
+    return decodeURIComponent(escape(bin));
+  }
+}
+function encodeRecord(data){
+  return BACKUP_PREFIX + b64encode(JSON.stringify(data));
+}
+function decodeRecord(code){
+  const clean = String(code || '').trim().replace(/\s+/g,'');
+  if(!clean || clean.slice(0, BACKUP_PREFIX.length).toUpperCase() !== BACKUP_PREFIX){
+    throw new Error('记录码应以 ' + BACKUP_PREFIX + ' 开头');
+  }
+  const json = b64decode(clean.slice(BACKUP_PREFIX.length));
+  const data = JSON.parse(json);
+  if(!data || data.app !== APP_ID) throw new Error('这不是本套卷的记录');
+  return data;
+}
+function currentDraftForBackup(){
+  if(state.started && !state.submitted){
+    return {
+      v:3, paperSpec: state.spec, mode: state.mode,
+      startTs: state.startTs, deadline: state.deadline || 0,
+      answers: state.answers, checked: state.checked
+    };
+  }
+  return loadJSON(DRAFT_KEY, null);
+}
+function buildBackup(){
+  return {
+    app: APP_ID,
+    kind: 'full',
+    v: 4,
+    savedAt: Date.now(),
+    history: history.map(a=>({
+      ts: a.ts, score: a.score, durationSec: a.durationSec, auto: !!a.auto,
+      paper: a.paper, paperName: a.paperName, mode: a.mode, total: a.total,
+      stats: a.stats || null
+    })),
+    last: lastMeta ? {
+      paperId: lastMeta.paperId, paperName: lastMeta.paperName, ts: lastMeta.ts,
+      durationSec: lastMeta.durationSec, auto: !!lastMeta.auto, mode: lastMeta.mode || 'exam',
+      paperSpec: lastMeta.paperSpec || null, answers: lastMeta.answers
+    } : null,
+    draft: currentDraftForBackup(),
+    wrongBook: Object.values(wrongBook).map(e=>({
+      qid: e.qid, wrongCount: e.wrongCount, lastWrongTs: e.lastWrongTs
+    }))
+  };
+}
+function buildProgressBackup(){
+  return {
+    app: APP_ID,
+    kind: 'progress',
+    v: 4,
+    savedAt: Date.now(),
+    history: [],
+    last: null,
+    draft: (state.started && !state.submitted) ? {
+      v:3, paperSpec: state.spec, mode: state.mode,
+      startTs: state.startTs, deadline: state.deadline || 0,
+      answers: state.answers, checked: state.checked
+    } : null,
+    wrongBook: []
+  };
+}
+function applyBackup(data, opts){
+  if(!data || data.app !== APP_ID) throw new Error('这不是本套卷的记录');
+
+  if(data.kind !== 'progress' && Array.isArray(data.history) && data.history.length){
+    const byTs = new Map();
+    history.concat(data.history).forEach(a=>{
+      if(a && typeof a.score === 'number' && typeof a.ts === 'number'){
+        byTs.set(a.ts, normalizeHistoryEntry(a));
+      }
+    });
+    history = Array.from(byTs.values()).sort((a,b)=>a.ts - b.ts).slice(-200);
+    saveJSON(HIST_KEY, history);
+  }
+
+  if(data.wrongBook){
+    const list = Array.isArray(data.wrongBook) ? data.wrongBook : Object.values(data.wrongBook);
+    list.forEach(e=>{
+      if(!e || !e.qid) return;
+      const cur = wrongBook[e.qid];
+      if(!cur){
+        wrongBook[e.qid] = {qid: e.qid, wrongCount: Number(e.wrongCount) || 1, lastWrongTs: Number(e.lastWrongTs) || Date.now()};
+      }else{
+        cur.wrongCount = Math.max(Number(cur.wrongCount) || 0, Number(e.wrongCount) || 0);
+        cur.lastWrongTs = Math.max(cur.lastWrongTs || 0, Number(e.lastWrongTs) || 0);
+      }
+    });
+    saveJSON(WRONG_KEY, wrongBook);
+  }
+
+  if(data.last && data.last.answers){
+    let spec = data.last.paperSpec || null;
+    let pid = data.last.paperId || PRIMARY_PAPER.id;
+    if(!spec){
+      const p = paperById(pid);
+      spec = {kind:'paper', paperId:p.id};
+      pid = p.id;
+    }
+    const paper = paperFromSpec(spec);
+    let answers = data.last.answers || {};
+    if(answersLookLegacy(answers, paper)) answers = convertLegacyAnswers(answers, paper);
+    lastMeta = {
+      paperId: pid,
+      paperName: data.last.paperName || paper.name,
+      ts: data.last.ts || Date.now(),
+      durationSec: data.last.durationSec != null ? data.last.durationSec : 0,
+      auto: !!data.last.auto,
+      mode: data.last.mode || 'exam',
+      paperSpec: spec,
+      answers
+    };
+    const res = resultFromLastMeta();
+    if(res) saveJSON(LAST_KEY, res);
+  }
+
+  if(data.draft && data.draft.startTs){
+    let draft = data.draft;
+    let spec = draft.paperSpec || null;
+    let mode = draft.mode || 'exam';
+    if(!spec){
+      const p = paperById(draft.paperId || PRIMARY_PAPER.id);
+      spec = {kind:'paper', paperId:p.id};
+      mode = 'exam';
+    }
+    const paper = paperFromSpec(spec);
+    let answers = draft.answers || {};
+    if(answersLookLegacy(answers, paper)) answers = convertLegacyAnswers(answers, paper);
+    draft = {
+      v:3, paperSpec: spec, mode,
+      startTs: draft.startTs,
+      deadline: draft.deadline || 0,
+      answers,
+      checked: draft.checked || {}
+    };
+    saveJSON(DRAFT_KEY, draft);
+    if(mode === 'exam' && draft.deadline && draft.deadline <= Date.now()){
+      state = {
+        paper, spec, mode, started:true, submitted:false,
+        startTs:draft.startTs, deadline:draft.deadline, answers, checked:{},
+        timerId:null, autoSubmitted:true, confirming:false, qGno:{}
+      };
+      submitExam(true);
+    }else{
+      showResumeBanner(draft);
+    }
+  }
+
+  if(!opts || !opts.silent){
+    renderHomeAll();
+  }
+}
+function renderHomeAll(){
+  if(document.getElementById('view-home') && !document.getElementById('view-home').classList.contains('hidden')){
+    showHome();
+  }else{
+    renderHomeStats();
+    renderWrongCard();
+    renderAnalytics();
+    renderStorageCard();
+  }
+}
+function stamp(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+}
+function downloadBackup(data){
+  try{
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${(PRIMARY_PAPER.name || '小测')}记录-${stamp()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+    toast('已生成记录文件');
+  }catch(e){
+    toast('下载失败，请改用记录码');
+  }
+}
+function copyText(text, done){
+  const succeed = ()=>{ if(done) done(); };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(succeed).catch(()=>{ fallbackCopy(text, succeed); });
+  }else{
+    fallbackCopy(text, succeed);
+  }
+}
+function fallbackCopy(text, done){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    if(done) done();
+  }catch(e){ toast('复制失败，请手动选择文本'); }
+}
+
+/* ---------- 结果页 ---------- */
+function gradeOf(score, total){
+  const t = total || PRIMARY_TOTAL;
+  const pct = t ? score / t * 100 : 0;
+  if(pct >= 90) return {label:'优秀', cls:'good', icon:'✓'};
+  if(pct >= 80) return {label:'良好', cls:'accent', icon:'●'};
+  if(pct >= 60) return {label:'及格', cls:'warn', icon:'!'};
+  return {label:'需加强', cls:'bad', icon:'!'};
+}
+function sectionBar(s){
+  const pct = s.max ? Math.max(0, Math.min(100, s.score / s.max * 100)) : 0;
+  return `<div class="bar-row">
+    <span class="bar-label">${esc(s.short || s.name)}</span>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <span class="bar-val">${fmt(s.score)}/${s.max}</span>
+  </div>`;
+}
+function reviewItem(sec, q, item, gno){
+  const open = item.isCorrect ? '' : ' open';
+  return `<details class="review"${open}>
+    <summary>
+      <span class="review-icon ${item.isCorrect ? 'ok' : 'no'}">${item.isCorrect ? '✓' : '✗'}</span>
+      <span class="review-q"><b>${gno}.</b> ${esc(stemOf(sec, q))}</span>
+      <span class="review-score">${fmt(item.score)}/${item.max}</span>
+    </summary>
+    <div class="review-body">
+      ${answerBodyHtml(sec, q, item)}
+      <div class="explain"><b>解析：</b>${esc(q.explain || '')}</div>
+      ${q.kp ? `<div class="kp">知识点：${esc(q.kp)}</div>` : ''}
+    </div>
+  </details>`;
+}
+function chapterBarsHtml(stats){
+  const rows = Object.keys(stats || {}).map(name=>{
+    const v = stats[name];
+    return {name, pct: v[1] ? v[0] / v[1] * 100 : 0, n: v[2] || 0};
+  }).sort((a,b)=>a.pct - b.pct);
+  if(!rows.length) return '<div class="empty">暂无章节数据</div>';
+  return rows.map(r=>`<div class="bar-row">
+    <span class="bar-label" title="${esc(r.name)}">${esc(r.name.length > 7 ? r.name.slice(0,7) + '…' : r.name)}</span>
+    <div class="bar"><i style="width:${Math.max(0, Math.min(100, r.pct))}%"></i></div>
+    <span class="bar-val">${Math.round(r.pct)}% · ${r.n}题</span>
+  </div>`).join('');
+}
+function weakChaptersOf(stats){
+  return Object.keys(stats || {}).map(name=>{
+    const v = stats[name];
+    return {name, pct: v[1] ? v[0] / v[1] * 100 : 0};
+  }).filter(x=>x.pct < 75).sort((a,b)=>a.pct - b.pct).slice(0,3);
+}
+function renderResult(res){
+  const body = document.getElementById('resultBody');
+  if(!body) return;
+  const paper = paperFromSpec(res.paperSpec) || paperById(res.paperId) || PAPERS[0];
+  const total = res.total || paperTotal(paper);
+  const target = paper.target || Math.round(total * 0.9);
+  const grade = gradeOf(res.score, total);
+  const recordCodeValue = encodeRecord(buildBackup());
+  const modeLabel = res.mode === 'exam' ? '考试模式' : res.mode === 'wrong' ? '只练错题' : '练习模式';
+  const modeText = res.auto ? '时间到，已自动交卷' : (res.mode === 'exam' ? '已完成交卷' : '已完成练习');
+  let reviewOffset = 0;
+  const reviewHtml = res.sections.map(sres=>{
+    const sec = paper.sections.find(s=>s.id === sres.id);
+    const start = reviewOffset;
+    reviewOffset += sres.items.length;
+    if(!sec) return '';
+    return `<div class="review-sec">
+      <div class="review-sec-head"><h3>${esc(sec.name)}</h3><span>${fmt(sres.score)}/${sres.max}</span></div>
+      ${sres.items.map(item=>reviewItem(sec, sec.questions[item.qi] || {}, item, start + item.qi + 1)).join('')}
+    </div>`;
+  }).join('');
+
+  const weak = weakChaptersOf(res.chapterStats);
+  const weakHtml = weak.length
+    ? `本次薄弱章节：${weak.map(w=>`<b>${esc(w.name)}</b>（${Math.round(w.pct)}%）`).join('、')}`
+    : '<span class="ok">本次各章节得分率均在 75% 以上。</span>';
+  const wrongCount = (res.wrongQids || []).length;
+  const retryWrongHtml = wrongCount
+    ? `<button id="retryWrongBtn" class="btn primary">立即重练本次错题（${wrongCount} 题）</button>`
+    : '<span class="muted">本次全对，没有需要重练的错题。</span>';
+
+  body.innerHTML = `
+    <section class="result-hero">
+      <div>
+        <div class="muted">${esc(paper.name)} · ${esc(modeLabel)} · 本次得分</div>
+        <div class="score-line"><span class="score-num">${fmt(res.score)}</span><span class="score-den">/ ${total}</span></div>
+        <div class="score-sub">${modeText} · 用时 ${fmtDuration(res.durationSec)} · 平均每题 ${res.sections.reduce((n,s)=>n+s.items.length,0) ? Math.round(res.durationSec / res.sections.reduce((n,s)=>n+s.items.length,0)) : 0} 秒</div>
+      </div>
+      <div class="result-side">
+        <span class="pill ${grade.cls}">${grade.icon} ${grade.label}</span>
+        <div class="mini">共 ${res.sections.reduce((n,s)=>n+s.items.length,0)} 题 · 满分 ${total}</div>
+        <div class="mini">目标 ${Math.round(target / total * 100)}%：${target}/${total}</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>分项得分</h2><span class="muted">各题型得分</span></div>
+      ${res.sections.map(sectionBar).join('')}
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>本次薄弱点与错题</h2><span class="muted">后续复习重点</span></div>
+      <div class="weak-box" style="margin:0 0 12px">${weakHtml}</div>
+      <div class="record-actions" style="margin-top:0">${retryWrongHtml}</div>
+      <div style="margin-top:14px">
+        <h3 style="font-size:14px;margin-bottom:4px">各章节得分率</h3>
+        ${chapterBarsHtml(res.chapterStats)}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>保存本次记录</h2><span class="muted">已自动保存到本机</span></div>
+      <p class="sec-desc">✓ 成绩、错题本和逐题答案已自动保存到本机，下次打开自动恢复。记录码用于换设备或清理浏览器数据前备份；粘贴到微信/备忘录即可。</p>
+      <textarea id="recordCode" class="written code-area" rows="4" readonly>${esc(recordCodeValue)}</textarea>
+      <div class="record-actions">
+        <button id="copyRecord" class="btn primary">复制记录码</button>
+        <button id="downloadRecord" class="btn">下载 JSON 文件</button>
+      </div>
+      <p id="recordMsg" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>成绩曲线</h2><span class="muted">共 ${history.length} 次练习</span></div>
+      <div id="resultChart" class="chart-wrap"></div>
+      <div id="resultTable"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>逐题解析</h2><span class="muted">错题默认展开</span></div>
+      ${reviewHtml}
+    </section>
+
+    <div class="submit-wrap">
+      <button id="retryBtn" class="btn primary big">${res.mode === 'exam' ? '再练一次（重新计时）' : '再练一次'}</button>
+      <button id="homeBtn" class="btn big">返回首页</button>
+    </div>
+  `;
+
+  renderChart(document.getElementById('resultChart'), history);
+  renderHistoryTable(document.getElementById('resultTable'), history);
+  document.getElementById('retryBtn').onclick = ()=>{
+    startSession(res.paperSpec || {kind:'paper', paperId:res.paperId}, res.mode === 'exam' ? 'exam' : (res.mode === 'wrong' ? 'wrong' : 'practice'));
+  };
+  document.getElementById('homeBtn').onclick = ()=>{ showHome(); };
+  const rw = document.getElementById('retryWrongBtn');
+  if(rw) rw.onclick = ()=>{
+    const ids = (res.wrongQids || []).filter(id=>qMap.has(id));
+    if(!ids.length){ toast('没有可重练的错题'); return; }
+    startSession({kind:'wrong', ids, name:'本次错题重练'}, 'wrong');
+  };
+
+  const recordCodeEl = document.getElementById('recordCode');
+  if(recordCodeEl) recordCodeEl.addEventListener('click', ()=>recordCodeEl.select());
+  const copyRecordBtn = document.getElementById('copyRecord');
+  if(copyRecordBtn){
+    copyRecordBtn.onclick = ()=>copyText(recordCodeValue, ()=>{
+      const msg = document.getElementById('recordMsg');
+      if(msg) msg.textContent = '记录码已复制。请粘贴到微信/备忘录保存。';
+      toast('记录码已复制');
+    });
+  }
+  const downloadRecordBtn = document.getElementById('downloadRecord');
+  if(downloadRecordBtn) downloadRecordBtn.onclick = ()=>downloadBackup(buildBackup());
+  settleTop();
+}
+
+/* ---------- 成绩曲线 ---------- */
+function attemptPct(a){
+  const t = a.total || paperTotal(paperById(a.paper)) || PRIMARY_TOTAL;
+  return t ? a.score / t : 0;
+}
+function renderChart(el, attempts){
+  if(!el) return;
+  if(!attempts || !attempts.length){
+    el.innerHTML = '<div class="empty">完成第一次练习后，这里会出现你的分数曲线。</div>';
+    return;
+  }
+  const all = attempts;
+  const start = Math.max(0, all.length - 12);
+  const data = all.slice(start);
+  const attemptNo = i => start + i + 1;
+  const W = 680, H = 270;
+  const pad = {l:38, r:24, t:24, b:34};
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const n = data.length;
+  const x = i => n === 1 ? pad.l + plotW / 2 : pad.l + i * plotW / (n - 1);
+  const y = v => pad.t + (1 - v / PRIMARY_TOTAL) * plotH;
+  const plotVal = a => attemptPct(a) * PRIMARY_TOTAL;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="每次练习得分曲线，满分${PRIMARY_TOTAL}分，虚线为目标${TARGET}分">`;
+  const tickStep = PRIMARY_TOTAL <= 20 ? 5 : PRIMARY_TOTAL <= 50 ? 10 : 20;
+  const ticks = [];
+  for(let v=0; v<=PRIMARY_TOTAL; v+=tickStep) ticks.push(v);
+  if(ticks[ticks.length-1] !== PRIMARY_TOTAL) ticks.push(PRIMARY_TOTAL);
+  ticks.forEach(v=>{
+    svg += `<line x1="${pad.l}" y1="${y(v)}" x2="${W - pad.r}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/>`;
+    svg += `<text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`;
+  });
+  const ty = y(TARGET);
+  svg += `<line x1="${pad.l}" y1="${ty}" x2="${W - pad.r}" y2="${ty}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"/>`;
+  svg += `<text x="${W - pad.r}" y="${ty - 8}" text-anchor="end" font-size="11" fill="var(--muted)">目标 ${TARGET}</text>`;
+  if(n > 1){
+    let d = '';
+    data.forEach((a,i)=>{ d += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(plotVal(a)).toFixed(1) + ' '; });
+    svg += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  data.forEach((a,i)=>{
+    const v = plotVal(a);
+    svg += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`;
+    svg += `<circle class="chart-hit" data-i="${i}" cx="${x(i)}" cy="${y(v)}" r="14" fill="transparent" tabindex="0" role="button" aria-label="第${attemptNo(i)}次，${fmt(a.score)}分"/>`;
+  });
+  data.forEach((a,i)=>{
+    if(n <= 10 || i % 2 === 0 || i === n - 1){
+      svg += `<text x="${x(i)}" y="${H - pad.b + 20}" text-anchor="middle" font-size="11" fill="var(--muted)">${attemptNo(i)}</text>`;
+    }
+  });
+  const last = data[n - 1];
+  const lx = x(n - 1), ly = y(plotVal(last));
+  const anchor = n === 1 ? 'middle' : 'end';
+  const dx = n === 1 ? 0 : 8;
+  const dy = n === 1 ? -16 : -12;
+  const lastLabel = last.total && last.total !== PRIMARY_TOTAL ? (Math.round(attemptPct(last) * 100) + '%') : (fmt(last.score) + '分');
+  svg += `<text x="${lx + dx}" y="${ly + dy}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="var(--text)">${lastLabel}</text>`;
+  svg += `</svg>`;
+  el.innerHTML = svg + '<div class="chart-tip" id="chartTip"></div>';
+  const tip = el.querySelector('#chartTip');
+  const showTip = (i, evt)=>{
+    const a = data[i];
+    const pname = a.paperName || '';
+    const tot = a.total || PRIMARY_TOTAL;
+    tip.textContent = `第 ${attemptNo(i)} 次 · ${pname} · ${fmt(a.score)}/${tot} 分 · ${fmtDuration(a.durationSec)}`;
+    tip.style.opacity = '1';
+    const r = el.getBoundingClientRect();
+    let cx, cy;
+    if(evt && typeof evt.clientX === 'number'){
+      cx = evt.clientX - r.left; cy = evt.clientY - r.top;
+    }else{
+      const dot = el.querySelector(`.chart-hit[data-i="${i}"]`);
+      if(!dot) return;
+      const dr = dot.getBoundingClientRect();
+      cx = dr.left - r.left + dr.width / 2; cy = dr.top - r.top + dr.height / 2;
+    }
+    tip.style.left = Math.max(58, Math.min(r.width - 58, cx)) + 'px';
+    tip.style.top = Math.max(26, cy) + 'px';
+  };
+  el.querySelectorAll('.chart-hit').forEach(h=>{
+    const i = Number(h.dataset.i);
+    h.addEventListener('mouseenter', e=>showTip(i, e));
+    h.addEventListener('focus', ()=>showTip(i));
+    h.addEventListener('touchstart', e=>{ const t = e.touches && e.touches[0]; showTip(i, t); setTimeout(()=>{ tip.style.opacity = '0'; }, 2500); }, {passive:true});
+    h.addEventListener('mouseleave', ()=>{ tip.style.opacity = '0'; });
+    h.addEventListener('blur', ()=>{ tip.style.opacity = '0'; });
+  });
+  if(all.length > 12) el.insertAdjacentHTML('beforeend', '<div class="mini" style="text-align:right;margin-top:2px">仅显示最近 12 次</div>');
+}
+function renderHistoryTable(el, attempts){
+  if(!el) return;
+  if(!attempts || !attempts.length){ el.innerHTML = ''; return; }
+  const rows = attempts.slice().reverse().map((a,idx)=>{
+    const no = attempts.length - idx;
+    const modeLabel = a.mode === 'exam' ? '考试' : a.mode === 'wrong' ? '错题' : '练习';
+    const scoreTxt = a.total && a.total !== PRIMARY_TOTAL ? `${fmt(a.score)}/${a.total}` : fmt(a.score);
+    return `<tr><td>${no}</td><td>${dateStr(a.ts)}</td><td>${esc(a.paperName || '')}${a.mode && a.mode !== 'exam' ? ' · ' + modeLabel : ''}</td><td>${scoreTxt}</td><td>${fmtDuration(a.durationSec)}</td></tr>`;
+  }).join('');
+  el.innerHTML = `<details class="table-view"><summary>查看每次成绩明细</summary>
+    <table>
+      <thead><tr><th>次数</th><th>时间</th><th>试卷</th><th>得分</th><th>用时</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </details>`;
+}
+
+/* ---------- 答题卡 ---------- */
+function renderPalette(){
+  const p = state.paper;
+  if(!p) return;
+  let gno = 0;
+  const practice = state.mode !== 'exam';
+  const html = p.sections.map(sec=>{
+    const nums = sec.questions.map(q=>{
+      gno++;
+      let cls = '';
+      if(hasAnswer(sec, q, state.answers[q.qid])) cls = ' done';
+      if(practice && state.checked[q.qid]){
+        cls = state.checked[q.qid].isCorrect ? ' ok' : ' no';
+      }
+      return `<button type="button" class="palette-num${cls}" data-gno="${gno}">${gno}</button>`;
+    }).join('');
+    return `<div class="palette-sec">
+      <h4>${esc(sec.short || sec.name)} <span>${sec.questions.length}题</span></h4>
+      <div class="palette-grid">${nums}</div>
+    </div>`;
+  }).join('');
+  const body = document.getElementById('paletteBody');
+  body.innerHTML = html;
+  body.querySelectorAll('.palette-num').forEach(b=>{
+    b.onclick = ()=>{
+      closePalette();
+      const el = document.getElementById('q-' + b.dataset.gno);
+      if(el) el.scrollIntoView({block:'start'});
+    };
+  });
+}
+function openPalette(){
+  renderPalette();
+  document.getElementById('paletteModal').classList.remove('hidden');
+}
+function closePalette(){
+  document.getElementById('paletteModal').classList.add('hidden');
+}
+
+/* ---------- 错题本弹窗 ---------- */
+function correctAnswerText(sec, q){
+  const opts = sec.type === 'b1' ? (sec.options || []) : (q.options || []);
+  if(sec.type === 'single' || sec.type === 'b1' || sec.type === 'match') return `${letterOf(q.answer)}. ${opts[q.answer]}`;
+  if(sec.type === 'multi'){
+    const arr = (q.answers || q.answer || []).map(Number).sort((a,b)=>a-b);
+    return arr.map(i=>`${letterOf(i)}. ${opts[i]}`).join('；');
+  }
+  if(sec.type === 'judge') return q.answer ? '正确' : '错误';
+  if(sec.type === 'fill') return (q.blanks || []).map((b,i)=>`第${i+1}空：${(b.accept || []).join(' / ')}`).join('；');
+  return q.model || '';
+}
+function renderWrongBook(){
+  const box = document.getElementById('wrongBody');
+  if(!box) return;
+  const list = Object.values(wrongBook).filter(e=>qMap.has(e.qid)).sort((a,b)=>(b.lastWrongTs||0) - (a.lastWrongTs||0));
+  if(!list.length){
+    box.innerHTML = '<div class="empty">错题本还是空的。考试或练习中答错的题会自动收进来。</div>';
+    return;
+  }
+  box.innerHTML = list.map(e=>{
+    const {q, sec} = qMap.get(e.qid);
+    return `<details class="wrong-item">
+      <summary>${esc(stemOf(sec, q))}</summary>
+      <div class="wrong-meta">${esc(chapterOf(q))} · 答错 ${e.wrongCount} 次 · 最近 ${dateStr(e.lastWrongTs)}</div>
+      <div class="wrong-body">
+        <div class="ans-label" style="margin-top:10px">正确答案 / 参考答案</div>
+        <div class="user-text">${esc(correctAnswerText(sec, q))}</div>
+        <div class="explain"><b>解析：</b>${esc(q.explain || '')}</div>
+        ${q.kp ? `<div class="kp">知识点：${esc(q.kp)}</div>` : ''}
+      </div>
+      <div class="wrong-actions">
+        <button type="button" class="btn small" data-master="${esc(e.qid)}">标记已掌握并移出</button>
+        <button type="button" class="btn small primary" data-practice-wrong="${esc(e.qid)}">练这题</button>
+      </div>
+    </details>`;
+  }).join('');
+  box.querySelectorAll('[data-master]').forEach(btn=>{
+    btn.onclick = ()=>{
+      masterWrong(btn.dataset.master);
+      renderWrongBook();
+      renderWrongCard();
+      renderAnalytics();
+      toast('已移出错题本');
+    };
+  });
+  box.querySelectorAll('[data-practice-wrong]').forEach(btn=>{
+    btn.onclick = ()=>{
+      document.getElementById('wrongModal').classList.add('hidden');
+      startSession({kind:'wrong', ids:[btn.dataset.practiceWrong], name:'错题练习'}, 'wrong');
+    };
+  });
+}
+function openWrongBook(){
+  renderWrongBook();
+  document.getElementById('wrongModal').classList.remove('hidden');
+}
+
+/* ---------- 草稿恢复 ---------- */
+function showResumeBanner(draft){
+  const banner = document.getElementById('resumeBanner');
+  if(!banner) return;
+  const paper = paperFromSpec(draft.paperSpec);
+  const mode = draft.mode || 'exam';
+  const title = document.getElementById('resumeTitle');
+  if(title) title.textContent = mode === 'wrong' ? '发现未完成的错题重练' : `发现未完成的${paper.name}`;
+  const desc = document.getElementById('resumeDesc');
+  const timeEl = document.getElementById('resumeTime');
+  if(desc && timeEl){
+    if(mode === 'exam'){
+      desc.innerHTML = `剩余 <span id="resumeTime">${fmtClock(Math.max(0, (draft.deadline || 0) - Date.now()))}</span>，继续答题或放弃后重新开始。`;
+    }else{
+      desc.innerHTML = `已作答 ${Object.keys(draft.answers || {}).length} 题，继续答题或放弃后重新开始。`;
+    }
+  }
+  banner.classList.remove('hidden');
+  document.getElementById('resumeBtn').onclick = ()=>{
+    banner.classList.add('hidden');
+    resumeSession(draft);
+  };
+  document.getElementById('discardBtn').onclick = ()=>{
+    removeKey(DRAFT_KEY);
+    banner.classList.add('hidden');
+    toast('已放弃上次练习');
+  };
+}
+function restoreDraft(){
+  let draft = loadJSON(DRAFT_KEY, null);
+  if(!draft || !draft.startTs) return;
+  let spec = draft.paperSpec || null;
+  let mode = draft.mode || 'exam';
+  let answers = draft.answers || {};
+  let checked = draft.checked || {};
+  if(!spec){
+    const p = paperById(draft.paperId || PRIMARY_PAPER.id);
+    spec = {kind:'paper', paperId:p.id};
+    mode = 'exam';
+    checked = {};
+  }
+  const paper = paperFromSpec(spec);
+  if(answersLookLegacy(answers, paper)) answers = convertLegacyAnswers(answers, paper);
+  if(mode === 'exam'){
+    if(!draft.deadline) return;
+    if(draft.deadline <= Date.now()){
+      state = {
+        paper, spec, mode, started:true, submitted:false,
+        startTs:draft.startTs, deadline:draft.deadline, answers, checked:{},
+        timerId:null, autoSubmitted:true, confirming:false, qGno:{}
+      };
+      submitExam(true);
+      return;
+    }
+  }
+  showResumeBanner({
+    v:3, paperSpec:spec, mode,
+    startTs:draft.startTs, deadline:draft.deadline || 0,
+    answers, checked
+  });
+}
+
+/* ---------- 随机组卷 / 错题入口 ---------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1; i>0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startRandom(){
+  const chapters = [...document.querySelectorAll('.chapter-cb:checked')].map(c=>c.value);
+  if(!chapters.length){ toast('请至少勾选一个章节'); return; }
+  const pool = uniqueQuestions.filter(({q})=>chapters.includes(chapterOf(q)));
+  if(!pool.length){ toast('所选章节没有题目'); return; }
+  const sel = document.getElementById('randomCount').value;
+  const n = sel === 'all' ? pool.length : Math.min(Number(sel), pool.length);
+  const ids = shuffle(pool.map(x=>x.q.qid)).slice(0, n);
+  const mode = document.getElementById('randomMode').value;
+  startSession({kind:'custom', ids, name: mode === 'exam' ? '随机考试卷' : '随机练习卷'}, mode);
+}
+function startWrong(){
+  const ids = activeWrongIds();
+  if(!ids.length){ toast('错题本暂时是空的'); return; }
+  startSession({kind:'wrong', ids, name:'错题重练'}, 'wrong');
+}
+
+/* ---------- PWA ---------- */
+function initPWA(){
+  window.addEventListener('beforeinstallprompt', e=>{
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    renderInstallCard();
+  });
+  window.addEventListener('appinstalled', ()=>{
+    deferredInstallPrompt = null;
+    renderInstallCard();
+    toast('已安装到主屏幕');
+  });
+  if(!('serviceWorker' in navigator)) return;
+  const secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if(!secure) return;
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    reg.addEventListener('updatefound', ()=>{
+      const nw = reg.installing;
+      if(!nw) return;
+      nw.addEventListener('statechange', ()=>{
+        if(nw.state === 'installed' && navigator.serviceWorker.controller){
+          const bar = document.getElementById('updateBar');
+          if(bar) bar.classList.remove('hidden');
+        }
+      });
+    });
+  }).catch(()=>{});
+}
+
+/* ---------- 初始化 ---------- */
+function bindGlobalUI(){
+  bindQuizEvents();
+
+  const submitTop = document.getElementById('submitTop');
+  const submitBottom = document.getElementById('submitBottom');
+  if(submitTop) submitTop.onclick = ()=>{ submitExam(false); };
+  if(submitBottom) submitBottom.onclick = ()=>{ submitExam(false); };
+  const copyBtn = document.getElementById('copyUrl');
+  if(copyBtn) copyBtn.onclick = copyQuizUrl;
+
+  const paletteBtn = document.getElementById('paletteBtn');
+  if(paletteBtn) paletteBtn.onclick = openPalette;
+  const closePaletteBtn = document.getElementById('closePalette');
+  if(closePaletteBtn) closePaletteBtn.onclick = closePalette;
+  const paletteModal = document.getElementById('paletteModal');
+  if(paletteModal) paletteModal.addEventListener('click', e=>{ if(e.target.id === 'paletteModal') closePalette(); });
+
+  const saveProgress = document.getElementById('saveProgress');
+  if(saveProgress) saveProgress.onclick = ()=>{
+    if(!state.started || state.submitted) return;
+    const code = encodeRecord(buildProgressBackup());
+    const box = document.getElementById('progressCode');
+    box.value = code;
+    document.getElementById('saveModal').classList.remove('hidden');
+    box.scrollTop = 0;
+  };
+  const closeSave = document.getElementById('closeSave');
+  if(closeSave) closeSave.onclick = ()=>{ document.getElementById('saveModal').classList.add('hidden'); };
+  const copyProgress = document.getElementById('copyProgress');
+  if(copyProgress) copyProgress.onclick = ()=>{ copyText(document.getElementById('progressCode').value, ()=>toast('进度码已复制')); };
+  const progressCodeEl = document.getElementById('progressCode');
+  if(progressCodeEl) progressCodeEl.addEventListener('click', ()=>progressCodeEl.select());
+  const saveModal = document.getElementById('saveModal');
+  if(saveModal) saveModal.addEventListener('click', e=>{ if(e.target.id === 'saveModal') e.currentTarget.classList.add('hidden'); });
+
+  const confirmModal = document.getElementById('confirmModal');
+  if(confirmModal) confirmModal.addEventListener('click', e=>{ if(e.target.id === 'confirmModal') document.getElementById('confirmCancel').click(); });
+  const wrongModal = document.getElementById('wrongModal');
+  if(wrongModal) wrongModal.addEventListener('click', e=>{ if(e.target.id === 'wrongModal') wrongModal.classList.add('hidden'); });
+  const closeWrong = document.getElementById('closeWrong');
+  if(closeWrong) closeWrong.onclick = ()=>{ wrongModal.classList.add('hidden'); };
+
+  const startWrongBtn = document.getElementById('startWrongBtn');
+  if(startWrongBtn) startWrongBtn.onclick = startWrong;
+  const openWrongBookBtn = document.getElementById('openWrongBook');
+  if(openWrongBookBtn) openWrongBookBtn.onclick = openWrongBook;
+  const startRandomBtn = document.getElementById('startRandomBtn');
+  if(startRandomBtn) startRandomBtn.onclick = startRandom;
+
+  const homeCopy = document.getElementById('homeCopyRecord');
+  if(homeCopy) homeCopy.onclick = ()=>{ copyText(encodeRecord(buildBackup()), ()=>toast('完整记录码已复制')); };
+  const homeDownload = document.getElementById('homeDownloadRecord');
+  if(homeDownload) homeDownload.onclick = ()=>downloadBackup(buildBackup());
+
+  const updateReload = document.getElementById('updateReload');
+  if(updateReload) updateReload.onclick = ()=>location.reload();
+
+  const importCodeBtn = document.getElementById('importCodeBtn');
+  if(importCodeBtn) importCodeBtn.onclick = ()=>{
+    const code = document.getElementById('importCode').value;
+    const msg = document.getElementById('importMsg');
+    if(!code.trim()){ msg.textContent = '请先粘贴记录码'; return; }
+    try{
+      const data = decodeRecord(code);
+      applyBackup(data);
+      const bits = [];
+      if(history.length) bits.push(`历史 ${history.length} 次`);
+      if(lastMeta) bits.push('上次错题');
+      if(data.wrongBook) bits.push('错题本');
+      if(data.draft) bits.push('未交卷进度');
+      msg.textContent = '导入成功：' + (bits.join('、') || '记录已读取');
+      toast('记录已导入');
+    }catch(e){
+      msg.textContent = '导入失败：' + (e.message || '记录码无效');
+    }
+  };
+  const importFile = document.getElementById('importFile');
+  if(importFile) importFile.addEventListener('change', e=>{
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const msg = document.getElementById('importMsg');
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const data = JSON.parse(String(reader.result));
+        applyBackup(data);
+        const bits = [];
+        if(history.length) bits.push(`历史 ${history.length} 次`);
+        if(lastMeta) bits.push('上次错题');
+        if(data.wrongBook) bits.push('错题本');
+        if(data.draft) bits.push('未交卷进度');
+        msg.textContent = '导入成功：' + (bits.join('、') || '记录已读取');
+        toast('记录已导入');
+      }catch(err){
+        msg.textContent = '导入失败：文件不是本套卷的记录';
+      }
+    };
+    reader.onerror = ()=>{ msg.textContent = '读取文件失败'; };
+    reader.readAsText(f, 'utf-8');
+    e.target.value = '';
+  });
+
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.visibilityState === 'visible' && state.started && !state.submitted) tick();
+  });
+  window.addEventListener('beforeunload', e=>{
+    if(state.started && !state.submitted){
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+}
+
+async function boot(){
+  testLocalStorage();
+  initData();
+  await hydrateFromIDB();
+  loadAllState();
+  checkAutoBackupRecovery();
+  bindGlobalUI();
+  initPWA();
+  showHome();
+  restoreDraft();
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+}else{
+  boot();
+}
+
+</script>
+</body>
+</html>
